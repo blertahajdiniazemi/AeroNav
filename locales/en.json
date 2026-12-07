@@ -1204,6 +1204,29 @@
         "reviewHint": "Edges that change the security zone outside a checkpoint area. Draw the checkpoint area, correct the zones, or delete the edge.",
         "unattached": "Not attached",
         "unattachedHint": "Elements that could not be connected without crossing a wall, or that are too far from a corridor. Place and connect them by hand."
+      },
+      "reference": {
+        "title": "Reference image",
+        "intro": "Place a floor plan or schematic under the drawing tools and trace it. The image stays in this browser: it is not uploaded, saved or published.",
+        "file": "Plan or schematic (PNG, JPEG, WebP, SVG)",
+        "source": "Source and permission",
+        "sourcePlaceholder": "e.g. Operator floor plan, written permission of 2026-03-01",
+        "permission": "I may trace from this image (operator permission or an open licence)",
+        "hidden": "The image is shown once the source is filled in and the permission is confirmed. Tracing from a map you are not allowed to use infringes its copyright.",
+        "width": "Width (m)",
+        "rotation": "Rotation (°)",
+        "opacity": "Opacity: {value} %",
+        "centre": "Centre on view",
+        "nudge": {
+          "up": "Move north 1 m",
+          "down": "Move south 1 m",
+          "left": "Move west 1 m",
+          "right": "Move east 1 m"
+        },
+        "remove": "Remove",
+        "floorHint": "Shown on floor {floor} only.",
+        "registerHint": "Before publishing, register the plan as a source with its licence; publication stays blocked while licensing is unresolved.",
+        "registerLink": "Open sources"
       }
     },
     "imports": {
@@ -1362,7 +1385,8 @@
         "effort": "Est. effort",
         "publication": "Publication",
         "score": "Readiness score",
-        "priority": "Priority"
+        "priority": "Priority",
+        "sources": "Published maps"
       },
       "filters": {
         "country": "Country",
@@ -1423,6 +1447,40 @@
         "suggested": "suggested: {value}",
         "detail": "OpenStreetMap survey ({date}, {radius} m around the airport): {features} indoor features, {levels} level(s), {gates} gates with a code, {candidates} point candidates.",
         "hint": "Counts from OpenStreetMap (ODbL). The coverage value is a suggestion; confirm it after looking at the data."
+      },
+      "sources": {
+        "title": "Maps found online",
+        "hint": "Links found by desk research on {date}. They are references for verification, licensing and partnership requests; nothing is imported from them.",
+        "none": "No published map found",
+        "more": "+{count} more",
+        "checked": "checked {date}",
+        "operator": "Operator: {name}",
+        "format": {
+          "interactive": "Interactive",
+          "pdf": "PDF",
+          "image": "Image",
+          "app": "App only",
+          "other": "Other"
+        },
+        "terms": "Terms of use",
+        "reuse": {
+          "allowed": "Reuse allowed",
+          "forbidden": "Reuse not permitted",
+          "unclear": "Reuse terms unclear"
+        },
+        "provider": "Map provider named on the page: {name}",
+        "openData": "Open data",
+        "noOpenData": "No open dataset with terminal geometry found.",
+        "commons": "Wikimedia Commons",
+        "osm": "OpenStreetMap community:",
+        "open": "Open",
+        "partnerContact": "Partnership and press contact page",
+        "confidence": "Research confidence: {value}",
+        "confidenceValue": {
+          "high": "high",
+          "medium": "medium",
+          "low": "low"
+        }
       }
     },
     "community": {

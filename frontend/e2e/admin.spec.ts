@@ -92,3 +92,41 @@ test('map editor places converter candidates as unconnected nodes and explains t
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
 });
+
+test('map editor shows a reference image only after its source and permission are recorded', async ({ page }) => {
+  await login(page);
+  await nav(page, 'Map editor');
+  await page.getByLabel('Airport', { exact: true }).selectOption({ index: 1 });
+  await expect(page.locator('.maplibregl-canvas').first()).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.getByLabel('Plan or schematic (PNG, JPEG, WebP, SVG)').setInputFiles('e2e/fixtures/demo.reference-plan.png');
+  await expect(page.getByText('demo.reference-plan.png')).toBeVisible();
+  // Nothing is shown until the source is filled in and the permission confirmed.
+  await expect(page.getByText('The image is shown once the source is filled in', { exact: false })).toBeVisible();
+  await expect(page.getByLabel('Width (m)')).toHaveCount(0);
+  await page.getByLabel('Source and permission').fill('Fictional demo plan (test fixture)');
+  await page.getByLabel('I may trace from this image', { exact: false }).check();
+  await expect(page.getByLabel('Width (m)')).toHaveValue('200');
+  await page.getByLabel('Width (m)').fill('120');
+  await page.getByRole('button', { name: 'Move north 1 m' }).click();
+  await expect(page.getByText('Shown on floor', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open sources' })).toBeVisible();
+  // The image is a drawing aid only: it leaves the draft untouched.
+  await expect(page.getByText('Unsaved changes')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await expect(page.getByLabel('Width (m)')).toHaveCount(0);
+});
+
+test('research dashboard lists the maps found online for real airports, read-only', async ({ page }) => {
+  await login(page);
+  await nav(page, 'Mapping research');
+  await expect(page.getByRole('columnheader', { name: 'Published maps' })).toBeVisible();
+  const fco = page.getByRole('row').filter({ hasText: 'FCO' }).first();
+  await expect(fco.getByText('checked 2026-12-07')).toBeVisible();
+  await expect(fco.getByRole('link').first()).toHaveAttribute('href', /^https:\/\/www\.adr\.it\//);
+  await fco.getByRole('button', { name: 'Edit research' }).click();
+  await expect(page.getByRole('heading', { name: 'Maps found online' })).toBeVisible();
+  await expect(page.getByText('Reuse not permitted')).toBeVisible();
+  await expect(page.getByText('Open data', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Partnership and press contact page' })).toBeVisible();
+});

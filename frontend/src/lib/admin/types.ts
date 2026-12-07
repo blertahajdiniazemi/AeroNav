@@ -60,6 +60,8 @@ export interface ResearchRow {
   notes: string | null;
   /** Survey counts from OpenStreetMap; null when the airport was not surveyed (or is fictional). */
   osmSurvey?: OsmSurveySummary | null;
+  /** Where the airport's maps are published, from desk research; null when not researched (or fictional). */
+  mapSources?: MapSourcesSummary | null;
 }
 
 export type ReportStatus = 'queued' | 'in_review' | 'approved' | 'rejected' | 'needs_info';
@@ -184,6 +186,31 @@ export interface OsmSurveySummary {
   gatesWithCode: number | null;
   candidates: number | null;
   suggestedCoverage: 'none' | 'partial' | 'good' | null;
+}
+
+export type MapSourceFormat = 'interactive' | 'pdf' | 'image' | 'app' | 'other';
+
+export interface MapSourceLink {
+  url: string;
+  title: string | null;
+  format: MapSourceFormat;
+  terminals: string | null;
+  levels: string | null;
+  notes: string | null;
+}
+
+/** Published maps of a real airport as found on the internet: links for reviewers, nothing is imported from them. */
+export interface MapSourcesSummary {
+  checkedAt: string | null;
+  confidence: 'high' | 'medium' | 'low' | null;
+  operator: string | null;
+  officialMaps: MapSourceLink[];
+  terms: { url: string | null; quote: string | null; reuse: 'allowed' | 'forbidden' | 'unclear' | null } | null;
+  provider: string | null;
+  openData: { url: string; title: string | null; licence: string | null; format: string | null; notes: string | null }[];
+  commons: { url: string; title: string | null; licence: string | null }[];
+  osmNote: { url: string | null; summary: string | null } | null;
+  partnerContactPage: string | null;
 }
 
 export interface AdminProvider {

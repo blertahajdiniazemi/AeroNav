@@ -10,15 +10,17 @@ from app.config import get_settings
 from app.core.audit import record_audit
 from app.models import Airport, AirportResearch, User
 from app.schemas.admin import ResearchUpdate
+from app.services.research_sources import load_map_sources, sources_summary
 from app.services.research_survey import load_osm_coverage_survey, survey_summary
 
 router = APIRouter(prefix="/admin/research", tags=["admin: research"], dependencies=[Depends(require_role("data_reviewer"))])
 Reviewer = Depends(require_role("data_reviewer"))
 
 
-def research_to_dict(row: AirportResearch | None, airport: Airport, survey: dict[str, dict] | None = None) -> dict:
+def research_to_dict(row: AirportResearch | None, airport: Airport, survey: dict[str, dict] | None = None, sources: dict[str, dict] | None = None) -> dict:
     base = {
         "osmSurvey": survey_summary((survey or {}).get(airport.iata.upper())) if not airport.fictional else None,
+        "mapSources": sources_summary((sources or {}).get(airport.iata.upper())) if not airport.fictional else None,
         "airportId": airport.id, "iata": airport.iata, "name": airport.name, "country": airport.country, "countryCode": airport.country_code,
         "mappingStatus": airport.mapping_status, "navigationAvailable": airport.navigation_available, "fictional": airport.fictional,
         "publicMapAvailable": None, "osmIndoorCoverage": None, "mappedGates": None, "mappedFacilities": None, "floorPlansAvailable": None,
@@ -39,8 +41,9 @@ def research_to_dict(row: AirportResearch | None, airport: Airport, survey: dict
 @router.get("")
 def list_research(db: DbSession) -> list[dict]:
     rows = {r.airport_id: r for r in db.scalars(select(AirportResearch)).all()}
-    survey = load_osm_coverage_survey(get_settings().data_dir)
-    return [research_to_dict(rows.get(a.id), a, survey) for a in db.scalars(select(Airport).order_by(Airport.name)).all()]
+    data_dir = get_settings().data_dir
+    survey, sources = load_osm_coverage_survey(data_dir), load_map_sources(data_dir)
+    return [research_to_dict(rows.get(a.id), a, survey, sources) for a in db.scalars(select(Airport).order_by(Airport.name)).all()]
 
 
 @router.put("/{ident}")
@@ -57,4 +60,5 @@ def update_research(ident: str, body: ResearchUpdate, db: DbSession, request: Re
         setattr(row, key, value)
     record_audit(db, user_id=user.id, action="research.update", target_type="airport_research", target_id=airport.id, details={"fields": sorted(changes)}, request_id=request_id_of(request))
     db.commit()
-    return research_to_dict(row, airport)
+    data_dir = get_settings().data_dir
+    return research_to_dict(row, airport, load_osm_coverage_survey(data_dir), load_map_sources(data_dir))

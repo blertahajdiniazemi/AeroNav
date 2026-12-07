@@ -25,8 +25,13 @@ readiness score, versioning and rollback · FastAPI + PostGIS backend · Docker 
   (`POST /admin/maps/generate-graph`, rebuilds the demo airport's graph with zero validation errors),
   editor, licence gating, `partially_mapped` status for staged roll-out, staff accounts with invitation
   and password change, automated WCAG 2.1 A/AA checks in the e2e suite.
+* Done: desk research of the maps all 33 registry airports publish online (`docs/mapping-research.md`,
+  `data/airports/map-sources.json`, shown in the research dashboard); a reference-image overlay in
+  the map editor for tracing operator plans with recorded permission.
 * Still open: running the coverage survey against Overpass and committing the result; the first import
-  of a real airport's OpenStreetMap extract as an unpublished draft; on-site verification.
+  of a real airport's OpenStreetMap extract as an unpublished draft; finishing the low-confidence
+  catalogue entries by hand (sites that block automated readers); partnership requests to the
+  operators of the home market (TIA, PRN, SKP); on-site verification.
 
 ## Phase 3 – Regional airport expansion
 

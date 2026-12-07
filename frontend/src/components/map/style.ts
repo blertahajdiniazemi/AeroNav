@@ -35,6 +35,8 @@ export interface EditorOverlay {
   measure: LonLat[] | null;
   showNodes: boolean;
   showEdges: boolean;
+  /** A plan or schematic the editor placed under the drawing tools (browser-local; never saved or published). */
+  referenceImage?: { url: string; coordinates: [LonLat, LonLat, LonLat, LonLat]; opacity: number; floorId: string | null } | null;
 }
 
 const NODE_COLORS: Record<string, string> = { corridor: '#64748b', junction: '#0f766e', gate: '#0b1628', facility: '#db2777', elevator: '#7c3aed', escalator: '#7c3aed', stairs: '#7c3aed', checkpoint: '#d97706', entrance: '#16a34a', landmark: '#2563eb' };
@@ -198,10 +200,13 @@ export function buildStyle(o: StyleOptions): StyleSpecification {
   const iconImage: ExpressionSpecification = ['concat', `an-icon:`, ['get', 'icon'], `:${o.theme}`];
   const placeOpacity: ExpressionSpecification = ['case', ['get', 'unreachable'], 0.45, 1];
 
+  const reference = o.overlay?.referenceImage && (!o.overlay.referenceImage.floorId || o.overlay.referenceImage.floorId === floor) ? o.overlay.referenceImage : null;
   const layers: LayerSpecification[] = [
     { id: 'background', type: 'background', paint: { 'background-color': base.exterior } },
     { id: 'exterior', type: 'fill', source: 'features', filter: ['all', kindIs('exterior'), onFloor(floor)], paint: { 'fill-color': base.exterior } },
     { id: 'building', type: 'fill', source: 'features', filter: ['all', kindIs('building'), onFloor(floor)], paint: { 'fill-color': base.building } },
+    // The reference image sits above the footprint fills and below rooms and corridors, so traced features stay visible.
+    ...(reference ? [{ id: 'reference-image', type: 'raster' as const, source: 'reference-image', paint: { 'raster-opacity': reference.opacity, 'raster-fade-duration': 0 } }] : []),
     {
       id: 'zones',
       type: 'fill',
@@ -355,6 +360,7 @@ export function buildStyle(o: StyleOptions): StyleSpecification {
       zones: { type: 'geojson', data: zonesCollection(o) },
       places: { type: 'geojson', data: placesCollection(o) },
       route: { type: 'geojson', data: routeCollection(o.pkg, o.route) },
+      ...(reference ? { 'reference-image': { type: 'image' as const, url: reference.url, coordinates: reference.coordinates } } : {}),
       ...(o.overlay
         ? (() => {
             const c = overlayCollections(o.overlay, o.pkg);

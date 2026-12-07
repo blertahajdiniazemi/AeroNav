@@ -9,6 +9,16 @@ Honest list of what the current system does not do, or does only partially.
 * Registry data for real airports was compiled from Wikipedia/Wikidata, OurAirports, `airportsdata`
   and operator websites on 2026-12-07; 13 records are `partially_verified` because the operator site
   could not be fetched (see `data/airports/SOURCES.md`). Passenger statistics are secondary-source values.
+* The published-map catalogue (`data/airports/map-sources.json`) was compiled by reading public web
+  pages on one day; eleven entries have low confidence because the operator's site answers automated
+  readers with a bot challenge (PRN, KFZ, BEG, SAW, STR, CDG, AMS, LHR, CGN, DTM, ZAG). Those entries
+  list URLs from search listings that a person must open and confirm. No operator's terms allow reuse
+  of its maps, and no open dataset with terminal floor plans was found, so the catalogue links are
+  references for verification and partnership requests, not map sources.
+* The map editor's reference image is kept in the browser only: it is lost on reload and cannot be
+  shared between reviewers. It is shown only after a source and a permission are recorded, but the
+  platform cannot check that the permission exists; registering the plan as a source with its licence
+  is what blocks publication while licensing is unresolved.
 * The OpenStreetMap coverage survey (`data/airports/osm-indoor-coverage.json`) has not been run yet:
   the development environment could not reach `overpass-api.de`. Until it is run from a machine with
   access, the research dashboard shows "unknown" for OSM indoor coverage and no survey counts.

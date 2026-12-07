@@ -99,3 +99,27 @@ export function bboxOf(coords: LonLat[]): [LonLat, LonLat] {
     [maxX, maxY],
   ];
 }
+
+/** Metres per degree of longitude at a latitude (equirectangular approximation, fine at building scale). */
+export function metresPerDegreeLon(lat: number): number {
+  return 111320 * Math.cos((lat * Math.PI) / 180);
+}
+
+/** Moves a point by `dx` metres east and `dy` metres north. */
+export function offsetMetres(p: LonLat, dx: number, dy: number): LonLat {
+  return [p[0] + dx / metresPerDegreeLon(p[1]), p[1] + dy / M_PER_DEG_LAT];
+}
+
+/**
+ * Corner coordinates (top-left, top-right, bottom-right, bottom-left) of an image `widthM` metres wide with the given
+ * height/width `aspect`, centred on `center` and rotated clockwise by `rotationDeg`. Used for reference-image overlays.
+ */
+export function imageCorners(center: LonLat, widthM: number, aspect: number, rotationDeg: number): [LonLat, LonLat, LonLat, LonLat] {
+  const w = widthM / 2;
+  const h = w * aspect;
+  const th = (rotationDeg * Math.PI) / 180;
+  const cos = Math.cos(th);
+  const sin = Math.sin(th);
+  const pt = (x: number, y: number): LonLat => offsetMetres(center, x * cos + y * sin, -x * sin + y * cos);
+  return [pt(-w, h), pt(w, h), pt(w, -h), pt(-w, -h)];
+}

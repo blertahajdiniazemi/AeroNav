@@ -1204,6 +1204,29 @@
         "reviewHint": "Kanten, die die Sicherheitszone außerhalb eines Kontrollbereichs wechseln. Kontrollbereich zeichnen, Zonen korrigieren oder Kante löschen.",
         "unattached": "Nicht angebunden",
         "unattachedHint": "Elemente, die nicht ohne Wanddurchbruch verbunden werden konnten oder zu weit von einem Gang entfernt sind. Von Hand setzen und verbinden."
+      },
+      "reference": {
+        "title": "Referenzbild",
+        "intro": "Legen Sie einen Gebäudeplan oder eine Schemazeichnung unter die Zeichenwerkzeuge und zeichnen Sie ihn nach. Das Bild bleibt in diesem Browser: es wird weder hochgeladen noch gespeichert noch veröffentlicht.",
+        "file": "Plan oder Schema (PNG, JPEG, WebP, SVG)",
+        "source": "Quelle und Erlaubnis",
+        "sourcePlaceholder": "z. B. Gebäudeplan des Betreibers, schriftliche Erlaubnis vom 01.03.2026",
+        "permission": "Ich darf dieses Bild nachzeichnen (Erlaubnis des Betreibers oder offene Lizenz)",
+        "hidden": "Das Bild erscheint, sobald die Quelle eingetragen und die Erlaubnis bestätigt ist. Das Nachzeichnen einer Karte ohne Erlaubnis verletzt deren Urheberrecht.",
+        "width": "Breite (m)",
+        "rotation": "Drehung (°)",
+        "opacity": "Deckkraft: {value} %",
+        "centre": "Auf Kartenmitte setzen",
+        "nudge": {
+          "up": "1 m nach Norden",
+          "down": "1 m nach Süden",
+          "left": "1 m nach Westen",
+          "right": "1 m nach Osten"
+        },
+        "remove": "Entfernen",
+        "floorHint": "Nur auf Ebene {floor} sichtbar.",
+        "registerHint": "Registrieren Sie den Plan vor der Veröffentlichung als Quelle mit seiner Lizenz; die Veröffentlichung bleibt gesperrt, solange die Lizenzierung ungeklärt ist.",
+        "registerLink": "Quellen öffnen"
       }
     },
     "imports": {
@@ -1362,7 +1385,8 @@
         "effort": "Gesch. Aufwand",
         "publication": "Veröffentlichung",
         "score": "Bereitschaftswert",
-        "priority": "Priorität"
+        "priority": "Priorität",
+        "sources": "Veröffentlichte Karten"
       },
       "filters": {
         "country": "Land",
@@ -1423,6 +1447,40 @@
         "suggested": "Vorschlag: {value}",
         "detail": "OpenStreetMap-Erhebung ({date}, {radius} m um den Flughafen): {features} Indoor-Features, {levels} Ebene(n), {gates} Gates mit Code, {candidates} Punkt-Kandidaten.",
         "hint": "Zahlen aus OpenStreetMap (ODbL). Der Abdeckungswert ist ein Vorschlag; bestätigen Sie ihn nach Sichtung der Daten."
+      },
+      "sources": {
+        "title": "Im Internet gefundene Karten",
+        "hint": "Links aus einer Internetrecherche vom {date}. Sie dienen als Referenz für Verifikation, Lizenzierung und Partnerschaftsanfragen; es wird nichts daraus importiert.",
+        "none": "Keine veröffentlichte Karte gefunden",
+        "more": "+{count} weitere",
+        "checked": "geprüft am {date}",
+        "operator": "Betreiber: {name}",
+        "format": {
+          "interactive": "Interaktiv",
+          "pdf": "PDF",
+          "image": "Bild",
+          "app": "Nur in der App",
+          "other": "Sonstiges"
+        },
+        "terms": "Nutzungsbedingungen",
+        "reuse": {
+          "allowed": "Weiterverwendung erlaubt",
+          "forbidden": "Weiterverwendung nicht gestattet",
+          "unclear": "Weiterverwendung unklar"
+        },
+        "provider": "Auf der Seite genannter Kartenanbieter: {name}",
+        "openData": "Offene Daten",
+        "noOpenData": "Kein offener Datensatz mit Terminalgeometrie gefunden.",
+        "commons": "Wikimedia Commons",
+        "osm": "OpenStreetMap-Community:",
+        "open": "Öffnen",
+        "partnerContact": "Kontaktseite für Partnerschaften und Presse",
+        "confidence": "Verlässlichkeit der Recherche: {value}",
+        "confidenceValue": {
+          "high": "hoch",
+          "medium": "mittel",
+          "low": "niedrig"
+        }
       }
     },
     "community": {

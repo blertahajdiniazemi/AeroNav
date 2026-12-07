@@ -183,6 +183,7 @@ def test_publish_second_version_then_rollback_restores_first(client, admin_heade
 
 def test_research_update_keeps_unknowns_null(client, admin_headers):
     target = next(r for r in client.get(f"{API}/admin/research", headers=admin_headers).json() if not r["fictional"])
+    assert "osmSurvey" in target and "mapSources" in target  # survey and published-map catalogue are read-only companions
     response = client.put(f"{API}/admin/research/{target['iata']}", headers=admin_headers, json={"osmIndoorCoverage": "partial", "developmentPriority": 2})
     assert response.status_code == 200
     body = response.json()

@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { Check, CirclePlus, Copy, FileUp, Hexagon, Layers, Link2, MousePointer2, Move, PenLine, Redo2, Route, Ruler, Save, Scissors, ShieldCheck, Sparkles, Trash2, Undo2, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CirclePlus, Copy, FileUp, Hexagon, Image as ImageIcon, Layers, Link2, MousePointer2, Move, PenLine, Redo2, Route, Ruler, Save, Scissors, ShieldCheck, Sparkles, Trash2, Undo2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'use-intl';
 import { useResolvedTheme } from '@/components/layout/ThemeManager';
@@ -15,7 +15,7 @@ import { useAdmin, useAdminQuery } from '@/lib/admin/context';
 import { placeCandidates, summarizeCandidates, type CandidatesSummary } from '@/lib/admin/candidates';
 import { addEdge, addFeature, addFloor, addNode, deleteEdge, deleteFeatureAt, deleteNode, duplicateFloorGeometry, moveNode, newId, splitEdge, updateEdge, updateNode } from '@/lib/admin/draft';
 import type { AdminValidationReport, GenerateGraphReport } from '@/lib/admin/types';
-import { haversine, pointInPolygon } from '@/lib/geo';
+import { haversine, imageCorners, offsetMetres, pointInPolygon } from '@/lib/geo';
 import { formatMetres, formatMinutes } from '@/lib/i18n/format';
 import { CHECKPOINT_EDGE_TYPES, lt, type EdgeType, type Facility, type FacilityCategory, type FeatureKind, type Gate, type Locale, type LocalizedText, type LonLat, type MapPackage, type NavEdge, type NavNode, type NodeType, type SecurityZone, type ZoneKind } from '@/lib/map-package/types';
 import { AppLink, useAppRouter } from '@/lib/navigation/router';
@@ -66,6 +66,21 @@ const pathLength = (pts: LonLat[]) => pts.reduce((s, p, i) => (i ? s + haversine
 
 function addZone(pkg: MapPackage, z: Omit<SecurityZone, 'id'>): MapPackage {
   return { ...pkg, zones: [...pkg.zones, { ...z, id: newId('zone') }] };
+}
+
+/** A plan placed under the drawing tools: kept in memory only (never uploaded, saved or published). */
+interface ReferenceImage {
+  url: string;
+  name: string;
+  /** height / width of the image. */
+  aspect: number;
+  floorId: string | null;
+  center: LonLat;
+  widthM: number;
+  rotation: number;
+  opacity: number;
+  source: string;
+  permitted: boolean;
 }
 
 function Section({ title, children, action }: { title: ReactNode; children: ReactNode; action?: ReactNode }) {
@@ -140,6 +155,7 @@ function Editor({ airportId }: { airportId: string }) {
   const [facilityCategory, setFacilityCategory] = useState<FacilityCategory>('toilets');
   const [facilityName, setFacilityName] = useState('');
   const [candidates, setCandidates] = useState<{ name: string; collection: GeoJSON.FeatureCollection; summary: CandidatesSummary } | null>(null);
+  const [refImage, setRefImage] = useState<ReferenceImage | null>(null);
   const [candidatesError, setCandidatesError] = useState<string | null>(null);
   const [genReport, setGenReport] = useState<GenerateGraphReport | null>(null);
   const [genReportOpen, setGenReportOpen] = useState(false);
@@ -185,8 +201,38 @@ function Editor({ airportId }: { airportId: string }) {
     if (!pkg) return null;
     const draft = drawingActive ? (pointer ? [...drawing, pointer] : drawing) : null;
     const m = measure.length === 2 ? measure : measure.length === 1 && pointer ? [measure[0], pointer] : null;
-    return { nodes: pkg.nodes, edges: pkg.edges, selectedNodeIds, selectedEdgeId, draft, measure: m, showNodes: layers.nodes, showEdges: layers.edges };
-  }, [pkg, drawing, drawingActive, pointer, measure, selectedNodeIds, selectedEdgeId, layers.nodes, layers.edges]);
+    const referenceImage = refImage && refImage.permitted && refImage.source.trim() ? { url: refImage.url, coordinates: imageCorners(refImage.center, refImage.widthM, refImage.aspect, refImage.rotation), opacity: refImage.opacity, floorId: refImage.floorId } : null;
+    return { nodes: pkg.nodes, edges: pkg.edges, selectedNodeIds, selectedEdgeId, draft, measure: m, showNodes: layers.nodes, showEdges: layers.edges, referenceImage };
+  }, [pkg, drawing, drawingActive, pointer, measure, selectedNodeIds, selectedEdgeId, layers.nodes, layers.edges, refImage]);
+
+  /* reference image (browser-local) */
+  const onReferenceFile = (file: File | undefined) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const url = typeof reader.result === 'string' ? reader.result : null;
+      if (!url) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = apiRef.current?.getMap()?.getCenter();
+        const b = pkg?.terminals[0]?.bounds;
+        const center: LonLat = c ? [c.lng, c.lat] : b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : [0, 0];
+        setRefImage({ url, name: file.name, aspect: img.naturalHeight / Math.max(1, img.naturalWidth), floorId, center, widthM: 200, rotation: 0, opacity: 0.6, source: '', permitted: false });
+      };
+      img.src = url;
+    };
+    reader.readAsDataURL(file);
+  };
+  const centreReference = () => {
+    const c = apiRef.current?.getMap()?.getCenter();
+    if (c && refImage) setRefImage({ ...refImage, center: [c.lng, c.lat], floorId });
+  };
+  const nudgeReference = (dx: number, dy: number) => {
+    if (!refImage) return;
+    setRefImage({ ...refImage, center: offsetMetres(refImage.center, dx, dy) });
+  };
+  const referenceVisible = !!refImage && refImage.permitted && refImage.source.trim().length > 0;
+  const referenceFloor = refImage ? pkg?.floors.find((f) => f.id === refImage.floorId) ?? null : null;
 
   const measured = measure.length === 2 ? pathLength(measure) : measure.length === 1 && pointer ? pathLength([measure[0], pointer]) : null;
   const drawLength = drawingActive ? pathLength(pointer ? [...drawing, pointer] : drawing) : null;
@@ -802,6 +848,61 @@ function Editor({ airportId }: { airportId: string }) {
               )}
             </div>
             <p className="mt-2 text-xs text-muted">{provider.mode !== 'api' ? t('admin.editor.automation.backendOnly') : !hasWalkableGeometry ? t('admin.editor.automation.needsCorridors') : t('admin.editor.automation.generateHint')}</p>
+          </Section>
+
+          {/* Reference image: trace from a plan the operator allowed (kept in the browser only) */}
+          <Section title={t('admin.editor.reference.title')} action={<ImageIcon className="size-4 text-muted" aria-hidden />}>
+            <p className="mb-2 text-xs text-muted">{t('admin.editor.reference.intro')}</p>
+            <Field label={t('admin.editor.reference.file')} hint={refImage ? refImage.name : undefined}>
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => onReferenceFile(e.target.files?.[0])} className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-ink" />
+            </Field>
+            {refImage && (
+              <div className="mt-2 flex flex-col gap-2">
+                <Input label={t('admin.editor.reference.source')} value={refImage.source} onChange={(e) => setRefImage({ ...refImage, source: e.target.value })} placeholder={t('admin.editor.reference.sourcePlaceholder')} />
+                <Switch checked={refImage.permitted} onChange={(v) => setRefImage({ ...refImage, permitted: v })} label={t('admin.editor.reference.permission')} />
+                {!referenceVisible ? (
+                  <p className="text-xs text-muted">{t('admin.editor.reference.hidden')}</p>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Input label={t('admin.editor.reference.width')} type="number" min={5} step={1} value={refImage.widthM} onChange={(e) => setRefImage({ ...refImage, widthM: Math.max(5, Number(e.target.value) || 5) })} />
+                      <Input label={t('admin.editor.reference.rotation')} type="number" min={-180} max={180} step={1} value={refImage.rotation} onChange={(e) => setRefImage({ ...refImage, rotation: Number(e.target.value) || 0 })} />
+                    </div>
+                    <label className="flex flex-col gap-1 text-xs">
+                      <span>{t('admin.editor.reference.opacity', { value: Math.round(refImage.opacity * 100) })}</span>
+                      <input type="range" min={0.1} max={1} step={0.05} value={refImage.opacity} onChange={(e) => setRefImage({ ...refImage, opacity: Number(e.target.value) })} />
+                    </label>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <Button size="sm" variant="outline" onClick={centreReference} icon={<Move className="size-3.5" aria-hidden />}>
+                        {t('admin.editor.reference.centre')}
+                      </Button>
+                      {(
+                        [
+                          ['up', 0, 1, ArrowUp],
+                          ['down', 0, -1, ArrowDown],
+                          ['left', -1, 0, ArrowLeft],
+                          ['right', 1, 0, ArrowRight],
+                        ] as const
+                      ).map(([k, dx, dy, Icon]) => (
+                        <Button key={k} size="sm" variant="ghost" title={t(`admin.editor.reference.nudge.${k}`)} aria-label={t(`admin.editor.reference.nudge.${k}`)} onClick={() => nudgeReference(dx, dy)} icon={<Icon className="size-3.5" aria-hidden />}>
+                          <span className="sr-only">{t(`admin.editor.reference.nudge.${k}`)}</span>
+                        </Button>
+                      ))}
+                      <Button size="sm" variant="ghost" onClick={() => setRefImage(null)} icon={<Trash2 className="size-3.5" aria-hidden />}>
+                        {t('admin.editor.reference.remove')}
+                      </Button>
+                    </div>
+                    <p className="text-xs text-muted">
+                      {referenceFloor ? `${t('admin.editor.reference.floorHint', { floor: lt(referenceFloor.name, locale) })} ` : ''}
+                      {t('admin.editor.reference.registerHint')}{' '}
+                      <AppLink href={routes.admin.sources()} className="underline">
+                        {t('admin.editor.reference.registerLink')}
+                      </AppLink>
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
           </Section>
 
           {/* Layers */}

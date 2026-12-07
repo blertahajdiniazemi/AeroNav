@@ -1,6 +1,7 @@
 import type { AirportRecord, AirportSize, OperatingStatus } from '@/lib/map-package/types';
 import registry from '../../../../data/airports/airports.json';
 import coverageFile from '../../../../data/airports/osm-indoor-coverage.json';
+import sourcesFile from '../../../../data/airports/map-sources.json';
 import aliasFile from '../../../../data/airports/search-aliases.json';
 
 /** Shape of `data/airports/airports.json` (research registry seed). */
@@ -87,3 +88,7 @@ export interface OsmCoverageEntry {
 }
 const coverage = coverageFile as { schema?: string; airports?: Record<string, OsmCoverageEntry> };
 export const osmCoverageSurvey: Record<string, OsmCoverageEntry> = coverage.schema === 'aeronav.osm-indoor-coverage/1' ? (coverage.airports ?? {}) : {};
+
+const sources = sourcesFile as { schema?: string; airports?: Record<string, Record<string, unknown>> };
+/** Published-map catalogue entries by IATA code (reference links for reviewers; nothing is imported from them). */
+export const airportMapSources: Record<string, Record<string, unknown>> = sources.schema === 'aeronav.airport-map-sources/1' ? (sources.airports ?? {}) : {};

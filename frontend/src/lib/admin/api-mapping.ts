@@ -3,7 +3,7 @@
  * Kept free of fetch so they can be unit-tested; the API provider composes them.
  */
 import type { AirportRecord } from '@/lib/map-package/types';
-import type { AdminSource, AnalyticsSummary, AuditEntry, CommunityReport, OsmSurveySummary, Partner, ReportStatus, ResearchRow } from './types';
+import type { AdminSource, AnalyticsSummary, AuditEntry, CommunityReport, MapSourceFormat, MapSourcesSummary, OsmSurveySummary, Partner, ReportStatus, ResearchRow } from './types';
 
 /* ------------------------------------------------------------- wire shapes */
 
@@ -42,6 +42,7 @@ export interface ApiResearchRow {
   developmentPriority: number | null;
   notes: string | null;
   osmSurvey?: OsmSurveySummary | null;
+  mapSources?: MapSourcesSummary | null;
 }
 
 export interface ApiResearchUpdate {
@@ -160,6 +161,7 @@ export function researchFromApi(row: ApiResearchRow, airport?: { size?: string |
     priority: priorityFromApi(row.developmentPriority),
     notes: row.notes ?? null,
     osmSurvey: row.osmSurvey ?? null,
+    mapSources: row.mapSources ?? null,
   };
 }
 
@@ -288,5 +290,43 @@ export function osmSurveyFromEntry(entry: { fetchedAt?: string; radiusM?: number
     gatesWithCode: entry.gatesWithCode ?? null,
     candidates: entry.candidates ?? null,
     suggestedCoverage: suggested === 'none' || suggested === 'partial' || suggested === 'good' ? suggested : null,
+  };
+}
+
+const MAP_FORMATS = new Set(['interactive', 'pdf', 'image', 'app', 'other']);
+const REUSE_VALUES = new Set(['allowed', 'forbidden', 'unclear']);
+const CONFIDENCE_VALUES = new Set(['high', 'medium', 'low']);
+type Loose = Record<string, unknown>;
+
+const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
+const obj = (v: unknown): Loose | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Loose) : null);
+/** Keeps only objects with an https URL. */
+function httpsLinks(items: unknown): (Loose & { url: string })[] {
+  return Array.isArray(items) ? items.filter((i): i is Loose & { url: string } => !!obj(i) && typeof (i as Loose).url === 'string' && ((i as Loose).url as string).startsWith('https://')) : [];
+}
+
+/** Maps a catalogue entry (data/airports/map-sources.json) to the dashboard summary; invalid enum values become null or "other". */
+export function mapSourcesFromEntry(entry: Loose | null | undefined): MapSourcesSummary | null {
+  if (!entry) return null;
+  const terms = obj(entry.termsOfUse);
+  const osm = obj(entry.osmNotes);
+  return {
+    checkedAt: str(entry.checkedAt),
+    confidence: CONFIDENCE_VALUES.has(entry.confidence as string) ? (entry.confidence as MapSourcesSummary['confidence']) : null,
+    operator: str(entry.operator),
+    officialMaps: httpsLinks(entry.officialMaps).map((m) => ({
+      url: m.url,
+      title: str(m.title),
+      format: (MAP_FORMATS.has(m.format as string) ? m.format : 'other') as MapSourceFormat,
+      terminals: str(m.terminals),
+      levels: str(m.levels),
+      notes: str(m.notes),
+    })),
+    terms: terms ? { url: str(terms.url), quote: str(terms.quote), reuse: REUSE_VALUES.has(terms.reuse as string) ? (terms.reuse as 'allowed' | 'forbidden' | 'unclear') : null } : null,
+    provider: str(entry.thirdPartyMapProvider),
+    openData: httpsLinks(entry.openData).map((d) => ({ url: d.url, title: str(d.title), licence: str(d.licence), format: str(d.format), notes: str(d.notes) })),
+    commons: httpsLinks(entry.wikimediaCommons).map((c) => ({ url: c.url, title: str(c.title), licence: str(c.licence) })),
+    osmNote: osm ? { url: str(osm.url), summary: str(osm.summary) } : null,
+    partnerContactPage: str(entry.partnerContactPage),
   };
 }

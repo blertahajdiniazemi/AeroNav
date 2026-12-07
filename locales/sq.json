@@ -1204,6 +1204,29 @@
         "reviewHint": "Skaje që ndryshojnë zonën e sigurisë jashtë një zone kontrolli. Vizato zonën e kontrollit, korrigjo zonat ose fshi skajin.",
         "unattached": "Të palidhura",
         "unattachedHint": "Elemente që s'mund të lidheshin pa kaluar një mur ose që janë shumë larg një korridori. Vendosi dhe lidhi me dorë."
+      },
+      "reference": {
+        "title": "Imazh referimi",
+        "intro": "Vendos një plan kati ose skemë nën veglat e vizatimit dhe gjurmoje. Imazhi mbetet në këtë shfletues: nuk ngarkohet, nuk ruhet dhe nuk publikohet.",
+        "file": "Plan ose skemë (PNG, JPEG, WebP, SVG)",
+        "source": "Burimi dhe leja",
+        "sourcePlaceholder": "p.sh. Plan kati i operatorit, leje me shkrim e 2026-03-01",
+        "permission": "Kam të drejtë të gjurmoj nga ky imazh (leje e operatorit ose licencë e hapur)",
+        "hidden": "Imazhi shfaqet pasi të plotësohet burimi dhe të konfirmohet leja. Gjurmimi nga një hartë që nuk ke të drejtë ta përdorësh shkel të drejtën e autorit.",
+        "width": "Gjerësia (m)",
+        "rotation": "Rrotullimi (°)",
+        "opacity": "Tejdukshmëria: {value} %",
+        "centre": "Vendos në qendër të pamjes",
+        "nudge": {
+          "up": "Zhvendos 1 m në veri",
+          "down": "Zhvendos 1 m në jug",
+          "left": "Zhvendos 1 m në perëndim",
+          "right": "Zhvendos 1 m në lindje"
+        },
+        "remove": "Hiq",
+        "floorHint": "Shfaqet vetëm në katin {floor}.",
+        "registerHint": "Para publikimit, regjistro planin si burim me licencën e tij; publikimi mbetet i bllokuar derisa licencimi të zgjidhet.",
+        "registerLink": "Hap burimet"
       }
     },
     "imports": {
@@ -1362,7 +1385,8 @@
         "effort": "Përpjekja e vlerësuar",
         "publication": "Publikimi",
         "score": "Pikët e gatishmërisë",
-        "priority": "Prioriteti"
+        "priority": "Prioriteti",
+        "sources": "Harta të publikuara"
       },
       "filters": {
         "country": "Shteti",
@@ -1423,6 +1447,40 @@
         "suggested": "sugjerim: {value}",
         "detail": "Anketim OpenStreetMap ({date}, {radius} m rreth aeroportit): {features} elemente të brendshme, {levels} nivel(e), {gates} porta me kod, {candidates} kandidatë pikësorë.",
         "hint": "Numra nga OpenStreetMap (ODbL). Vlera e mbulimit është sugjerim; konfirmoje pasi të shikosh të dhënat."
+      },
+      "sources": {
+        "title": "Harta të gjetura në internet",
+        "hint": "Lidhje të gjetura me hulumtim në internet më {date}. Shërbejnë si referenca për verifikim, licencim dhe kërkesa partneriteti; asgjë nuk importohet prej tyre.",
+        "none": "Nuk u gjet hartë e publikuar",
+        "more": "+{count} të tjera",
+        "checked": "kontrolluar më {date}",
+        "operator": "Operatori: {name}",
+        "format": {
+          "interactive": "Interaktive",
+          "pdf": "PDF",
+          "image": "Imazh",
+          "app": "Vetëm në aplikacion",
+          "other": "Tjetër"
+        },
+        "terms": "Kushtet e përdorimit",
+        "reuse": {
+          "allowed": "Ripërdorimi lejohet",
+          "forbidden": "Ripërdorimi nuk lejohet",
+          "unclear": "Kushtet e ripërdorimit të paqarta"
+        },
+        "provider": "Ofruesi i hartës i emërtuar në faqe: {name}",
+        "openData": "Të dhëna të hapura",
+        "noOpenData": "Nuk u gjet asnjë grup i hapur të dhënash me gjeometrinë e terminaleve.",
+        "commons": "Wikimedia Commons",
+        "osm": "Komuniteti OpenStreetMap:",
+        "open": "Hap",
+        "partnerContact": "Faqja e kontaktit për partneritet dhe shtyp",
+        "confidence": "Besueshmëria e hulumtimit: {value}",
+        "confidenceValue": {
+          "high": "e lartë",
+          "medium": "e mesme",
+          "low": "e ulët"
+        }
       }
     },
     "community": {

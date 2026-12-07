@@ -1,0 +1,2387 @@
+{
+  "schema": "aeronav.airport-map-sources/1",
+  "checkedAt": "2026-12-07",
+  "method": "Desk research on the public internet: the operator's own website (terminal map pages, PDF downloads, terms of use), the operator's developer or open-data pages, national and municipal open-data portals, Wikimedia Commons and the OpenStreetMap wiki. One entry per registry airport; every link was opened on the date given in checkedAt. Nothing is downloaded or imported from these sources: they are references for verification, licensing decisions and partnership requests.",
+  "note": "Official terminal maps remain under their publishers' terms. Only sources with an explicit open licence (for example ODbL, CC BY, CC0) may feed a map package, and only after a reviewer has registered the source with its licence in the admin dashboard. Third-party providers are recorded when the operator's page names or loads them, or when the provider's own customer page names the airport (then marked 'per <provider>' and not confirmed on the operator's site).",
+  "airports": {
+    "AMS": {
+      "operator": "Royal Schiphol Group / Schiphol (footer of developer.schiphol.nl: '© Schiphol 2025'); schiphol.nl itself not readable",
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Operator site blocks automated fetches; map and legal pages are URL-only and unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.schiphol.nl/en/airport-maps/",
+          "title": "Airport maps",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Link text 'Airport maps' seen in developer.schiphol.nl footer; page returned HTTP 403 (Cloudflare) to both fetch tools, so format, terminals and levels are unverified."
+        },
+        {
+          "url": "https://www.schiphol.nl/nl/plattegronden",
+          "title": "Plattegronden (Dutch maps page)",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "URL from search results only; not fetched (HTTP 403); existence of downloadable maps unverified."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.schiphol.nl/en/disclaimer/",
+        "quote": null,
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "Mappedin (per Mappedin's airports page, https://www.mappedin.com/industries/airports/: daily GIS sync, wayfinding in the Schiphol app; not confirmed on the operator's site)",
+      "openData": [
+        {
+          "url": "https://developer.schiphol.nl/",
+          "title": "Schiphol Public Developer Portal (APIs)",
+          "licence": "API Terms and Conditions at https://developer.schiphol.nl/terms-and-conditions (text not readable, JS-rendered)",
+          "format": "REST APIs (per portal home page)",
+          "notes": "Home page mentions APIs, migration to new platform (legacy decommissioned Oct 2026) and links 'Airport maps'; no map-geometry or Wayfinding API visible in readable HTML; search snippets (unverified) describe a Wayfinding API with routes/PO…"
+        }
+      ],
+      "openDataSearched": [
+        "https://developer.schiphol.nl/ (fetched; API list pages are JS-rendered, no readable API names)",
+        "https://www.schiphol.nl/en/developer-center/ (HTTP 403)",
+        "https://data.overheid.nl/ (blocked by session network policy)",
+        "https://data.amsterdam.nl/ (blocked by session network policy)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EHAM_Layout.svg",
+          "title": "File:EHAM Layout.svg",
+          "licence": "CC BY 4.0 ('Airport Diagram - Amsterdam Schiphol (AMS)', 2025, own work; airfield diagram, not a terminal floor plan)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Schiphol",
+          "title": "Category:Maps of Schiphol",
+          "licence": "n/a (category; only EHAM_Layout.svg and Aerotropolis_Schematic.jpg; no terminal floor plans found)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/Organised_Editing/Activities/TomTom/Global_-_Building_Height_Imports/Netherlands_-_3D_BAG_Building_Heights_Import",
+        "summary": "TomTom organised edit added BAG height=* to 173 Schiphol Airport area buildings (phase 6, 24 June 2026); no OSM wiki page on indoor/terminal mapping of Schiphol found."
+      },
+      "partnerContactPage": "https://www.schiphol.nl/en/contact/",
+      "fetchFailures": [
+        {
+          "url": "https://www.schiphol.nl/en/",
+          "reason": "HTTP 403 Forbidden (Cloudflare) via WebFetch and direct HTTPS"
+        },
+        {
+          "url": "https://www.schiphol.nl/en/airport-maps/",
+          "reason": "HTTP 403 Forbidden (Cloudflare)"
+        },
+        {
+          "url": "https://www.schiphol.nl/en/developer-center/our-wayfinding-api-explored",
+          "reason": "HTTP 403 Forbidden"
+        },
+        {
+          "url": "https://www.schiphol.nl/en/disclaimer/",
+          "reason": "not fetched; host returns 403 to automated clients"
+        },
+        {
+          "url": "https://developer.schiphol.nl/apis and /terms-and-conditions",
+          "reason": "fetched (HTTP 200) but JavaScript-rendered; no API list or terms text in HTML"
+        },
+        {
+          "url": "https://news.schiphol.com/ and https://www.schiphol.com/",
+          "reason": "blocked by session network policy (host not allowed)"
+        }
+      ]
+    },
+    "BEG": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreadable; Commons category (58 files) has photos, logo, satellite view only; OSM wiki no results.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://data.gov.rs/sr/datasets/saobratshaj-mobilnost-saobratshajna-infrastruktura/",
+          "title": "Saobraćaj-Mobilnost-Saobraćajna infrastruktura (GU Kraljevo)",
+          "licence": "Srpska licenca za otvorene podatke (portal default: Open Licence 2.0)",
+          "format": "CSV, GeoJSON",
+          "notes": "Not about BEG: the only 'aerodrom'-tagged hit; City of Kraljevo transport layers incl. airport locations"
+        }
+      ],
+      "openDataSearched": [
+        "https://data.gov.rs/sr/datasets/?q=aerodrom",
+        "https://data.gov.rs/sr/datasets/?tag=aerodrom",
+        "https://data.gov.rs/sr/organizations/"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://beg.aero/eng",
+          "reason": "HTTP 403, Cloudflare JS challenge (cf-mitigated: challenge) via WebFetch and curl"
+        },
+        {
+          "url": "https://beg.aero/eng/node/607",
+          "reason": "HTTP 403, Cloudflare challenge (search snippet describes the official app as having a 'Terminal map'; unverified)"
+        },
+        {
+          "url": "https://beg.aero/sites/belgrade/files/pdf/apron_e_map_2.1.pdf",
+          "reason": "HTTP 403, Cloudflare challenge"
+        },
+        {
+          "url": "https://www.beg.aero/eng",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "BER": {
+      "operator": "Flughafen Berlin Brandenburg GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Map, terminals, terms, both PDFs and Commons pages read directly; interactive map vendor not verifiable.",
+      "officialMaps": [
+        {
+          "url": "https://ber.berlin-airport.de/en/orientation/site-plans.html",
+          "title": "Site plan (interactive map)",
+          "format": "interactive",
+          "terminals": "Terminals 1 and 2",
+          "levels": null,
+          "notes": "Page text: 'With our map you can easily find your way around the airport.' Map rendered by script https://maps.berlin-airport.de/lib/pcmap.js (operator subdomain). No PDF link on page."
+        },
+        {
+          "url": "https://ber.berlin-airport.de/de/orientierung/lageplaene.html",
+          "title": "Lageplan",
+          "format": "interactive",
+          "terminals": "Terminals 1 und 2",
+          "levels": null,
+          "notes": "German version of the site-plan page; same structure."
+        },
+        {
+          "url": "https://ber.berlin-airport.de/en/orientation/terminals.html",
+          "title": "Terminals",
+          "format": "other",
+          "terminals": "Terminal 1, Terminal 2",
+          "levels": "T1: E4, E3, E2, E1, E0Z, E0, U1, U2; T2: E1, E0",
+          "notes": "Text listing of functions per level (check-in E1, arrivals E0, rail U2 etc.); links 'Interactive map' to site-plans page; no embedded map."
+        },
+        {
+          "url": "https://ber.berlin-airport.de/content/dam/restartweb/no-language/content/orientierung/lageplaene/aussen/lageplan-ber-paxe-gesamt.pdf",
+          "title": "Berlin Brandenburg Airport – Overview (Stand 17.09.2024)",
+          "format": "pdf",
+          "terminals": "T1, T2, Cargo Center, Service Areas North/South, motorway access",
+          "levels": null,
+          "notes": "One-page A4 outdoor overview; no copyright line in the PDF."
+        },
+        {
+          "url": "https://corporate.berlin-airport.de/content/dam/corporate/en/unternehmen-presse/ber/flughafenanlagen-ber-en.pdf",
+          "title": "Airport facilities – Facts and figures (As of June 2025)",
+          "format": "pdf",
+          "terminals": "Terminal 1, Terminal 2",
+          "levels": "T1: U2, U1, E0, E0Z, E1, E2, E3, E4; T2: E0, E1",
+          "notes": "Corporate Communications text document describing each level; no drawings seen in extracted text."
+        },
+        {
+          "url": "https://app.berlin-airport.de",
+          "title": "BER App",
+          "format": "app",
+          "terminals": null,
+          "levels": null,
+          "notes": "Linked as 'BER App' from the site-plan page; not fetched."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://ber.berlin-airport.de/en/legal-information/nutzungsbedingungen.html",
+        "quote": "They may only be used in full or as excerpts for personal, not for commercial use.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "Situm positioning with Point Consulting 'Point Maps' for maps, POIs and routes in the BER app (per https://situm.com/en/blog-eng/vertical-transport/situm-point-consulting-and-digitas-pixelpark-integrate-an-indoor-navigation-system-for-berlin-airport/, 2023; not named on the operator's site)",
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de/suche?q=Flughafen+Berlin+Brandenburg",
+        "https://www.govdata.de/suche?q=Flughafen+Terminal",
+        "https://www.govdata.de/suche?q=Flughafen+Geb%C3%A4ude",
+        "https://daten.berlin.de/datensaetze?q=Flughafen"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Berlin_Brandenburg_Airport",
+          "title": "Category:Maps of Berlin Brandenburg Airport",
+          "licence": "category (per-file licences)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:BER_Terminals.png",
+          "title": "File:BER Terminals.png (Terminals des Flughafen Berlin Brandenburg, June 2020)",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Terminal-BER.png",
+          "title": "File:Terminal-BER.png (Terminal Flughafen Berlin Brandenburg, March 2012)",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Map_Berlin_Brandenburg_Airport.png",
+          "title": "File:Map Berlin Brandenburg Airport.png (Dec 2011)",
+          "licence": "CC BY 3.0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Map_Berlin_Brandenburg_Airport.svg",
+          "title": "File:Map Berlin Brandenburg Airport.svg (Jan 2012)",
+          "licence": "CC BY 3.0 (GFDL category also listed)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Map_Berlin-Brandenburg_Airport_BER.png",
+          "title": "File:Map Berlin-Brandenburg Airport BER.png (2021)",
+          "licence": "CC BY 2.5"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://corporate.berlin-airport.de/en/geschaeftspartner.html",
+      "fetchFailures": [
+        {
+          "url": "https://ber.berlin-airport.de/en/orientation/terminal-maps.html",
+          "reason": "HTTP 404 (guessed path)"
+        },
+        {
+          "url": "https://maps.berlin-airport.de/",
+          "reason": "not fetched: host not in session allowlist (map script origin)"
+        }
+      ]
+    },
+    "BSL": {
+      "operator": "Basel-Mulhouse Airport / EuroAirport Basel-Mulhouse-Freiburg (French-Swiss public establishment)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Interactive map and terms verified; PDF plan article and external portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://www.euroairport.com/en/plan",
+          "title": "Map of EuroAirport (interactive plan; FR /plan, DE /de/plan)",
+          "format": "interactive",
+          "terminals": "Not stated on page (no terminal or sector selector visible)",
+          "levels": "Floors navigation 1, 2, 3, 4, 5, 6 (unnamed)",
+          "notes": "Category filters: bars-restaurants, shopping, ATM, information desk, WC, business center, parking French/Swiss side. Built with MapLibre GL JS, PMTiles, Protomaps basemaps (unpkg/jsdelivr). No PDF link."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.euroairport.com/en/legal-notices-general-terms-of-use",
+        "quote": "Any partial or complete reproduction of the website's contents by any method whatsoever […] is prohibited without prior written agreement from Basel-Mulhouse Airport.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "none named; page loads open-source MapLibre GL JS, PMTiles and Protomaps libraries from unpkg.com and cdn.jsdelivr.net",
+      "openData": [
+        {
+          "url": "https://opendata.swiss/en/dataset/euroairport-tagliche-flugbewegungen-passagiere-und-fracht",
+          "title": "EuroAirport: Tägliche Flugbewegungen, Passagiere und Fracht",
+          "licence": "per search snippet: open use, source must be credited (not verified)",
+          "format": "XLS, JSON-LD per snippet",
+          "notes": "Seen in search snippet only; Canton Basel-Stadt traffic statistics, not buildings or floor plans"
+        }
+      ],
+      "openDataSearched": [
+        "https://www.data.gouv.fr/fr/datasets/?q=EuroAirport (unreachable; web-search snippets only)",
+        "https://opendata.swiss (unreachable)",
+        "https://data.bs.ch/explore/?q=EuroAirport (unreachable)"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.euroairport.com/en/media-corner",
+      "fetchFailures": [
+        {
+          "url": "https://support.euroairport.com/hc/en-us/articles/15273194334482-Plans-of-the-terminal-and-parkings",
+          "reason": "host not resolvable (search title suggests terminal/parking plans)"
+        },
+        {
+          "url": "https://www.euroairport.com/en/passengers-visitors.html",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:EuroAirport_Basel-Mulhouse-Freiburg",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=EuroAirport+indoor",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://www.openstreetmap.org/user/GZatka-EAP",
+          "reason": "host not resolvable (search lead only)"
+        },
+        {
+          "url": "https://www.data.gouv.fr/fr/datasets/?q=EuroAirport",
+          "reason": "host not resolvable; data.bs.ch and opendata.swiss also unreachable"
+        }
+      ]
+    },
+    "CDG": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreadable; no map or legal page found; Commons files are roof plans only.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://www.data.gouv.fr/datasets/transport-aerien-1",
+          "title": "Transport aérien ADP et +",
+          "licence": "not verified (portal blocked)",
+          "format": "not verified",
+          "notes": "Search result only; snippet says last updated 2019 with unavailable files; not about terminals or floor plans."
+        },
+        {
+          "url": "https://data.gouv.fr/en/datasets/infrastructures-de-recharge-pour-vehicules-electriques-paris-aeroports",
+          "title": "Infrastructures de Recharge pour Véhicules Électriques - Paris Aéroports",
+          "licence": "not verified (portal blocked)",
+          "format": "not verified",
+          "notes": "Search result only; EV charging points in airport car parks; no building geometry."
+        },
+        {
+          "url": "https://www.data.gouv.fr/datasets/part-des-vehicules-a-faibles-emissions-dans-le-renouvellement-dun-parc-organisation-aeroports-de-paris-sa",
+          "title": "Part des véhicules à faibles émissions dans le renouvellement d'un parc (organisation Aéroports de Paris SA)",
+          "licence": "not verified (portal blocked)",
+          "format": "CSV (per search snippet)",
+          "notes": "Search result only; fleet statistics, unrelated to maps."
+        }
+      ],
+      "openDataSearched": [
+        "https://www.parisaeroport.fr/ (Imperva/Incapsula JS challenge; unreadable)",
+        "https://www.groupe-adp.com/ and https://www.groupeadp.fr/ (blocked by session network policy)",
+        "https://www.data.gouv.fr/ (blocked by session network policy)",
+        "https://opendata.paris.fr/ (blocked by session network policy)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Grand_plan_Roissy_CDG_Terminal_1.jpg",
+          "title": "File:Grand plan Roissy CDG Terminal 1.jpg",
+          "licence": "CC BY-SA 4.0 (own work, Julien.scavini; 'plan de toiture', roof plan of Terminal 1, 2017 state; not an interior floor plan)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Grand_plan_Roissy_CDG_Terminal_2.jpg",
+          "title": "File:Grand plan Roissy CDG Terminal 2.jpg",
+          "licence": "CC BY-SA 4.0 (own work, Julien.scavini; roof plan of Terminal 2 facilities, 2017 state)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LFPG_Layout.svg",
+          "title": "File:LFPG Layout.svg",
+          "licence": "CC BY 4.0 ('Airport Diagram', 2016/2024; airfield diagram)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schema_Roissy.png",
+          "title": "File:Schema Roissy.png",
+          "licence": "CC BY-SA 3.0 ('Schema of Paris-CdG Airport', 2012)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Diagrams_of_Paris-Charles_de_Gaulle_Airport",
+          "title": "Category:Diagrams of Paris-Charles de Gaulle Airport",
+          "licence": "n/a (category holding the four files above)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/Talk:Simple_Indoor_Tagging",
+        "summary": "Talk page of Simple Indoor Tagging: one mapper reports (April 2017) having mapped Terminal 1 with local level notation. No wiki page for the airport; extent of indoor data undocumented."
+      },
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://www.parisaeroport.fr/en and https://www.parisaeroport.fr/",
+          "reason": "Imperva Incapsula bot challenge: 302 loop and 212-byte script-only body; WebFetch returned empty content"
+        },
+        {
+          "url": "https://www.groupe-adp.com/ and https://www.groupeadp.fr/",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://www.data.gouv.fr/ and https://opendata.paris.fr/",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "(web search for parisaeroport.fr map/legal pages)",
+          "reason": "site: searches returned only third-party guides; search budget exhausted before further attempts"
+        }
+      ]
+    },
+    "CGN": {
+      "operator": "Flughafen Köln/Bonn GmbH (search snippets only; site returned HTTP 403)",
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "No official page could be read; every item derives from search-result snippets and is unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.koeln-bonn-airport.de/fluggaeste/kontakt-service/wegweiser.html",
+          "title": "Wegweiser und Lageplan Köln Bonn Airport",
+          "format": "pdf",
+          "terminals": null,
+          "levels": null,
+          "notes": "Search snippet only: 'Terminal-Wegweiser mit Lageplan als PDF (854 kB)' plus 'Park-Wegweiser'; quote 'Mit unserem Terminalplan (Lageplan) ... finden Sie sich in den Terminals ... zurecht.' Page not fetched (403)."
+        },
+        {
+          "url": "https://www.koeln-bonn-airport.de/am-airport/wegweiser.html",
+          "title": "Köln Bonn Airport Wegweiser zum Download",
+          "format": "pdf",
+          "terminals": null,
+          "levels": null,
+          "notes": "Search snippet only: 'Lageplan des gesamten Flughafen-Areals als PDF (2 MB)'. Page not fetched (403)."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.koeln-bonn-airport.de/en/service/imprint.html",
+        "quote": "[search snippet, page 403] explicit reference must be made to the copyright and property rights of Flughafen Köln/Bonn GmbH",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.offenedaten-koeln.de (web search only; host unreachable)",
+        "https://open.nrw (web search only; unreachable)",
+        "https://www.govdata.de (web search only; unreachable)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EDDK_Layout.svg",
+          "title": "File:EDDK Layout.svg (snippet: 'Airport Diagram - Köln-Bonn Airport (CGN)', aeronautical)",
+          "licence": "CC BY 4.0 per search snippet (unverified)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Cologne-Airport-Diagram.png",
+          "title": "File:Cologne-Airport-Diagram.png (snippet: DoD aeronautical diagram)",
+          "licence": "not verified"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Terminal_1_of_Cologne_Bonn_Airport",
+          "title": "Category:Terminal 1 of Cologne Bonn Airport / Category:Terminal 2 of Cologne Bonn Airport (photos)",
+          "licence": "n/a (category)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/MENTZ_GmbH/Beispiele_von_Bauwerken",
+        "summary": "Search snippet only (page unreachable): MENTZ table lists 'Köln/Bonn Flughafen' with empty status/notes fields."
+      },
+      "partnerContactPage": "https://www.koeln-bonn-airport.de/unternehmen/newsroom/kontakte.html",
+      "fetchFailures": [
+        {
+          "url": "https://www.koeln-bonn-airport.de/ (also /de/, /en/at-the-airport/airport-map.html, wegweiser.html, serviceseiten/impressum.html, en/service/imprint.html)",
+          "reason": "HTTP 403 Forbidden on every path for the fetch client; sandbox curl check denied by permission policy"
+        },
+        {
+          "url": "https://koeln-bonn-airport.de/",
+          "reason": "bare host not resolvable / not in allow-list"
+        },
+        {
+          "url": "https://www.offenedaten-koeln.de/dataset?q=flughafen",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://commons.wikimedia.org/... ; https://wiki.openstreetmap.org/... ; https://www.govdata.de/...",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "DOH": {
+      "operator": "Hamad International Airport (privacy notice names controller 'Qatar Company for Airports Operation and Management W.L.L.'; About page shows MATAR logo)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Interactive map page verified; no terms page exists; open data and Commons unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.dohahamadairport.com/airport-guide/at-the-airport/maps",
+          "title": "Interactive Map",
+          "format": "interactive",
+          "terminals": null,
+          "levels": null,
+          "notes": "Route finder (Starting Point, Destination Point, 'Start Navigation', turn-by-turn text) and quick searches; only area named is 'Concourse A'. Arabic: /ar/airport-guide/at-the-airport/maps. No PDF, no provider credit."
+        },
+        {
+          "url": "https://www.dohahamadairport.com/",
+          "title": "Download our App (footer)",
+          "format": "app",
+          "terminals": null,
+          "levels": null,
+          "notes": "Footer text: 'Track your flights, Explore Real time navigation on Maps and more'; App Store / Google Play links."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.dohahamadairport.com/",
+        "quote": "© Copyright 2026 Hamad International Airport. All Rights Reserved.",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "Visioglobe (per https://visioglobe.com/airports: indoor map integrated in the Hamad International Airport app; Pointr also lists the airport as a customer logo; not confirmed on the operator's site)",
+      "openData": [],
+      "openDataSearched": [
+        "https://www.data.gov.qa/explore/?q=airport (ENOTFOUND in session; web search found no data.gov.qa results)",
+        "https://www.dohahamadairport.com (no open-data/developer/API section found)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_OSM_map.svg",
+          "title": "File:Hamad International Airport OSM map.svg (OpenStreetMap-derived map, 2015)",
+          "licence": "CC BY-SA 2.0 Generic; underlying data ODbL (read on en.wikipedia.org File: page, which states the file is from Commons)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Hamad_International_Airport",
+          "title": "Category:Hamad International Airport",
+          "licence": "n/a (not fetchable; name seen on en.wikipedia.org article)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.dohahamadairport.com/contact_list",
+      "fetchFailures": [
+        {
+          "url": "https://dohahamadairport.com/airport-guide/at-the-airport/maps",
+          "reason": "ENOTFOUND on non-www host (www host works)"
+        },
+        {
+          "url": "https://www.dohahamadairport.com/terms-and-conditions",
+          "reason": "HTTP 404 (privacy notice mentions 'Terms and Conditions' without linking them)"
+        },
+        {
+          "url": "https://www.dohahamadairport.com/sitemap.xml",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://www.data.gov.qa/explore/?q=airport",
+          "reason": "ENOTFOUND (3 attempts)"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/hia-qatar/id1037983478",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Hamad_International_Airport",
+          "reason": "ENOTFOUND"
+        }
+      ]
+    },
+    "DTM": {
+      "operator": "Flughafen Dortmund GmbH (search snippets only; site unreachable)",
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreachable from this session; all items are search-result snippets, unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.dortmund-airport.com/de/orientierung-am-flughafen",
+          "title": "Orientierung & Service am Dortmund Airport",
+          "format": "other",
+          "terminals": "single terminal (per snippets)",
+          "levels": "snippet: 'Überblick über die verschiedenen Ebenen des Terminals'; Ankunftsebene (Ebene 0), Besucherterrasse Ebene 2",
+          "notes": "Search snippet only: Terminalplan with download option and virtual tour; file type not seen. English: /en/finding-your-way. Page not fetched (host unreachable)."
+        },
+        {
+          "url": "https://www.dortmund-airport.com/en/brochures-and-maps",
+          "title": "Brochures and Maps (German: /de/info-material)",
+          "format": "pdf",
+          "terminals": null,
+          "levels": null,
+          "notes": "Search snippet only: Orientierungsplan PDF for getting to the airport (car, public transport, parking). Not fetched."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.dortmund-airport.com/de/impressum",
+        "quote": "[search snippet, unreachable] the provided graphical material always remains in the property of Flughafen Dortmund GmbH",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://ckan.open.nrw.de/dataset/flughafen-rvr",
+          "title": "Flughafen - Flugbewegungen und Fluggastaufkommen (traffic statistics, not buildings)",
+          "licence": "dl-de/by-2-0 per search snippet (unverified)",
+          "format": "CSV, RDF/XML per snippet",
+          "notes": "Search result only; page not fetched. Tangential."
+        },
+        {
+          "url": "https://open.nrw/dataset/gebaude-do",
+          "title": "Gebäude Dortmund (city-wide building footprints; airport inclusion not confirmed)",
+          "licence": "not seen",
+          "format": "not seen",
+          "notes": "Search result only; page not fetched. No terminal floor-plan dataset found."
+        }
+      ],
+      "openDataSearched": [
+        "https://open-data.dortmund.de / https://opendata.dortmund.de (web search only; unreachable)",
+        "https://open.nrw and https://ckan.open.nrw.de (web search only; unreachable)",
+        "https://www.govdata.de (web search only; unreachable)",
+        "https://opendata.ruhr (web search only)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Dortmund_airport_map.png",
+          "title": "File:Dortmund airport map.png (snippet: 2010 OSM-derived site map labelling terminal, GA terminal, tower; no interior)",
+          "licence": "CC BY-SA 2.0 per search snippet (unverified)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Dortmund_Airport",
+          "title": "Category:Dortmund Airport (search result only)",
+          "licence": "n/a (category)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.dortmund-airport.com/en/press/media-archive",
+      "fetchFailures": [
+        {
+          "url": "https://www.dortmund-airport.com/ (and /de, /de/de/orientierung-am-flughafen)",
+          "reason": "host not resolvable / not in session allow-list (only www.dortmund-airport.de is allowed)"
+        },
+        {
+          "url": "https://www.dortmund-airport.de/ (and /de/orientierung-am-flughafen)",
+          "reason": "HTTP 301 to www.dortmund-airport.com, which cannot be fetched"
+        },
+        {
+          "url": "https://commons.wikimedia.org/... ; https://wiki.openstreetmap.org/... ; https://www.govdata.de/...",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "DUS": {
+      "operator": "Flughafen Düsseldorf GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "All official map pages, PDF link, legal notice and press page read directly; third-party items flagged unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.dus.com/en/inform/location-map",
+          "title": "Location Map / Departures Map",
+          "format": "interactive",
+          "terminals": "Single terminal; Piers A, B, C",
+          "levels": "Departures level (E1), Arrivals level (E0); text also names Gallery Level, Level 3, Underground Level",
+          "notes": "'Click on the icons for more information!'; map loads dynamically ('Lädt ...'). German: /de-de/informieren/lageplan. Also /departures-map."
+        },
+        {
+          "url": "https://www.dus.com/en/inform/location-map/arrivals-map",
+          "title": "Arrivals Map",
+          "format": "interactive",
+          "terminals": "Single terminal",
+          "levels": "Arrivals level (E0)",
+          "notes": "'Here you see the map with the most relevant information for arriving passengers.' German: /de-de/informieren/lageplan/lageplan-ankunft."
+        },
+        {
+          "url": "https://www.dus.com/en/inform/location-map/airport-map",
+          "title": "Airport Map (whole-airport view)",
+          "format": "interactive",
+          "terminals": "Terminal, piers A/B/C, parking garages P3, P5, P7, P8",
+          "levels": null,
+          "notes": "'Use the buttons to switch to another map.' Quick-finder table of services. German: /de-de/informieren/lageplan/geländeübersicht."
+        },
+        {
+          "url": "https://www.dus.com/-/media/dus/reisende/shoppen-und-geniessen/lageplan/lageplan_shops-und-restaurants_0826.ashx",
+          "title": "Site map (PDF) of the shops and restaurants",
+          "format": "pdf",
+          "terminals": null,
+          "levels": null,
+          "notes": "Linked from location-map pages as 'site map (PDF)'; served as .ashx. File not opened."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.dus.com/en/data-protection",
+        "quote": "They cannot be used on other websites without written permission from Düsseldorf Airport.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://opendata.duesseldorf.de/dataset/bahnh%C3%B6fe-d%C3%BCsseldorf",
+          "title": "Bahnhöfe in Düsseldorf (tangential: includes airport rail station points, not buildings)",
+          "licence": "dl-de/zero-2-0 per search snippet (unverified)",
+          "format": "GeoJSON/KML/CSV/JSON per snippet",
+          "notes": "Search result only; page not fetched. No terminal/floor-plan dataset found."
+        }
+      ],
+      "openDataSearched": [
+        "https://opendata.duesseldorf.de (web search only; host unreachable)",
+        "https://open.nrw and https://ckan.open.nrw.de (web search only; unreachable)",
+        "https://www.govdata.de (web search only; unreachable)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EDDL_Layout.svg",
+          "title": "File:EDDL Layout.svg (snippet: 'Airport Diagram - Düsseldorf Airport (DUS)', aeronautical layout)",
+          "licence": "CC BY 4.0 per search snippet (unverified)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:D%C3%BCsseldorf_Airport",
+          "title": "Category:Düsseldorf Airport (search result only; no floor plans surfaced)",
+          "licence": "n/a (category)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/%C3%96V_Firma_Mentz_Datenverarbeitung_GmbH/Erfassung_der_Bauwerke",
+        "summary": "Search snippet only (page unreachable): MENTZ GmbH progress table lists 'Düsseldorf Flughafen' with stairs/tunnels/relations recorded; terminal row empty."
+      },
+      "partnerContactPage": "https://www.dus.com/en/corporation/presse",
+      "fetchFailures": [
+        {
+          "url": "https://www.dus.com/en/at-the-airport/airport-map",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://opendata.duesseldorf.de/dataset?q=flughafen",
+          "reason": "host not resolvable / not in allow-list"
+        },
+        {
+          "url": "https://commons.wikimedia.org/... ; https://wiki.openstreetmap.org/... ; https://www.govdata.de/...",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "DXB": {
+      "operator": "Dubai Airports",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Map and terms pages fetched, but map is JS-rendered and portals were unreachable.",
+      "officialMaps": [
+        {
+          "url": "https://www.dubaiairports.ae/maps-home",
+          "title": "Airport Maps / DXB Express Maps",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Hub page linking to /express-maps with area filters departure, arrivals, connectingflights, publicarea. No PDFs, no static map images, no provider credit."
+        },
+        {
+          "url": "https://www.dubaiairports.ae/express-maps",
+          "title": "DXB Express Maps | Interactive Dubai Airport Maps",
+          "format": "interactive",
+          "terminals": null,
+          "levels": null,
+          "notes": "JS-rendered; text shows Search, Services and 'Get my route' controls only. Image assets sit under a folder named 'pointr' (not a visible credit)."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.dubaiairports.ae/terms-of-use",
+        "quote": "© Dubai Airports, All Rights Reserved",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "none named on the operator's site; Visioglobe and Pointr both show Dubai Airports as a customer logo (https://visioglobe.com/airports, https://www.pointr.tech/sectors/aviation)",
+      "openData": [
+        {
+          "url": "https://www.dubaipulse.gov.ae/organisation/dubai-airports/service/dubai-airports-flight-info",
+          "title": "Dubai Airports – Flight Information (arrivals/departures)",
+          "licence": "not seen (page not fetched)",
+          "format": "CSV and request-based API (per search snippet)",
+          "notes": "Seen only in WebSearch snippets: flight-status fields (flight number, terminal, status); no building or map geometry mentioned."
+        }
+      ],
+      "openDataSearched": [
+        "https://www.dubaipulse.gov.ae (ENOTFOUND in session; web-search snippets only)",
+        "https://bayanat.ae (ENOTFOUND; web search returned no bayanat.ae dataset pages)",
+        "https://dubaiairports.ae/corporate (no open-data/developer/API links)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:OMDB_Layout.svg",
+          "title": "File:OMDB Layout.svg ('Airport Diagram - Dubai (DXB)', CellarDoor85, 2016, revised 2025)",
+          "licence": "CC BY 4.0 (read on en.wikipedia.org File: page, which states the file is from Commons)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Dubai_International_Airport",
+          "title": "Category:Dubai International Airport",
+          "licence": "n/a (not fetchable; name seen on en.wikipedia.org article)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://dubaiairports.ae/corporate",
+      "fetchFailures": [
+        {
+          "url": "https://www.dubaipulse.gov.ae/organisation/dubai-airports/service/dubai-airports-flight-info",
+          "reason": "ENOTFOUND (3 attempts, also after allowlisting)"
+        },
+        {
+          "url": "https://bayanat.ae/",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://media.dubaiairports.ae/dxb-set-to-welcome-36-million-guests-over-eid-holiday-peak/",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Dubai_International_Airport",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=%22Dubai+International+Airport%22",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://community.openstreetmap.org/search?q=...",
+          "reason": "ENOTFOUND"
+        }
+      ]
+    },
+    "FCO": {
+      "operator": "Aeroporti di Roma S.p.A. (company subject to management and coordination by Mundys S.p.A.)",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Map, legal, digital-airport and business pages fetched directly; only the Situm host unreachable.",
+      "officialMaps": [
+        {
+          "url": "https://www.adr.it/web/aeroporti-di-roma-en/pax-fco-airport-map",
+          "title": "Airport map (Fiumicino)",
+          "format": "image",
+          "terminals": "Terminal 1 and Terminal 3; boarding areas A1-3, A21-27, A31-52, A61-83, E1-8, E11-24, E31-44, E51-61",
+          "levels": "Floor 0 Arrivals, Floor 1 Departures, Floor 2 Mezzanine per terminal; boarding-area maps per floor",
+          "notes": "Static JPG/PNG maps hosted under adr.it/documents/...; several links are extension-less 'documents/d/guest/...' (type unconfirmed); general view, routes and walkway maps too; no interactive embed or provider credit."
+        },
+        {
+          "url": "https://www.adr.it/pax-fco-mappa-dell-aeroporto",
+          "title": "Mappa dell'aeroporto (Italian)",
+          "format": "image",
+          "terminals": null,
+          "levels": null,
+          "notes": "Italian counterpart linked from the adr.it home page; not separately fetched."
+        },
+        {
+          "url": "https://www.adr.it/web/aeroporti-di-roma-en/fiumicino-shopping-maps",
+          "title": "Shop&Eat Maps - Fiumicino",
+          "format": "image",
+          "terminals": null,
+          "levels": null,
+          "notes": "Shows general FCO map image (generalFCOmap.png) and describes retail maps by boarding area; no provider credit."
+        },
+        {
+          "url": "https://adr.maps.situm.com/fiumicino_web?wl=true&lng=it",
+          "title": "Interactive digital maps (linked from adr.it/aeroporto-digitale)",
+          "format": "interactive",
+          "terminals": null,
+          "levels": null,
+          "notes": "Link seen on ADR 'Aeroporto digitale' page, which also describes the Digiport app; host blocked by session network policy so content unverified."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.adr.it/web/aeroporti-di-roma-en/azn-copyright",
+        "quote": "Unless expressly authorised by ADR, the user undertakes not to modify or use (for free or at a charge) the content",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "Situm (visible only as link domain adr.maps.situm.com on https://www.adr.it/aeroporto-digitale; not named in text)",
+      "openData": [
+        {
+          "url": "https://www.adr.it/web/aeroporti-di-roma-en/bsn-traffic-data",
+          "title": "ADR Traffic data (Aviation Business Development)",
+          "licence": "not stated (page not fetched)",
+          "format": "web page",
+          "notes": "Only data offering linked from the business section; traffic statistics, no API or map geometry."
+        }
+      ],
+      "openDataSearched": [
+        "https://www.adr.it/web/aeroporti-di-roma-en/business (fetched: no API, developer or open-data mention)",
+        "https://www.dati.gov.it/ (blocked by session network policy)",
+        "https://dati.comune.roma.it/ (blocked by session network policy)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Terminal_3_Map_in_Fiumicino_Airport.01.jpg",
+          "title": "File:Terminal 3 Map in Fiumicino Airport.01.jpg",
+          "licence": "CC BY-SA 4.0 (own work 2020; camera metadata suggests a photograph of a terminal map board)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Terminal_3_Map_in_Fiumicino_Airport.02.jpg",
+          "title": "File:Terminal 3 Map in Fiumicino Airport.02.jpg",
+          "licence": "CC BY-SA 4.0 (same series)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Fiumicino_terminal_map.jpg",
+          "title": "File:Fiumicino terminal map.jpg",
+          "licence": "CC BY-SA 3.0 (user drawing made 'with help from Google Earth and Fiumicino Airport's terminal maps'; derivative-work caution)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Fiumicino_Airport_map_OSM_Terminals_he.svg",
+          "title": "File:Fiumicino Airport map OSM Terminals he.svg",
+          "licence": "CC BY-SA 3.0 (2014, Hebrew labels, OSM-based terminals map)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LIRF_Layout.svg",
+          "title": "File:LIRF Layout.svg",
+          "licence": "CC BY 4.0 ('Airport Diagram', 2025; airfield diagram)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.adr.it/web/aeroporti-di-roma-en/business",
+      "fetchFailures": [
+        {
+          "url": "https://adr.maps.situm.com/fiumicino_web?wl=true&lng=en",
+          "reason": "blocked by session network policy (host not allowed)"
+        },
+        {
+          "url": "https://www.dati.gov.it/ and https://dati.comune.roma.it/",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://www.adr.it/documents/d/guest/t1-q-ta-6-19-09-25 (HEAD)",
+          "reason": "HTTP 202 with empty body on HEAD; file type not confirmed without downloading"
+        }
+      ]
+    },
+    "FMM": {
+      "operator": "Flughafen Memmingen GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Nine .com pages read (home, FAQ, facilities, flying, access, contact, press, legal): no map found; .de site unchecked.",
+      "officialMaps": [],
+      "termsOfUse": {
+        "url": "https://www.memmingen-airport.com/legal-notice/",
+        "quote": "Any instance of reprinting, reproduction and distribution of the contents of these web pages",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de/suche?q=Flughafen+Memmingen",
+        "https://www.govdata.de/suche?q=Flughafen+Terminal",
+        "https://open.bydata.de/datasets?query=Flughafen"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Flughafen_Memmingen",
+          "title": "Category:Flughafen Memmingen (no maps subcategory seen)",
+          "licence": "category (per-file licences)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Memmingen_Airport_Arrivals_Building.png",
+          "title": "File:Memmingen Airport Arrivals Building.png ('new arrivals hall', 2025; image type not verified)",
+          "licence": "CC0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Memmingen_Airport_Gates_Annex.png",
+          "title": "File:Memmingen Airport Gates Annex.png ('new gates annex building for gate 6/7', 2025; image type not verified)",
+          "licence": "CC0"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.memmingen-airport.com/companies-business/press/",
+      "fetchFailures": [
+        {
+          "url": "https://www.memmingen-airport.de/",
+          "reason": "not attempted: German host not in session allowlist (press page links its EN media library there)"
+        }
+      ]
+    },
+    "FRA": {
+      "operator": "Fraport AG",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Operator pages and terms read directly; interactive map host, Commons, OSM wiki and open-data portals unreachable.",
+      "officialMaps": [
+        {
+          "url": "https://www.frankfurt-airport.com/en/airport-guide/orientation/airport-map.html",
+          "title": "Airport Map",
+          "format": "other",
+          "terminals": "Terminal 1 (Gates A–C, Z), Terminal 3 (Gates G, H, J); 'Terminal 2 is currently closed'",
+          "levels": null,
+          "notes": "Landing page only; button 'To the Airport Map' leads to map.frankfurt-airport.com. Same page also at /en/at-the-airport/orientation/airport-map.html. No PDF, image or app link on page."
+        },
+        {
+          "url": "https://map.frankfurt-airport.com/",
+          "title": "Frankfurt Airport interactive map (map.frankfurt-airport.com)",
+          "format": "interactive",
+          "terminals": "Deep links seen: ?poi=terminal-1, ?poi=terminal-3&zoom=17, ?poi=fernbahnhof, ?poi=regionalbahnhof, ?poi=busbahnhof, ?search=infogate",
+          "levels": null,
+          "notes": "Host could not be fetched in this session (not resolvable); only link targets seen on operator pages. Levels and provider unknown."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.frankfurt-airport.com/en/footer/termsofuse.html",
+        "quote": "It is only permissible to use this content after obtaining the written consent of Fraport or the provider concerned.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de (web search only; host unreachable)",
+        "https://offenedaten.frankfurt.de (web search only; host unreachable)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Frankfurt-Main_Airport_Map_DE.png",
+          "title": "File:Frankfurt-Main Airport Map DE.png (search result only, page not fetchable)",
+          "licence": "not verified"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Frankfurt-Main_Airport_Map_EN.png",
+          "title": "File:Frankfurt-Main Airport Map EN.png (search result only)",
+          "licence": "not verified"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Frankfurt_Airport",
+          "title": "Category:Maps of Frankfurt Airport (search result only)",
+          "licence": "n/a (category)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Frankfurt-Airport-Diagram.png",
+          "title": "File:Frankfurt-Airport-Diagram.png (snippet: DoD aeronautical diagram, not a terminal map)",
+          "licence": "not verified"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/Arbeitstreffen_Indoor_OSM_2022",
+        "summary": "Search snippet only (page unreachable): 2022 indoor-OSM meeting in Frankfurt listed 'Bahnhofs- und Flughafenkarten' as a topic; nothing FRA-specific found."
+      },
+      "partnerContactPage": "https://www.frankfurt-airport.com/en/contacts/general-contacts/contacts.html",
+      "fetchFailures": [
+        {
+          "url": "https://map.frankfurt-airport.com/",
+          "reason": "host not resolvable / not in session allow-list"
+        },
+        {
+          "url": "https://www.fraport.com/en/newsroom.html",
+          "reason": "host not resolvable / not in allow-list"
+        },
+        {
+          "url": "https://www.frankfurt-airport.com/en/airport-guide/maps.html",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://www.frankfurt-airport.com/en/footer/download-center.html",
+          "reason": "HTTP 404 (also /de/ variant)"
+        },
+        {
+          "url": "https://www.frankfurt-airport.com/de/airport-guide/orientation/airport-map.html",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://commons.wikimedia.org/...",
+          "reason": "DNS not resolvable (listed in allow-list but failed twice)"
+        }
+      ]
+    },
+    "GVA": {
+      "operator": "Genève Aéroport (Geneva International Airport)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Official PDF map and terms verified; no interactive map seen; external portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://www.gva.ch/content/dam/gva-aem/documents/passengers/preparation-voyage/informations-g%C3%A9n%C3%A9rales/infos-t1/plan_complet_AIG23.pdf",
+          "title": "View the map (PDF) / Discover the Terminal 1 map",
+          "format": "pdf",
+          "terminals": "Terminal 1 (PDF text labels: Terminal 1 de Genève Aéroport, Enregistrement/check-in, Gates A, B, C, D; a 'Terminal 2' label also present)",
+          "levels": "No level labels in extractable PDF text",
+          "notes": "Linked from info-t1 page; 1 page A3, Adobe Illustrator, dated 2023-08-28, internal title v0.2_plan2023_complet_AIG23; no copyright/credit line in text layer."
+        },
+        {
+          "url": "https://www.gva.ch/en/passengers/travel-preparation/general-information/info-t1",
+          "title": "Terminal 1 information (hosts the map link)",
+          "format": "other",
+          "terminals": "Terminal 1",
+          "levels": null,
+          "notes": "Page section 'View the terminal map'; no interactive map on gva.ch pages fetched; T2 page (info-t2) has no map."
+        },
+        {
+          "url": "https://www.gva.ch/content/dam/gva-aem/images/passengers/preparation-voyage/informations-g%C3%A9n%C3%A9rales/secteur-france/Acc%C3%A8s%20Secteur%20France%20Gen%C3%A8ve%20A%C3%A9roport.jpg/_jcr_content/renditions/rendition_320.webp",
+          "title": "Accès Secteur France Genève Aéroport",
+          "format": "image",
+          "terminals": "France Sector",
+          "levels": null,
+          "notes": "Road-access graphic on the France Sector page, not a terminal floor plan."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.gva.ch/en/pages-speciales/conditions-d-utilisation-et-copyright",
+        "quote": "Reproduction of resources, in whole or in part, in any written or electronic form, is permitted only with explicit reference to Genève Aéroport.",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "Visioglobe (per https://visioglobe.com/airports: testimonial and logo; not confirmed on the operator's site)",
+      "openData": [
+        {
+          "url": "https://ckan.opendata.swiss/fr/dataset/aeroport-schema-dagglomeration-3",
+          "title": "Aéroport schéma d'agglomération 3 (SITG via opendata.swiss)",
+          "licence": "not verified (portal unreachable)",
+          "format": "vector .zip per search snippet",
+          "notes": "Seen in search snippet only; planning geodata, not floor plans. Snippets also list Genève Aéroport aircraft-noise curves (not buildings)."
+        }
+      ],
+      "openDataSearched": [
+        "https://opendata.swiss/en/dataset?q=aéroport+genève (unreachable; web-search snippets only)",
+        "https://ge.ch/sitg (unreachable)"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.gva.ch/en/professionals",
+      "fetchFailures": [
+        {
+          "url": "https://www.gva.ch/en/Site/Passagers/Preparation-voyage/Informations-et-hebergement/Horaires-d-ouverture-et-reglement",
+          "reason": "HTTP 404 (old URL from search)"
+        },
+        {
+          "url": "https://gva.ch/en/Site/Passagers/Acces-Transports/Plan/Terminal-2",
+          "reason": "bare host gva.ch not resolvable (www.gva.ch works)"
+        },
+        {
+          "url": "https://newsroom.gva.ch/maps-and-indoor-geolocation-from-apple-maps/",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Geneva_International_Airport",
+          "reason": "host not resolvable (search snippet: category has 9 files, names unknown)"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=Genève+Aéroport+indoor",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://opendata.swiss/en/dataset?q=aéroport+genève",
+          "reason": "host not resolvable; ge.ch/sitg also unreachable"
+        }
+      ]
+    },
+    "HAJ": {
+      "operator": "Flughafen Hannover-Langenhagen GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Static plans, disclaimer, press and B2B pages read directly; third-party sources only via search snippets.",
+      "officialMaps": [
+        {
+          "url": "https://www.hannover-airport.de/am-flughafen/uebersichtsplaene/",
+          "title": "Übersichtspläne",
+          "format": "other",
+          "terminals": "Terminals A, B, C, D (text: Terminal D reached on foot from Terminals A–C via level E1)",
+          "levels": "Text names Abflugebene/Ankunftsebene and E1; PDF/JPG content not opened",
+          "notes": "Static plans only, no interactive map or app. Page states plans 'können leider nicht vollständig barrierefrei zur Verfügung gestellt werden'."
+        },
+        {
+          "url": "https://www.hannover-airport.de/fileadmin/bilder/Am_Flughafen/Uebersichtsplaene/HAJ_Lageplan.pdf",
+          "title": "Grafik Übersichtsplan der Terminals",
+          "format": "pdf",
+          "terminals": "Terminals (A–D per page text)",
+          "levels": null,
+          "notes": "Linked from Übersichtspläne page; file not opened."
+        },
+        {
+          "url": "https://www.hannover-airport.de/fileadmin/bilder/Am_Flughafen/Uebersichtsplaene/HAJ_Lageplan.jpg",
+          "title": "TERMINALPLAN ALS DOWNLOAD",
+          "format": "image",
+          "terminals": "Terminals (A–D per page text)",
+          "levels": null,
+          "notes": "JPG version of the terminal plan; file not opened."
+        },
+        {
+          "url": "https://www.hannover-airport.de/fileadmin/bilder/Am_Flughafen/Uebersichtsplaene/Zeichenflaeche_1-100.jpg",
+          "title": "Lageplan: Weg zu Terminal D",
+          "format": "image",
+          "terminals": "Terminal C to Terminal D walking route",
+          "levels": "E1 (per page text)",
+          "notes": "Walking-route plan for passengers and pick-up drivers."
+        },
+        {
+          "url": "https://www.hannover-airport.de/fileadmin/bilder/Am_Flughafen/Uebersichtsplaene/HAJ_Anfahrt.pdf",
+          "title": "Übersichtsplan Anfahrt zum Flughafen (Show Map as PDF)",
+          "format": "pdf",
+          "terminals": null,
+          "levels": null,
+          "notes": "Access-route and parking map from /en/parking/parking-at-the-airport/information-overview/; outdoor only."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.hannover-airport.de/en/the-company/sonderseiten/translate-to-english-disclaimer/",
+        "quote": "Hannover Airport is the sole owner or licensee of the content, material and information on this website. All rights reserved.",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://www.govdata.de/suche/daten/b-plan-438-flughafen-hannover-cargo-stadt-langenhagen",
+          "title": "B-Plan 438, Flughafen/Hannover Cargo (Stadt Langenhagen) (zoning plan, not buildings)",
+          "licence": "not seen",
+          "format": "not seen",
+          "notes": "Search result only; page not fetched. No terminal floor-plan dataset found."
+        }
+      ],
+      "openDataSearched": [
+        "https://www.govdata.de (web search only; unreachable)",
+        "https://www.hannover.de Open GeoData (web search only; unreachable)",
+        "https://opendata.hannover-stadt.de and https://opengeodata.niedersachsen.de (web search; no hits)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Airport_diagrams_of_airports_in_Germany",
+          "title": "Category:Airport diagrams of airports in Germany (snippet lists 'FAA airport diagram-EDDV Hannover.jpg', aeronautical)",
+          "licence": "not verified"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Terminal.jpg",
+          "title": "File:Hannover Airport Terminal.jpg (photo of B–C passage, not a map)",
+          "licence": "CC BY-SA per search snippet (unverified)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/%C3%96V_Firma_Mentz_Datenverarbeitung_GmbH/Beispiele_von_Bauwerken",
+        "summary": "Search snippet only (page unreachable): MENTZ table has a 'Hannover Flughafen' row with empty status/source/mapper fields."
+      },
+      "partnerContactPage": "https://www.hannover-airport.de/en/the-company/press-media/",
+      "fetchFailures": [
+        {
+          "url": "https://www.hannover-airport.de/en/",
+          "reason": "HTTP 404 (English home is /en/information-for-passengers-visitors/)"
+        },
+        {
+          "url": "https://www.hannover-airport.de/en/at-the-airport/overview-maps/",
+          "reason": "HTTP 404 (guessed URL; no English plans page found in sitemap)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/... ; https://wiki.openstreetmap.org/... ; https://www.govdata.de/...",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "HAM": {
+      "operator": "Flughafen Hamburg GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Terms and press verified; map content consent-gated so format, levels and provider could not be seen.",
+      "officialMaps": [
+        {
+          "url": "https://www.hamburg-airport.de/en/guide-explore/airport-map",
+          "title": "Airport Map",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Map embed hidden behind cookie gate: 'To display this content, we need your consent for the following cookie category: Preferences.' Map type/provider not visible. German: /de/orientieren-erleben/lageplan; /en/map.php shows same page."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.hamburg-airport.de/en/rechtliche-hinweise-46246",
+        "quote": "Unzulässig ist das Kopieren, Weitergeben, Senden oder Veröffentlichen der Daten in irgendeiner Form.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://suche.transparenz.hamburg.de (web search only; host unreachable)",
+        "https://www.govdata.de (web search only; unreachable)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EDDH_Layout.svg",
+          "title": "File:EDDH Layout.svg (snippet: airport ground-layout diagram, 2023)",
+          "licence": "CC BY 4.0 per search snippet (unverified)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EDDH_HAM_Layout.png",
+          "title": "File:EDDH HAM Layout.png (snippet: 2014 ground chart)",
+          "licence": "not verified"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Interior_of_Hamburg_Airport",
+          "title": "Category:Interior of Hamburg Airport (photos; no plans surfaced)",
+          "licence": "n/a (category)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/Indoor_OSM_user_meeting_at_FOSSGIS_Konferenz_2024",
+        "summary": "Search snippet only (page unreachable): meeting notes mention indoor mapping of stations/airports and Hamburg transit; nothing specific to Hamburg Airport terminals."
+      },
+      "partnerContactPage": "https://www.hamburg-airport.de/en/corporate/press",
+      "fetchFailures": [
+        {
+          "url": "https://www.hamburg-airport.de/en/terminal-map",
+          "reason": "HTTP 404"
+        },
+        {
+          "url": "https://suche.transparenz.hamburg.de/?q=flughafen+terminal",
+          "reason": "host not resolvable / not in allow-list"
+        },
+        {
+          "url": "https://commons.wikimedia.org/... ; https://wiki.openstreetmap.org/... ; https://www.govdata.de/...",
+          "reason": "DNS not resolvable"
+        }
+      ]
+    },
+    "IST": {
+      "operator": "iGA (site says 'Visit iGA, the operator of Istanbul Airport'; no legal name shown)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Official map page verified (static image); no terms page exists; open data and Commons unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.istairport.com/en/airport/maps/airport-map",
+          "title": "Airport Map",
+          "format": "image",
+          "terminals": null,
+          "levels": null,
+          "notes": "Static JPG only: /media/0qaoorvb/harita-desktop.jpg and /media/sfhf05y2/harita-mobil.jpg. No interactive map, no PDF, no provider credit. Turkish version: /havalimani/haritalar/havalimani-haritasi."
+        },
+        {
+          "url": "https://www.istairport.com/hizmetler/deneyim/havalimani-hizmetleri/istanbul-airport-mobil-uygulamasi/",
+          "title": "Istanbul Airport Mobil Uygulaması",
+          "format": "app",
+          "terminals": null,
+          "levels": null,
+          "notes": "Feature 'Havalimanı Haritası ve Yol Tarifi'; page says 'Uygulama, kullanıcıyı istediği yere en kısa yoldan yönlendirir.' English page timed out twice."
+        },
+        {
+          "url": "https://www.istanbulairport360.com/?dil=eng",
+          "title": "Explore the Airport 360",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "External link from the Maps menu; host not reachable from this session, content not verified."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.istairport.com/en/airport/maps/airport-map",
+        "quote": "@istairport 2026",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "HERE Technologies with Boni Global (per https://www.here.com/learn/blog/here-venue-maps-is-transforming-airports-in-istanbul-berlin-and-beyond; not confirmed on the operator's site)",
+      "openData": [],
+      "openDataSearched": [
+        "https://data.gov.tr/ (ENOTFOUND in session; web search returned no data.gov.tr pages)",
+        "https://www.istairport.com (no open-data/developer/API section found; full sitemap.xml scanned)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Istanbul_Airport",
+          "title": "Category:Istanbul Airport",
+          "licence": "n/a (category page not fetchable; existence seen in search results and Wikipedia link)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LTFM_Layout.png",
+          "title": "File:LTFM Layout.png ('Airport Diagram - Istanbul (IST)', CellarDoor85, 2020)",
+          "licence": "CC BY 4.0 (read on en.wikipedia.org File: page, which states the file is from Commons)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.istairport.com/en/contact",
+      "fetchFailures": [
+        {
+          "url": "https://www.igairport.aero/en/contact/",
+          "reason": "ENOTFOUND (host not resolvable in session, also after allowlisting)"
+        },
+        {
+          "url": "https://www.istairport.com/en/services/discover/airport-facilities/istanbul-airport-mobile-application",
+          "reason": "No data for 30s (twice); Turkish page used instead"
+        },
+        {
+          "url": "https://www.istairport.com/en/announcements/introducing-the-istanbul-airport-mobile-application",
+          "reason": "No data for 30s (twice)"
+        },
+        {
+          "url": "https://data.gov.tr/",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Istanbul_Airport",
+          "reason": "ENOTFOUND (3 attempts)"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=%22Istanbul+Airport%22",
+          "reason": "ENOTFOUND"
+        }
+      ]
+    },
+    "KFZ": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreadable; Commons category (3 files + 4 building photos) has no plan; OSM wiki 'Kukës' page silent.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://opendata.gov.al/"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://kuiport.al/",
+          "reason": "HTTP 403, Cloudflare JS challenge via WebFetch and curl"
+        },
+        {
+          "url": "https://www.kuiport.al/en",
+          "reason": "DNS not resolvable"
+        },
+        {
+          "url": "https://opendata.gov.al/",
+          "reason": "Client-rendered app; search not readable without JavaScript"
+        }
+      ]
+    },
+    "LHR": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "All operator pages blocked; map PDFs and terms known only from search listings.",
+      "officialMaps": [
+        {
+          "url": "https://www.heathrow.com/at-the-airport/terminal-guides",
+          "title": "Terminal guides",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "URL from search results only; heathrow.com returned HTTP 403 to automated fetches; content, terminals and levels unverified."
+        },
+        {
+          "url": "https://www.heathrowairport.com/content/dam/heathrow/web/common/documents/transport/Heathrow_T2_Map.pdf",
+          "title": "Heathrow T2 Map (PDF)",
+          "format": "pdf",
+          "terminals": "Terminal 2 (per file name)",
+          "levels": null,
+          "notes": "Search result only; host blocked by session network policy, file not opened; currency unknown."
+        },
+        {
+          "url": "https://www.heathrowairport.com/content/dam/heathrow/web/common/documents/transport/Heathrow_T5_Map.pdf",
+          "title": "Heathrow T5 Map (PDF)",
+          "format": "pdf",
+          "terminals": "Terminal 5 (per file name)",
+          "levels": null,
+          "notes": "Search result only; snippet states published February 2018; host blocked, file not opened."
+        },
+        {
+          "url": "https://prod.gk.heathrow.com/content/dam/heathrow/web/common/documents/transport/Heathrow_T4_Map.pdf",
+          "title": "Heathrow T4 Map (PDF)",
+          "format": "pdf",
+          "terminals": "Terminal 4 (per file name)",
+          "levels": null,
+          "notes": "Search result only; snippet states published February 2015; host blocked, file not opened."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.heathrow.com/more/help-with-this-website/terms-and-conditions",
+        "quote": null,
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": "Atrius (formerly LocusLabs; per https://atrius.com/atrius-enhancing-passenger-experience-airport-wayfinder/: maps in the terminals and in the mobile app; not confirmed on the operator's site)",
+      "openData": [
+        {
+          "url": "https://www.planning.data.gov.uk/entity/11100000087",
+          "title": "Heathrow expansion planning entity (TR020003) on planning.data.gov.uk",
+          "licence": "not verified (page not fetched)",
+          "format": "GeoJSON (per search snippet)",
+          "notes": "Search result only; project record, not terminal buildings or floor plans; no API with map geometry of terminals found."
+        }
+      ],
+      "openDataSearched": [
+        "https://www.heathrow.com/company (HTTP 403)",
+        "https://www.data.gov.uk/ (blocked by session network policy)",
+        "https://data.london.gov.uk/ (blocked by session network policy)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:EGLL_Layout.svg",
+          "title": "File:EGLL Layout.svg",
+          "licence": "CC BY 4.0 ('Airport diagram - London Heathrow (LHR)', 2012; airfield diagram)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Heathrow_airport_roads_and_terminals_layout.png",
+          "title": "File:Heathrow airport roads and terminals layout.png",
+          "licence": "CC BY-SA 2.0; derived from OpenStreetMap data (ODbL); roads and terminal outlines 2025, not a floor plan"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Heathrow_Airport",
+          "title": "Category:Maps of Heathrow Airport",
+          "licence": "n/a (category; also Heathrow_Map.jpg CC BY-SA 3.0, Heathrowmap.PNG CC BY-SA 2.0, Masterplan_London_Heathrow.png CC BY-SA 4.0; no terminal floor plans)"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/Heathrow",
+        "summary": "Old wiki page (last edit 2016): shops/POIs inside terminals largely unmapped, indoor positioning 'a challenge'; no indoor-level mapping guidance."
+      },
+      "partnerContactPage": "https://mediacentre.heathrow.com/enquiries",
+      "fetchFailures": [
+        {
+          "url": "https://www.heathrow.com/ (home, terminal-guides, company, terms)",
+          "reason": "HTTP 403 Forbidden to WebFetch and direct HTTPS"
+        },
+        {
+          "url": "https://www.heathrowairport.com/... and https://prod.gk.heathrow.com/... (PDF maps)",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://maps.heathrow.com/",
+          "reason": "host not resolvable in this session (mentioned only by a third-party site)"
+        },
+        {
+          "url": "https://mediacentre.heathrow.com/enquiries",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://www.heathrowexpress.com/heathrow-airport/terminal-map",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://www.data.gov.uk/ and https://data.london.gov.uk/",
+          "reason": "blocked by session network policy"
+        }
+      ]
+    },
+    "MUC": {
+      "operator": "Flughafen München GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Map pages, embed bundle, terms and Commons pages read directly; PDFs unavailable (HTTP 500).",
+      "officialMaps": [
+        {
+          "url": "https://www.munich-airport.com/airport-map",
+          "title": "Airport map | Digital map",
+          "format": "interactive",
+          "terminals": "Munich Airport Center (MAC), Terminal 1, Terminal 2 (Gates G–H and K–L); car parks",
+          "levels": null,
+          "notes": "Map loads in a consent-gated iframe (data-cmp-src https://www.munich-airport.de/apple_maps/index.html?lang=en). Legend PNG /_b/0000000000000040412370bb6a032270/legend-airport-map-digital-maps-2.png. No PDF or app link on page."
+        },
+        {
+          "url": "https://www.munich-airport.de/lageplan-90146",
+          "title": "Lageplan | Digitale Karte",
+          "format": "interactive",
+          "terminals": "MAC, Terminal 1, Terminal 2 (Gates G–H, K–L); Parkhäuser",
+          "levels": null,
+          "notes": "German version of the same page; same iframe embed; legend PNG legende-lageplan-digitale-karten-2.png; FAQ on Halle F."
+        },
+        {
+          "url": "https://www.munich-airport.de/apple_maps/index.html?lang=en",
+          "title": "Flughafen München Lageplan (embedded map app)",
+          "format": "interactive",
+          "terminals": null,
+          "levels": "level switcher present ('Lade Ebene...'); level names not in HTML",
+          "notes": "Single-page app; script /apple_maps/assets/index-B7RJXiW_.js references cdn.apple-mapkit.com and mapkit.* API; venue data path /apple_maps/venue/*.json (not called)."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.munich-airport.com/terms-conditions-1127987",
+        "quote": "Any use thereof not permitted under German copyright and ancillary copyright laws requires our consent.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "Apple Maps / MapKit JS (cdn.apple-mapkit.com referenced by the embedded map's script bundle)",
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de/suche?q=Flughafen+M%C3%BCnchen",
+        "https://www.govdata.de/suche?q=Flughafen+Terminal",
+        "https://www.govdata.de/suche?q=Flughafen+Geb%C3%A4ude",
+        "https://opendata.muenchen.de/dataset?q=Flughafen",
+        "https://open.bydata.de/datasets?query=Flughafen"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Munich_Airport",
+          "title": "Category:Maps of Munich Airport",
+          "licence": "category (per-file licences)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Airport_munich_diagram_de.png",
+          "title": "File:Airport munich diagram de.png (Flughafen München, Grafik, 2006)",
+          "licence": "CC BY-SA 3.0 / GFDL"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Karte_vom_Flughafen_M%C3%BCnchen_(inkl._geplanter_Erweiterung).svg",
+          "title": "File:Karte vom Flughafen München (inkl. geplanter Erweiterung).svg",
+          "licence": "CC BY-SA 2.0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Lageplan_Flughafen_M%C3%BCnchen_mit_der_3._Startbahn.jpg",
+          "title": "File:Lageplan Flughafen München mit der 3. Startbahn.jpg",
+          "licence": "CC BY-SA 4.0"
+        }
+      ],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/User:FMG-TE-JC",
+        "summary": "FMG employee page (2020): operator supplies surveyed building footprints to OSM with FMG permission; footprints/green areas only, no indoor data. Listed under Contributors#Flughafen_München_GmbH_(FMG). The Simple_Indoor_Tagging page cites the airport as its level-numbering example ('3 is the ground level') and a 2017 forum thread found some indoor data for it on OpenLevelUp; extent undocumented."
+      },
+      "partnerContactPage": "https://www.munich-airport.com/company-business-260134",
+      "fetchFailures": [
+        {
+          "url": "https://www.munich-airport.com/terminal-maps",
+          "reason": "HTTP 404 (guessed path)"
+        },
+        {
+          "url": "https://www.munich-airport.de/_b/0000000000000003072827bb5a02faf8/Wegweiser_neu.pdf",
+          "reason": "HTTP 500 on .de and .com hosts (search snippet: terminal 'Wegweiser' PDF)"
+        },
+        {
+          "url": "https://www.munich-airport.de/_b/0000000000000006574457bb5ce79589/airport-guide.pdf",
+          "reason": "HTTP 500 (search snippet: airport guide pointing to munich-airport.com/airport-map)"
+        }
+      ]
+    },
+    "MXP": {
+      "operator": "S.E.A. S.p.A. (footer: 'Content Copyright 2026 S.E.A. S.p.A. P.IVA 00826040156')",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Map, legal and contact pages fetched; floor coverage, press page and open-data portals unverified.",
+      "officialMaps": [
+        {
+          "url": "https://www.milanomalpensa-airport.com/en/assistance/airport-map",
+          "title": "Milan Malpensa Airport Map",
+          "format": "interactive",
+          "terminals": "Terminal 1 and Terminal 2 (tabs)",
+          "levels": "Floor selector exists in embedded map; floor names load dynamically and were not read",
+          "notes": "Embeds operator-hosted iframe /webmaps/neoMap.jsp?lang=en&target=T1 (T2 via target=T2); promotes GoodMaps indoor-navigation trial at Terminal 1; app-store links for Milan Airports app."
+        },
+        {
+          "url": "https://www.milanomalpensa-airport.com/webmaps/neoMap.jsp?lang=en&target=T1",
+          "title": "Webmaps / NeoMap (embedded interactive map)",
+          "format": "interactive",
+          "terminals": "T1 (target=T1); T2 (target=T2)",
+          "levels": "multi-floor UI present; level names not in static HTML",
+          "notes": "Static HTML loads mapbox-gl-js v2.8.2 from api.mapbox.com plus local webMaps.js; visible text only 'Webmaps'; no copyright or credit line."
+        },
+        {
+          "url": "https://www.milanomalpensa-airport.com/it/assistenza/mappa-aeroporto",
+          "title": "Mappa dell'aeroporto Malpensa (Italian)",
+          "format": "interactive",
+          "terminals": "Terminal 1 and Terminal 2",
+          "levels": null,
+          "notes": "Italian version of the same page; text says indoor navigation launched 'in collaborazione con GoodMaps'."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.milanomalpensa-airport.com/en/legal/legal-notes",
+        "quote": "It is forbidden without prior written authorization from SEA to copy, modify, alter, publish, disseminate, distribute, sell or transfer",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "Mapbox (mapbox-gl-js script from api.mapbox.com in embedded /webmaps/neoMap.jsp); GoodMaps named in text for the Terminal 1 indoor-navigation app trial",
+      "openData": [],
+      "openDataSearched": [
+        "https://www.milanomalpensa-airport.com/ (map page and footer: no developer or open-data links)",
+        "https://seamilano.eu/ and https://milanairports.com/ (blocked by session network policy)",
+        "https://www.dati.gov.it/ (blocked by session network policy)",
+        "https://dati.comune.milano.it/ (blocked by session network policy)"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.milanomalpensa-airport.com/en/assistance/write-us",
+      "fetchFailures": [
+        {
+          "url": "https://milanairports.com/en/media and https://seamilano.eu/business/en/b2b/suppliers",
+          "reason": "blocked by session network policy"
+        },
+        {
+          "url": "https://milanairports.com/sites/default/files/2026-06/SEA_pieghevole_Malpensa_ed%202026.pdf",
+          "reason": "search result (SEA leaflet mentioning GoodMaps); host blocked, not opened"
+        },
+        {
+          "url": "https://www.milanomalpensa-airport.com/webmaps/neoMap.jsp?lang=en&target=T1 (WebFetch)",
+          "reason": "WebFetch safety check rate-limited; page read instead by direct HTTPS"
+        },
+        {
+          "url": "https://www.dati.gov.it/ and https://dati.comune.milano.it/",
+          "reason": "blocked by session network policy"
+        }
+      ]
+    },
+    "NUE": {
+      "operator": "Flughafen Nürnberg GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Both map pages, Impressum (de/en), press and partner pages read; no usage terms exist on site.",
+      "officialMaps": [
+        {
+          "url": "https://www.airport-nuernberg.de/de/lageplan",
+          "title": "Orientierung / Lageplan",
+          "format": "image",
+          "terminals": "single terminal plus outdoor area and car parks",
+          "levels": "Erdgeschoss (ground floor), Obergeschoss (upper floor)",
+          "notes": "Three static PNGs served from cdn0.scrvt.com (Scrivito CMS CDN); no PDF, no interactive map; text says floor plans show all important facilities."
+        },
+        {
+          "url": "https://www.airport-nuernberg.de/en/airport-maps",
+          "title": "Airport Maps",
+          "format": "image",
+          "terminals": "terminal; outdoor area and parking garages",
+          "levels": "'Terminal first floor', 'Terminal top floor' (same PNGs)",
+          "notes": "English page; headings 'Outdoor area and parking garages', 'Terminal first floor', 'Terminal top floor'; no copyright text on page."
+        },
+        {
+          "url": "https://cdn0.scrvt.com/c6cfa56ea5ccf7ccabf7e13a538ca691/764981a143fa18a0/25631b96f468/v/41e1727cce0d/Erdgeschoss.png?nowebp=1",
+          "title": "Lageplan Erdgeschoss Airport Nürnberg",
+          "format": "image",
+          "terminals": "terminal",
+          "levels": "Erdgeschoss",
+          "notes": "Floor-plan PNG (alt text) linked from both map pages; image itself not downloaded."
+        },
+        {
+          "url": "https://cdn0.scrvt.com/c6cfa56ea5ccf7ccabf7e13a538ca691/c461d9e3eeb05cd2/0cc979b85757/v/a266e59b8218/Obergeschoss.png?nowebp=1",
+          "title": "Lageplan Obergeschoss Airport Nürnberg",
+          "format": "image",
+          "terminals": "terminal",
+          "levels": "Obergeschoss",
+          "notes": "Floor-plan PNG (alt text); image itself not downloaded."
+        },
+        {
+          "url": "https://cdn0.scrvt.com/c6cfa56ea5ccf7ccabf7e13a538ca691/2cbd443fbca43c43/4c9aec789490/v/5e024dc49525/Orientierung-2023.png?nowebp=1",
+          "title": "Übersichtskarte Airport Nürnberg (2023)",
+          "format": "image",
+          "terminals": "outdoor overview incl. car parks",
+          "levels": null,
+          "notes": "Overview map PNG; also shown on /de/orientierung."
+        },
+        {
+          "url": "https://www.airport-nuernberg.de/de/virtueller-rundgang",
+          "title": "Virtueller Rundgang (360° model)",
+          "format": "other",
+          "terminals": "public areas: Zufahrt, Vorplatz/Check-in, Erlebnis Airport, Abflug, Ankunft",
+          "levels": null,
+          "notes": "360° tour of public areas; viewer not captured in HTML; no provider named."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.airport-nuernberg.de/de/impressum",
+        "quote": null,
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de/suche?q=Flughafen+N%C3%BCrnberg",
+        "https://www.govdata.de/suche?q=Flughafen+Terminal",
+        "https://open.bydata.de/datasets?query=Flughafen"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Nuremberg_Airport",
+          "title": "Category:Maps of Nuremberg Airport",
+          "licence": "category (per-file licences)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Airport_N%C3%BCrnberg_Plan.png",
+          "title": "File:Airport Nürnberg Plan.png (Map of Nuremberg Airport, 2017)",
+          "licence": "CC BY-SA 3.0"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Lageplan_Flughafen.png",
+          "title": "File:Lageplan Flughafen.png (Lageplan U-Bahnhof Flughafen – metro station site plan, 2011)",
+          "licence": "CC BY-SA 3.0/2.5/2.0/1.0 + GFDL"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.airport-nuernberg.de/de/fuer-geschaeftspartner",
+      "fetchFailures": []
+    },
+    "PRN": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreadable behind Cloudflare; Kosovo open-data portal unreachable; Commons category (20 files) holds photos only.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://opendata.rks-gov.net/en/"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://limakkosovo.aero/",
+          "reason": "HTTP 403, Cloudflare JS challenge (cf-mitigated: challenge) via WebFetch and curl"
+        },
+        {
+          "url": "https://limakkosovo.aero/business?id=5",
+          "reason": "HTTP 403, Cloudflare challenge"
+        },
+        {
+          "url": "https://www.limakkosovo.aero/en",
+          "reason": "DNS not resolvable"
+        },
+        {
+          "url": "https://www.airportpristina.com/",
+          "reason": "HTTP 503 / no response on three attempts"
+        },
+        {
+          "url": "https://opendata.rks-gov.net/en/",
+          "reason": "Unreachable through session proxy (CONNECT 502 Bad Gateway, two attempts)"
+        }
+      ]
+    },
+    "SAW": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreadable (403 and robots.txt AI-agent ban); nothing verified on operator pages.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://data.gov.tr/ (ENOTFOUND in session; web search returned no data.gov.tr pages)",
+        "https://www.sabihagokcen.aero (HTML blocked, see fetchFailures)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Sabiha_G%C3%B6k%C3%A7en_International_Airport",
+          "title": "Category:Sabiha Gökçen International Airport",
+          "licence": "n/a (not fetchable; category name seen on en.wikipedia.org article, which contains no terminal-map images)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://www.sabihagokcen.aero/en",
+          "reason": "HTTP 403 Forbidden"
+        },
+        {
+          "url": "https://www.sabihagokcen.aero/",
+          "reason": "HTTP 403 Forbidden"
+        },
+        {
+          "url": "https://www.sabihagokcen.aero/en/home",
+          "reason": "HTTP 403 Forbidden"
+        },
+        {
+          "url": "https://www.sabihagokcen.aero/robots.txt",
+          "reason": "Fetched OK; it disallows AI user-triggered fetchers (Claude-User etc.) sitewide, so no further page fetches were attempted"
+        },
+        {
+          "url": "https://sabihagokcen.aero/en",
+          "reason": "ENOTFOUND (non-www host not allowlisted)"
+        },
+        {
+          "url": "https://ontheworldmap.com/turkey/city/istanbul/sabiha-gokcen-airport",
+          "reason": "ENOTFOUND (third-party page that reportedly credits sabihagokcen.aero maps)"
+        }
+      ]
+    },
+    "SIN": {
+      "operator": "Changi Airport Group (CAG); PDFs: Changi Airport Group (Singapore) Pte. Ltd.",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Terms and PDFs verified; interactive map JS-rendered; open data and Commons not fetched.",
+      "officialMaps": [
+        {
+          "url": "https://www.changiairport.com/en/at-changi/map.html",
+          "title": "Changi Airport Map: All Terminals & Jewel",
+          "format": "interactive",
+          "terminals": "T1, T2, T3, T4 and Jewel (page title and deep links)",
+          "levels": "Deep links use codes L1/L2 for T1–T4, e.g. #map/transferlounge-T1L2-to-t4-public",
+          "notes": "Map is JS-rendered (not visible in extracted text). Deep links seen on transferring-between-terminals-jewel.html. No PDF, no provider credit."
+        },
+        {
+          "url": "https://www.changiairport.com/content/dam/cag/airport-guide/airport-guide-download/lowres/july-oct-2019/CAG%20AG_English_LoRes.pdf",
+          "title": "Changi Airport Guide (print date June 2019)",
+          "format": "pdf",
+          "terminals": "T1–T4 transit 'Connecting Between Terminals' schematic with gates and walking times",
+          "levels": "Schematic only; Level 1/2/3 named in text",
+          "notes": "8 pages; found via web search, not linked from current map page; 'Copyright © Changi Airport Group (Singapore) Pte. Ltd. 2019. All rights reserved.'"
+        },
+        {
+          "url": "https://www.changiairport.com/content/dam/cag/airport-guide/airport-guide-download/lowres/marjun2020/CAG%20T4AG_English_LoRes.pdf",
+          "title": "Terminal 4 Airport Guide (print date February 2020)",
+          "format": "pdf",
+          "terminals": "Terminal 4",
+          "levels": "Level 1 (Arrival), Level 2 (Departure/Transit), Level 2M",
+          "notes": "12 pages incl. 'TERMINAL MAP' pages with numbered shops; dated; 'Copyright © Changi Airport Group (Singapore) Pte. Ltd. 2020. All rights reserved.'"
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.changiairport.com/en/by-laws-and-conditions-of-use.html",
+        "quote": "You shall not modify, reformat, copy, reproduce, display, distribute, publish, transmit, post, upload",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [
+        {
+          "url": "https://data.gov.sg/datasets/d_8d7c6138029eea4d7ffae4f13e3a6458/view",
+          "title": "CAAS / SingStat Changi Airport traffic statistics (several datasets)",
+          "licence": "Open Data Licence (per search snippet; unverified)",
+          "format": "CSV/API (per snippet)",
+          "notes": "Passenger, aircraft, cargo and mail statistics only; no building, terminal or floor-plan dataset seen. Page not fetched."
+        }
+      ],
+      "openDataSearched": [
+        "https://data.gov.sg/datasets?query=changi+airport (ENOTFOUND in session; web-search snippets only)",
+        "https://www.changiairport.com (no developer portal/API found by search; Changi App page describes no map feature)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Singapore_Airport.png",
+          "title": "File:Singapore Airport.png ('Singapore Changi Airport Map', CellarDoor85/Robert Aehnelt, 2018)",
+          "licence": "CC BY 4.0 (read on en.wikipedia.org File: page, which states the file is from Commons)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Singapore_Changi_Airport",
+          "title": "Singapore Changi Airport (Commons gallery page)",
+          "licence": "n/a (not fetchable; search snippet shows photos, no floor plans)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.changiairport.com/en/corporate/partnering-us/contact-information.html",
+      "fetchFailures": [
+        {
+          "url": "https://data.gov.sg/datasets?query=changi+airport",
+          "reason": "ENOTFOUND (3 attempts, also after allowlisting)"
+        },
+        {
+          "url": "https://nowboarding.changiairport.com/discover-changi/how-to-get-around-changi-airport-terminals-and-jewel.html",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Singapore_Changi_Airport",
+          "reason": "ENOTFOUND"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=%22Changi+Airport%22",
+          "reason": "ENOTFOUND (3 attempts)"
+        },
+        {
+          "url": "https://community.openstreetmap.org/t/airports/62405",
+          "reason": "ENOTFOUND"
+        }
+      ]
+    },
+    "SKP": {
+      "operator": "TAV Macedonia (seen only in sitemap URL slugs; page text not rendered)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Terminal-map pages proven to exist via sitemap but content, format and terms could not be read.",
+      "officialMaps": [
+        {
+          "url": "https://airports.com.mk/en/pages/terminal-map",
+          "title": "Terminal map (page listed in sitemap)",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "URL listed in https://airports.com.mk/sitemap.xml; the site is a client-rendered Nuxt app whose text loads from a CMS API, so the map's existence, format, terminals and levels could not be verified."
+        },
+        {
+          "url": "https://airports.com.mk/en/facility-and-services/airport-terminal-map",
+          "title": "Airport terminal map (page listed in sitemap)",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Second sitemap URL with the same caveat; content not readable without JavaScript."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://airports.com.mk/en/pages/privacy",
+        "quote": null,
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://data.gov.mk/dataset/?q=аеродром",
+        "https://data.gov.mk/dataset/?q=airport",
+        "https://data.gov.mk/dataset/?q=TAV"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:MapSK-SKP.gif",
+          "title": "File:MapSK-SKP.gif ('Getting to Skopje Airport' road-access map, not a terminal plan)",
+          "licence": "CC BY-SA 3.0 Unported (also GFDL)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://airports.com.mk/en/pages/press-contacts",
+      "fetchFailures": [
+        {
+          "url": "https://skp.airports.com.mk/",
+          "reason": "302 to https://airports.com.mk/en; WebFetch cannot resolve that host; curl gets only a 9 KB Nuxt shell (content loaded from cms.tav.aero, not called; robots.tx…"
+        }
+      ]
+    },
+    "STR": {
+      "operator": null,
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Official site unreachable from this environment; only Commons, OSM wiki and open-data portals checked.",
+      "officialMaps": [],
+      "termsOfUse": null,
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.govdata.de/suche?q=Flughafen+Stuttgart",
+        "https://www.govdata.de/suche?q=Flughafen+Terminal",
+        "https://opendata.stuttgart.de/dataset?q=Flughafen"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Flughafen_und_Messe_Stuttgart.png",
+          "title": "File:Flughafen und Messe Stuttgart.png (Map of Stuttgart Airport and adjacent Trade Fair, 2010)",
+          "licence": "CC BY-SA 2.0"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": null,
+      "fetchFailures": [
+        {
+          "url": "https://www.stuttgart-airport.com/",
+          "reason": "HTTP 403 'Access Denied' (Akamai edgesuite) via session proxy; WebFetch could not resolve host"
+        },
+        {
+          "url": "https://www.stuttgart-airport.com/at-the-airport/search-find",
+          "reason": "HTTP 403; search snippet only says the page has a 'Maps' section"
+        },
+        {
+          "url": "https://www.stuttgart-airport.com/at-the-airport/terminal-maps/",
+          "reason": "host not resolvable (guessed path)"
+        },
+        {
+          "url": "https://www.flughafen-stuttgart.de/",
+          "reason": "301 redirect to www.stuttgart-airport.com, which returns 403"
+        },
+        {
+          "url": "https://website.stuttgart-airport.com/media/185924/terminals_overview-overall.pdf",
+          "reason": "proxy CONNECT failed (502); search snippet: 'OVERVIEW TERMINALS 10/2017'"
+        },
+        {
+          "url": "https://website.flughafen-stuttgart.de/media/1361/20230330-aiport-guide-flughafen-stuttgart.pdf",
+          "reason": "not attempted: host not in session allowlist; search snippet: 2023 airport guide with terminal overview"
+        }
+      ]
+    },
+    "SZG": {
+      "operator": "Salzburger Flughafen GmbH",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Official PDF/JPG map and terms verified; Commons, OSM, open-data portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://www.salzburg-airport.com/fileadmin/user_upload/pdf/Plaene/Plan_Airport_Map.pdf",
+          "title": "Salzburg Airport Map (Download PDF)",
+          "format": "pdf",
+          "terminals": "Terminal 1 (T1), Terminal 2 (T2), bus terminals (text labels); General Aviation not in text",
+          "levels": "Ground areas (Arrivals, Check-in, Gates Schengen/Non-Schengen, Security, Customs) plus '1. OG / Floor' and '2. OG / Floor' labels",
+          "notes": "1 page A4 landscape, PDF title 'Salzburg Airport Plan', author Salzburger Flughafen GmbH, Feb 2023, DE/EN; no copyright line in text layer. Linking page: /en/flights-arrival/arrival-to-the-airport/orientation-at-the-airport"
+        },
+        {
+          "url": "https://www.salzburg-airport.com/fileadmin/user_upload/pdf/Plaene/Plan_Airport_Map__1_.jpg",
+          "title": "Salzburg Airport Map (image)",
+          "format": "image",
+          "terminals": "same as PDF",
+          "levels": "same as PDF",
+          "notes": "JPEG 784 KB shown inline on the orientation page (HTTP 200)."
+        },
+        {
+          "url": "https://my.matterport.com/show/?m=Dxcu1Xbw2Ak",
+          "title": "Virtual Tour Terminal 1 (embedded)",
+          "format": "other",
+          "terminals": "Terminal 1 public area (page: 'almost the entire public area'); a 'Virtual Tour General Aviation' heading also exists",
+          "levels": null,
+          "notes": "3D walkthrough iframe from my.matterport.com on the orientation page; not a floor plan."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.salzburg-airport.com/en/footer/legal/conditions",
+        "quote": "Copying and using these images, audio files, video files and texts in other electronic or printed publications is not permitted without express consent",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "none for the map; Matterport (my.matterport.com) hosts the embedded virtual tour",
+      "openData": [],
+      "openDataSearched": [
+        "https://www.data.gv.at/suche/?searchterm=Flughafen+Salzburg (unreachable; web-search snippets only)",
+        "https://www.salzburg.gv.at (web search only: reports/PDFs, no datasets)"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.salzburg-airport.com/en/thecompany/news-press/press-office",
+      "fetchFailures": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Salzburg_Airport",
+          "reason": "host not resolvable (mirror snippet: 6 files, names unknown)"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=Flughafen+Salzburg+indoor",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://www.data.gv.at/suche/?searchterm=Flughafen+Salzburg",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://de.wikivoyage.org/wiki/Flughafen_Salzburg",
+          "reason": "host not resolvable (search snippet mentions a 'Gebäudeplan beider Terminals' image)"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Flughafen_Salzburg",
+          "reason": "safety check rate-limited / host not resolvable"
+        }
+      ]
+    },
+    "TGD": {
+      "operator": "Aerodromi Crne Gore (Airports of Montenegro JSC)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "EN and ME pages (home, Podgorica Airport, Facilities) read in full: no map image/PDF, no copyright text.",
+      "officialMaps": [],
+      "termsOfUse": {
+        "url": "https://montenegroairports.com/en/",
+        "quote": null,
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://data.gov.me/en/dataset/?q=aerodrom"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": {
+        "url": "https://wiki.openstreetmap.org/wiki/User:Phono",
+        "summary": "Only OSM-wiki hit: a user page listing Podgorica among airports mapped from Bing imagery (outdoor aeroway; nothing on indoor mapping)."
+      },
+      "partnerContactPage": "https://montenegroairports.com/en/podgorica-airport/contact-us/",
+      "fetchFailures": [
+        {
+          "url": "https://montenegroairports.com/en/podgorica-airport/ (and most subpages via WebFetch)",
+          "reason": "WebFetch got a bot-verification interstitial ('Please wait while your request is being verified'); pages were read with curl instead"
+        },
+        {
+          "url": "https://data.gov.me/en/dataset/?q=aerodrom",
+          "reason": "Connection reset / timeout through the session proxy (three attempts)"
+        }
+      ]
+    },
+    "TIA": {
+      "operator": "Tirana International Airport SHPK",
+      "checkedAt": "2026-12-07",
+      "confidence": "high",
+      "confidenceReason": "Whole site readable; Legal Notice explicit; no terminal map published; Commons categories (107 files) are photos only.",
+      "officialMaps": [
+        {
+          "url": "https://www.tirana-airport.com/media/images/static/map-3.avif",
+          "title": "TIA map Illustration (homepage section 'Travelling to and from TIA')",
+          "format": "image",
+          "terminals": null,
+          "levels": null,
+          "notes": "Illustration under 'Travelling to and from TIA' beside a Google Maps link; a location/access graphic, not a floor plan. No terminal map exists on the site; FAQ 1095 only says maps are on the website or at information counters."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.tirana-airport.com/en/article/33/Legal-Notice",
+        "quote": "They can be used in whole or in part only for personal use, and not for commercial use.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://opendata.gov.al/"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.tirana-airport.com/en/article/37/Contact",
+      "fetchFailures": [
+        {
+          "url": "https://opendata.gov.al/",
+          "reason": "Client-rendered Angular app; dataset search not readable without JavaScript; sitemap.xml returns the app shell"
+        }
+      ]
+    },
+    "VIE": {
+      "operator": "Flughafen Wien Aktiengesellschaft (Flughafen Wien AG / Vienna Airport)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "PDF maps and terms verified; interactive map host blocked; portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://maps.viennaairport.com/apps/index.html",
+          "title": "Interactive airport map (redirect target of /en/passengers/airport/airport_map)",
+          "format": "interactive",
+          "terminals": "unknown (page not fetchable)",
+          "levels": "unknown",
+          "notes": "Passenger page says 'Use our interactive airport map'; URL observed only as server redirect; maps.viennaairport.com unreachable from session, content unverified."
+        },
+        {
+          "url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/Airport%20Info/airport_info_maps_T1.pdf",
+          "title": "Terminal 1 - Departure level (Airport-Info page)",
+          "format": "pdf",
+          "terminals": "Terminal 1, Terminal 1A (PDF text labels)",
+          "levels": "Departure level per page label",
+          "notes": "1 page, 0.24 MB, InDesign, Jan 2024; shows Airport Service counter location; no copyright line in text layer."
+        },
+        {
+          "url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/Airport%20Info/airport_info_maps_T3.pdf",
+          "title": "Terminal 3 - Departure level (Airport-Info page)",
+          "format": "pdf",
+          "terminals": "Terminal 3 per page label; PDF text labels: Gates, Terminal 1A",
+          "levels": "Departure level per page; text labels 'Arrival / Level 0'",
+          "notes": "1 page, 0.22 MB, Jan 2024; no copyright line in text layer."
+        },
+        {
+          "url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/Airport%20Info/airport_info_maps_arrival.pdf",
+          "title": "Ankunftshalle / Service Counter Arrival",
+          "format": "pdf",
+          "terminals": "Arrivals hall (Terminal 3 per page text)",
+          "levels": "Arrival / Level 0; Access to Level -1 (text labels)",
+          "notes": "1 page, 0.08 MB, Jan 2024. Linking page: https://viennaairport.com/en/passengers/airport/airport-info_1"
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.viennaairport.com/en/imprint",
+        "quote": "Any duplication or use of objects such as diagrams, sounds or texts in other electronic or printed publications is not permitted without the author's agreement.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://www.data.gv.at/suche/?searchterm=Flughafen+Wien (unreachable; web-search snippets only)",
+        "https://data.wien.gv.at (web search only; airport lies in Lower Austria)",
+        "https://noe.gv.at (web search only)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Karte_Flughafen_Wien_DE.png",
+          "title": "File:Karte Flughafen Wien DE.png - site overview map (Geländeübersicht), 2017, based on basemap.at/OSM",
+          "licence": "CC BY-SA 4.0 (read on en.wikipedia.org file page; Commons unreachable)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.viennaairport.com/en/company/press__news/contacts",
+      "fetchFailures": [
+        {
+          "url": "https://maps.viennaairport.com/apps/index.html",
+          "reason": "host not resolvable / proxy CONNECT 403"
+        },
+        {
+          "url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna%20Airport_Guide_2025.pdf",
+          "reason": "HTTP 404 (both spellings); shop guide PDFs vie_shop_guide_t1/t3 also 404"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Vienna_International_Airport",
+          "reason": "host not resolvable (snippet: 29 files, names unknown)"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=Flughafen+Wien+indoor",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://www.data.gv.at/suche/?searchterm=Flughafen+Wien",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://de.wikivoyage.org/wiki/Flughafen_Wien",
+          "reason": "host not resolvable; de.wikipedia.org also unreachable"
+        }
+      ]
+    },
+    "ZAG": {
+      "operator": "Zagreb International Airport Jsc. (MZLZ)",
+      "checkedAt": "2026-12-07",
+      "confidence": "low",
+      "confidenceReason": "Map pages exist but no map content retrievable; no terms page; portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://www.zagreb-airport.hr/en/passengers/at-the-airport/airport-map/99",
+          "title": "Airport Map - Find your way around the airport",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Two fetches show heading only: no map image, PDF, iframe or widget in page text; raw HTML not retrievable (connection reset), so JS-rendered map cannot be excluded."
+        },
+        {
+          "url": "https://www.zagreb-airport.hr/putnici/u-zracnoj-luci/mapa-terminala/164",
+          "title": "Mapa terminala (Croatian; EN alias /en/passengers/at-the-airport/terminal-map/164)",
+          "format": "other",
+          "terminals": null,
+          "levels": null,
+          "notes": "Same result: heading only, no map content in fetched text; only PDF on page is the cookie policy."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.zagreb-airport.hr/en",
+        "quote": "to use the content of this website solely for personal use and at his own risk",
+        "reuse": "unclear"
+      },
+      "thirdPartyMapProvider": null,
+      "openData": [],
+      "openDataSearched": [
+        "https://data.gov.hr/ckan/dataset?q=zračna+luka+Zagreb (unreachable; web-search snippets only: DZS traffic statistics PDFs, no MZLZ datasets)"
+      ],
+      "wikimediaCommons": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LDZA_Layout.svg",
+          "title": "File:LDZA Layout.svg - Zagreb Airport layout diagram (Category: Airport maps), Aug 2025",
+          "licence": "CC BY 4.0 (read on en.wikipedia.org file page; whether terminal floors are shown is not stated)"
+        }
+      ],
+      "osmNotes": null,
+      "partnerContactPage": "https://www.zagreb-airport.hr/en/business/newsroom/contact/144",
+      "fetchFailures": [
+        {
+          "url": "https://zagreb-airport.hr/en/passengers/at-the-airport/airport-map/99",
+          "reason": "bare host not resolvable (www.zagreb-airport.hr works)"
+        },
+        {
+          "url": "https://www.zagreb-airport.hr/en/passengers/at-the-airport/airport-map/99 (raw HTML via curl)",
+          "reason": "connection reset by peer; script/iframe domains could not be inspected"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Zagreb_Airport",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=Zagreb+Airport+indoor",
+          "reason": "host not resolvable / safety check rate-limited"
+        },
+        {
+          "url": "https://data.gov.hr/ckan/dataset?q=zračna+luka+Zagreb",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Flughafen_Zagreb",
+          "reason": "host not resolvable"
+        }
+      ]
+    },
+    "ZRH": {
+      "operator": "Flughafen Zürich AG (shown in English as Zurich Airport Ltd.)",
+      "checkedAt": "2026-12-07",
+      "confidence": "medium",
+      "confidenceReason": "Official map, provider and terms verified; Commons, OSM wiki, open-data portals unreachable",
+      "officialMaps": [
+        {
+          "url": "https://www.flughafen-zuerich.ch/en/passengers/practical/guidance/interactive-map",
+          "title": "Interactive Map",
+          "format": "interactive",
+          "terminals": "Area selectors in page HTML: Check-in 1/2/3, Arrival 1/2, Gates A, B, D, E, Airside Center, The Circle, The Park, parking P1/P2/P3/P6/P60, SBB railway",
+          "levels": "Label strings in page HTML: Level 0, 01, 02, 0Z, 1, 2, 3; Parking Level 0-3",
+          "notes": "Map is rendered client-side; fetched text shows no map. Page config JSON: wayfindingMapProvider 'atrius', venue 'zrh'. No PDF download found; no app mentioned."
+        }
+      ],
+      "termsOfUse": {
+        "url": "https://www.flughafen-zuerich.ch/en/passengers/general/terms/disclaimer",
+        "quote": "The reproduction or use of photographs, images, maps, texts […] is prohibited without the prior written consent of the owner of this content.",
+        "reuse": "forbidden"
+      },
+      "thirdPartyMapProvider": "Atrius (LocusLabs) - page config 'wayfindingMapProvider':'atrius'; CSP allows maps.locuslabs.com and *.atrius.com",
+      "openData": [
+        {
+          "url": "https://opendata.swiss/en/dataset/baulinien-flughafenanlagen-v2-0-oereb",
+          "title": "Baulinien Flughafenanlagen V2.0 ÖREB (Building lines for airports)",
+          "licence": "not verified (portal unreachable)",
+          "format": "not verified",
+          "notes": "Seen in search snippet only; publisher FOCA/BAZL; legal building lines, not floor plans"
+        }
+      ],
+      "openDataSearched": [
+        "https://opendata.swiss/en/dataset?q=Flughafen+Zürich (unreachable; web-search snippets only)",
+        "https://ckan.opendata.swiss (unreachable)",
+        "https://data.stadt-zuerich.ch/dataset?q=Flughafen (unreachable)",
+        "https://www.geolion.zh.ch (seen in search results only, not fetched)"
+      ],
+      "wikimediaCommons": [],
+      "osmNotes": {
+        "url": "https://www.openstreetmap.org/user/Mapper-Jonas/diary/409011",
+        "summary": "A 2026 diary entry on indoor mapping lists the airport's interactive map among maps 'that use OSM indoor data'; the operator's map page shows no OpenStreetMap credit in its static HTML, so this is unverified. No wiki page for the airport."
+      },
+      "partnerContactPage": "https://www.flughafen-zuerich.ch/en/business",
+      "fetchFailures": [
+        {
+          "url": "https://www.flughafen-zuerich.ch/en/passengers",
+          "reason": "HTTP 403 (bot block); /en/passengers/practical/orientation also 403; /de/passagiere/praktisches/orientierung 404"
+        },
+        {
+          "url": "https://newsroom.flughafen-zuerich.ch/en/zurich-airport--first-in-the-world-to-be-equipped-with-google-maps-live-view/",
+          "reason": "host not resolvable from session"
+        },
+        {
+          "url": "https://business.lufthansagroup.com/ch/en/program/experts/at-the-airport/hubs/zurich-airport",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Zurich_Airport",
+          "reason": "host not resolvable"
+        },
+        {
+          "url": "https://wiki.openstreetmap.org/w/index.php?search=Flughafen+Zürich+indoor",
+          "reason": "host not resolvable; community.openstreetmap.org and www.openstreetmap.org also unreachable"
+        },
+        {
+          "url": "https://opendata.swiss/en/dataset?q=Flughafen+Zürich",
+          "reason": "host not resolvable (also ckan.opendata.swiss, data.stadt-zuerich.ch)"
+        }
+      ]
+    }
+  }
+}

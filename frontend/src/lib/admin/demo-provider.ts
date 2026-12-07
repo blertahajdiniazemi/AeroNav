@@ -1,9 +1,9 @@
 import { analytics } from '@/lib/analytics';
-import { osmCoverageSurvey, registryAirports, registryExtras } from '@/lib/data/registry';
+import { airportMapSources, osmCoverageSurvey, registryAirports, registryExtras } from '@/lib/data/registry';
 import { demoPackage } from '@/lib/data/static-provider';
 import type { AirportRecord, MapPackage } from '@/lib/map-package/types';
 import { readinessScore, validatePackage } from '@/lib/routing/validation';
-import { osmSurveyFromEntry } from './api-mapping';
+import { mapSourcesFromEntry, osmSurveyFromEntry } from './api-mapping';
 import { clonePackage, emptyPackage, importFeatures, newId } from './draft';
 import {
   AdminError,
@@ -42,6 +42,7 @@ interface State {
 function researchFor(a: AirportRecord): ResearchRow {
   const extra = registryExtras[a.iata];
   const survey = a.fictional ? null : osmSurveyFromEntry(osmCoverageSurvey[a.iata]);
+  const sources = a.fictional ? null : mapSourcesFromEntry(airportMapSources[a.iata]);
   const verifiedAt = extra?.verification?.verifiedAt ?? a.lastVerifiedAt;
   const fresh = verifiedAt ? Date.now() - Date.parse(verifiedAt) < 365 * 24 * 3600 * 1000 : false;
   return {
@@ -51,9 +52,11 @@ function researchFor(a: AirportRecord): ResearchRow {
     country: a.country,
     countryCode: a.countryCode,
     size: a.size ?? null,
-    publicMap: null,
+    // The catalogue proves that a map is published, not what it may be used for: only this fact is derived.
+    publicMap: sources && sources.officialMaps.length > 0 ? 'yes' : null,
     osmIndoor: survey?.suggestedCoverage ?? null,
     osmSurvey: survey,
+    mapSources: sources,
     mappedGates: a.navigationAvailable ? null : null,
     mappedFacilities: null,
     floorPlans: null,

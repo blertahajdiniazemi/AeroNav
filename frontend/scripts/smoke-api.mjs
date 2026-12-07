@@ -169,7 +169,7 @@ await step('admin generates the routing graph from the demo corridors and the dr
     const report = dialog().filter({ hasText: 'Generation report' });
     await report.waitFor({ timeout: 10000 });
     const text = await report.textContent();
-    if (!/Nodes\s*\d+/.test(text) || !/Checkpoints\s*[1-9]/.test(text)) throw new Error(`unexpected report: ${text.slice(0, 200)}`);
+    if (!/nodes\s*\d+/i.test(text) || !/Checkpoints\s*[1-9]/.test(text)) throw new Error(`unexpected report: ${text.slice(0, 200)}`);
     await page.screenshot({ path: `${out}/11b-admin-generate-graph.png` });
     await page.keyboard.press('Escape');
     const after = await api('GET', '/admin/airports/demo/draft');
@@ -187,6 +187,12 @@ await step('admin generates the routing graph from the demo corridors and the dr
 });
 await step('admin imports/research/community/users render', async () => {
   for (const l of ['Data imports', 'Mapping research', 'Community reports', 'Users & roles', 'Flight integrations', 'Analytics', 'Partners']) { await nav(l); await page.waitForTimeout(800); }
+  // the published-map catalogue is served by the API and shown read-only
+  await nav('Mapping research');
+  await page.getByRole('columnheader', { name: 'Published maps' }).waitFor({ timeout: 10000 });
+  await page.getByText('checked 2026-12-07').first().waitFor({ timeout: 10000 });
+  const research = await api('GET', '/admin/research');
+  if (!research.some((r) => r.mapSources && r.mapSources.officialMaps.length > 0)) throw new Error('no research row carries published maps');
   await page.screenshot({ path: `${out}/12-admin-users.png` });
 });
 await step('admin research edit + save maps enums both ways', async () => {

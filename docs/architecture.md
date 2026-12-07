@@ -137,6 +137,10 @@ See `backend/README.md` for the module layout. Key decisions:
   carries the ODbL attribution; the OpenStreetMap source still has to be registered and approved before
   import. `scripts/survey_osm_indoor.py` runs one Overpass query per registry airport and writes the
   coverage counts to `data/airports/osm-indoor-coverage.json` (read by the seed and the research API).
+* **Published-map catalogue** – `data/airports/map-sources.json` lists, per registry airport, the maps
+  the operator publishes online, the terms of use, open datasets, Commons diagrams, OSM notes and a
+  contact page (`app/services/research_sources.py`; `mapSources` on the research rows; the seed sets
+  *public map available* from it). Reference links only: nothing is imported from them.
 * **Graph generation.** `app/gis/graph_from_corridors.py` (`POST /admin/maps/generate-graph`) derives
   a routing graph from the draft's polygons: Voronoi skeleton of the walkable area per floor, pruned
   and simplified; gaps between corridor polygons bridged through wall openings under hard constraints

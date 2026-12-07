@@ -1,12 +1,12 @@
 'use client';
 
-import { Pencil } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ExternalLink, Pencil } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { CoverageBadge } from '@/components/layout/Badges';
 import { Badge, Button, Select, Sheet, Input } from '@/components/ui';
 import { useAdmin, useAdminQuery } from '@/lib/admin/context';
-import type { ResearchRow } from '@/lib/admin/types';
+import type { MapSourcesSummary, ResearchRow } from '@/lib/admin/types';
 import { AdminShell } from './AdminShell';
 import { DataTable, ErrorNotice, Field, Loading, PageHeader, textareaClass, useAction } from './shared';
 
@@ -31,6 +31,101 @@ function isResearched(r: ResearchRow): boolean {
 
 function EnumSelect<T extends string>({ label, value, onChange, values, labelFor, t }: { label: string; value: T | null; onChange: (v: T | null) => void; values: readonly T[]; labelFor: (v: T) => string; t: Translate }) {
   return <Select label={label} value={value ?? ''} onChange={(e) => onChange((e.target.value || null) as T | null)} options={[{ value: '', label: t('admin.research.unknown') }, ...values.map((v) => ({ value: v, label: labelFor(v) }))]} />;
+}
+
+function Link({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer noopener" className="inline-flex max-w-full items-center gap-1 text-fg hover:underline">
+      <ExternalLink className="size-3 shrink-0" aria-hidden />
+      <span className="truncate">{children}</span>
+    </a>
+  );
+}
+
+/** Links to the maps an airport publishes (from desk research). `compact` keeps the table cell short. */
+function SourceLinks({ sources, t, compact }: { sources: MapSourcesSummary | null; t: Translate; compact?: boolean }) {
+  if (!sources) return <Unknown t={t} />;
+  const maps = compact ? sources.officialMaps.slice(0, 3) : sources.officialMaps;
+  return (
+    <div className="flex min-w-44 flex-col gap-0.5 text-xs">
+      {maps.length === 0 && <span className="text-muted">{t('admin.research.sources.none')}</span>}
+      {maps.map((m) => (
+        <span key={m.url} className="flex items-center gap-1">
+          <Link href={m.url}>{m.title ?? m.url}</Link>
+          <Badge tone="neutral">{t(`admin.research.sources.format.${m.format}`)}</Badge>
+        </span>
+      ))}
+      {compact && sources.officialMaps.length > 3 && <span className="text-muted">{t('admin.research.sources.more', { count: sources.officialMaps.length - 3 })}</span>}
+      {sources.checkedAt && <span className="text-muted">{t('admin.research.sources.checked', { date: sources.checkedAt })}</span>}
+    </div>
+  );
+}
+
+/** Read-only research notes in the edit sheet: terms of use, open data, Commons diagrams, OSM notes, contact page. */
+function SourcesPanel({ sources, t }: { sources: MapSourcesSummary; t: Translate }) {
+  const reuse = sources.terms?.reuse ?? 'unclear';
+  const reuseTone: 'success' | 'danger' | 'neutral' = reuse === 'allowed' ? 'success' : reuse === 'forbidden' ? 'danger' : 'neutral';
+  const detailed = sources.officialMaps.filter((m) => m.terminals || m.levels || m.notes);
+  return (
+    <section className="flex flex-col gap-2 rounded-xl bg-card-2 p-3 text-xs" aria-label={t('admin.research.sources.title')}>
+      <h3 className="text-sm font-semibold">{t('admin.research.sources.title')}</h3>
+      <p className="text-muted">{t('admin.research.sources.hint', { date: sources.checkedAt ?? t('admin.research.unknown') })}</p>
+      {sources.operator && <p>{t('admin.research.sources.operator', { name: sources.operator })}</p>}
+      <SourceLinks t={t} sources={sources} />
+      {detailed.length > 0 && (
+        <ul className="list-disc pl-4 text-muted">
+          {detailed.map((m) => (
+            <li key={m.url}>{[m.title, m.terminals, m.levels, m.notes].filter(Boolean).join(' · ')}</li>
+          ))}
+        </ul>
+      )}
+      {sources.terms && (
+        <p className="flex flex-wrap items-center gap-1">
+          <Badge tone={reuseTone}>{t(`admin.research.sources.reuse.${reuse}`)}</Badge>
+          {sources.terms.quote && <q className="text-muted">{sources.terms.quote}</q>}
+          {sources.terms.url && <Link href={sources.terms.url}>{t('admin.research.sources.terms')}</Link>}
+        </p>
+      )}
+      {sources.provider && <p>{t('admin.research.sources.provider', { name: sources.provider })}</p>}
+      <p className="font-medium">{t('admin.research.sources.openData')}</p>
+      {sources.openData.length === 0 ? (
+        <p className="text-muted">{t('admin.research.sources.noOpenData')}</p>
+      ) : (
+        <ul className="list-disc pl-4">
+          {sources.openData.map((d) => (
+            <li key={d.url}>
+              <Link href={d.url}>{d.title ?? d.url}</Link>
+              {[d.licence, d.format, d.notes].filter(Boolean).map((x) => ` · ${x}`).join('')}
+            </li>
+          ))}
+        </ul>
+      )}
+      {sources.commons.length > 0 && (
+        <>
+          <p className="font-medium">{t('admin.research.sources.commons')}</p>
+          <ul className="list-disc pl-4">
+            {sources.commons.map((c) => (
+              <li key={c.url}>
+                <Link href={c.url}>{c.title ?? c.url}</Link>
+                {c.licence ? ` · ${c.licence}` : ''}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {sources.osmNote && (sources.osmNote.summary || sources.osmNote.url) && (
+        <p>
+          <span className="font-medium">{t('admin.research.sources.osm')}</span> {sources.osmNote.summary} {sources.osmNote.url && <Link href={sources.osmNote.url}>{t('admin.research.sources.open')}</Link>}
+        </p>
+      )}
+      {sources.partnerContactPage && (
+        <p>
+          <Link href={sources.partnerContactPage}>{t('admin.research.sources.partnerContact')}</Link>
+        </p>
+      )}
+      {sources.confidence && <p className="text-muted">{t('admin.research.sources.confidence', { value: t(`admin.research.sources.confidenceValue.${sources.confidence}`) })}</p>}
+    </section>
+  );
 }
 
 export function ResearchScreen() {
@@ -114,6 +209,7 @@ export function ResearchScreen() {
             },
             { key: 'size', label: t('admin.research.filters.size'), render: (r) => (r.size ? t(`admin.research.size.${r.size}`) : <Unknown t={t} />) },
             { key: 'publicMap', label: t('admin.research.columns.publicMap'), render: (r) => (r.publicMap ? t(`common.labels.${r.publicMap}`) : <Unknown t={t} />) },
+            { key: 'sources', label: t('admin.research.columns.sources'), render: (r) => <SourceLinks t={t} sources={r.mapSources ?? null} compact /> },
             {
               key: 'osm',
               label: t('admin.research.columns.osmIndoor'),
@@ -161,6 +257,7 @@ export function ResearchScreen() {
               void save();
             }}
           >
+            {editing.mapSources && <SourcesPanel t={t} sources={editing.mapSources} />}
             {editing.osmSurvey && (
               <p className="rounded-xl bg-card-2 p-2 text-xs text-muted">
                 {t('admin.research.survey.detail', { date: editing.osmSurvey.fetchedAt ? editing.osmSurvey.fetchedAt.slice(0, 10) : t('admin.research.unknown'), radius: editing.osmSurvey.radiusM ?? 0, features: editing.osmSurvey.features ?? 0, levels: editing.osmSurvey.levels.length, gates: editing.osmSurvey.gatesWithCode ?? 0, candidates: editing.osmSurvey.candidates ?? 0 })}{' '}

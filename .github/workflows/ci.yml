@@ -109,6 +109,25 @@ jobs:
           print('demo package ok:', len(pkg['nodes']), 'nodes', len(pkg['edges']), 'edges')
           PY
 
+      - name: Published-map catalogue is consistent with the registry
+        run: |
+          python3 - <<'PY'
+          import datetime, json, re
+          doc = json.load(open('data/airports/map-sources.json', encoding='utf-8'))
+          assert doc['schema'] == 'aeronav.airport-map-sources/1'
+          registry = {a['iata']: a for a in json.load(open('data/airports/airports.json', encoding='utf-8'))['airports']}
+          for iata, entry in doc['airports'].items():
+              assert iata in registry and not registry[iata].get('fictional'), iata
+              datetime.date.fromisoformat(entry['checkedAt'])
+              assert entry['confidence'] in ('high', 'medium', 'low'), iata
+              for item in entry['officialMaps']:
+                  assert item['url'].startswith('https://') and item['format'] in ('interactive', 'pdf', 'image', 'app', 'other'), (iata, item)
+              for link in (entry.get('openData') or []) + (entry.get('wikimediaCommons') or []):
+                  assert link['url'].startswith('https://'), (iata, link)
+              assert not re.search(r'[\w.+-]+@[\w-]+\.[\w.-]+', json.dumps(entry)), iata
+          print('map sources ok:', len(doc['airports']), 'airports')
+          PY
+
   docker:
     name: Docker images (backend, frontend)
     runs-on: ubuntu-latest

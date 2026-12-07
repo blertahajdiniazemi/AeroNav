@@ -26,6 +26,7 @@ from app.models import Airport, AirportResearch, DataLicense, MapSource, MapVers
 from app.models.base import LICENSING_STATUSES, MAPPING_STATUSES, OPERATING_STATUSES
 from app.schemas.map_package import MapPackage
 from app.services.packages import ensure_facility_categories
+from app.services.research_sources import load_map_sources
 from app.services.research_survey import load_osm_coverage_survey
 from app.services.versions import get_draft, publish_draft, validate_version
 
@@ -226,6 +227,7 @@ def seed_research_rows(db: Session, data_dir: Path | None = None) -> int:
     db.flush()
     if data_dir is not None:
         apply_osm_coverage_survey(db, data_dir)
+        apply_map_sources(db, data_dir)
     return created
 
 
@@ -248,6 +250,29 @@ def apply_osm_coverage_survey(db: Session, data_dir: Path) -> int:
         if research is None or research.osm_indoor_coverage not in (None, "unknown") or suggested not in ("none", "partial", "good"):
             continue
         research.osm_indoor_coverage = str(suggested)
+        updated += 1
+    db.flush()
+    return updated
+
+
+def apply_map_sources(db: Session, data_dir: Path) -> int:
+    """Mark "public map available" where the published-map catalogue lists an official map and nobody has set the field.
+
+    Only this one fact is derived: the catalogue proves that a map is published, not what it may be used for.
+    Fictional airports are skipped.
+    """
+    sources = load_map_sources(data_dir)
+    if not sources:
+        return 0
+    updated = 0
+    for airport in db.scalars(select(Airport)).all():
+        entry = sources.get(airport.iata.upper())
+        if entry is None or airport.fictional or not entry.get("officialMaps"):
+            continue
+        research = db.get(AirportResearch, airport.id)
+        if research is None or research.public_map_available is not None:
+            continue
+        research.public_map_available = True
         updated += 1
     db.flush()
     return updated

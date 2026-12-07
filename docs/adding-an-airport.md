@@ -63,6 +63,11 @@ research dashboard read it as a *suggestion* for the field "OSM indoor coverage"
 value is never overwritten). The committed file is empty until the survey has been run from a machine
 that can reach `overpass-api.de` (one query per airport, 5 s apart).
 
+The research dashboard also shows, per airport, the maps the operator publishes online, its terms
+of use, open datasets and a contact page (`data/airports/map-sources.json`, see
+`docs/mapping-research.md`). Use them to verify gate codes and level names and to prepare a
+partnership request; do not import or trace them without the operator's written permission.
+
 It maps `indoor=level` → `building`, `indoor=corridor|area` → `corridor`, `indoor=room` → `room`
 (`room=security_check`, passport or customs rooms → `checkpoint_area`), `indoor=wall` / `barrier=wall`
 → `wall`, resolves `level=*` values such as `0;1` or `-1-2` to one feature per level (`floorId`
@@ -120,6 +125,13 @@ checkpoint areas and zones first, otherwise security and passport control cannot
 
 **Map editor** → airport. Work floor by floor:
 
+0. **Reference image (optional)** – the *Reference image* section places a floor plan or a
+   schematic under the drawing tools (width in metres, rotation, opacity, nudges). The image stays
+   in the browser: it is never uploaded, saved or published. It is shown only after you record its
+   source and confirm that you may trace from it: an operator's plan with written permission, or a
+   plan under an open licence. A published terminal schematic found on the internet is copyrighted
+   and may only be traced with that permission (see `docs/mapping-research.md`). Register the plan
+   as a source with its licence before publishing.
 1. **Zones** – draw landside / airside / arrivals (and international variants) polygons per floor
    and terminal. Every node is assigned to the zone it lies in.
 2. **Nodes** – place `entrance`, `junction`/`corridor` nodes along walkable paths, `elevator` /
