@@ -1,0 +1,2985 @@
+{
+  "schema": "aeronav.airport-registry/1",
+  "generatedAt": "2026-12-07T02:52:07Z",
+  "airports": [
+    {
+      "iata": "PRN",
+      "alternateIata": [],
+      "icao": "BKPR",
+      "name": "Prishtina International Airport Adem Jashari",
+      "localName": "Aeroporti Ndërkombëtar i Prishtinës Adem Jashari",
+      "city": "Pristina",
+      "country": "Kosovo",
+      "countryCode": "XK",
+      "latitude": 42.5728,
+      "longitude": 21.0358,
+      "timezone": "Europe/Belgrade",
+      "website": "https://limakkosovo.aero",
+      "operator": "Limak Kosovo International Airport J.S.C.",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (new terminal inaugurated 2013; a four-gate extension project started in 2024). The operator does not publish named terminals.",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 4600484,
+        "year": 2025,
+        "source": "https://caa.rks-gov.net/wp-content/uploads/2026/01/Statistikat-e-perpunuara-2025-GB-1.pdf"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Pristina International Airport",
+          "url": "https://en.wikipedia.org/wiki/Pristina_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q643783",
+          "url": "https://www.wikidata.org/wiki/Q643783",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Kosovo Civil Aviation Authority: Statistics on passengers, flights and cargo at PIA Adem Jashari 2025 (PDF)",
+          "url": "https://caa.rks-gov.net/wp-content/uploads/2026/01/Statistikat-e-perpunuara-2025-GB-1.pdf",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "annualPassengers",
+            "name"
+          ]
+        },
+        {
+          "title": "Kosovo Civil Aviation Authority: statistics 2024 (PDF)",
+          "url": "https://caa.rks-gov.net/wp-content/uploads/2025/01/Statistikat-e-perpunuara-2024-5.pdf",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "annualPassengers"
+          ],
+          "note": "2024 total 4,082,481 passengers."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Codes, name, operator and coordinates agree across Wikipedia, Wikidata and OurAirports; passenger totals taken from the Kosovo CAA (regulator) PDFs (2025: 4,600,484; 2024: 4,082,481). The operator website could not be fetched: limakkosovo.aero (Wikidata P856; hosts the operator's news and incentive programme) sits behind a Cloudflare challenge, and the older domain www.airportpristina.com (listed by OurAirports) now serves a parking certificate for *.101domain.com, so limakkosovo.aero is recorded as the official site on the strength of Wikidata and search results. Kosovo has no dedicated IANA zone; tz database places it under Europe/Belgrade (also used by OurAirports/airportsdata). Wikidata also lists the historical ICAO LYPR; BKPR is current. City given with the English exonym Pristina (Albanian: Prishtinë/Prishtina). Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=42.5728,21.0358; wikidata=42.5728,21.0358; ourairports=42.5728,21.0358. Timezone Europe/Belgrade confirmed by timezonefinder/airportsdata (Europe/Belgrade)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "TIA",
+      "alternateIata": [],
+      "icao": "LATI",
+      "name": "Tirana International Airport Nënë Tereza",
+      "localName": "Aeroporti Ndërkombëtar i Tiranës Nënë Tereza",
+      "city": "Tirana",
+      "country": "Albania",
+      "countryCode": "AL",
+      "latitude": 41.4147,
+      "longitude": 19.7206,
+      "timezone": "Europe/Tirane",
+      "website": "https://www.tirana-airport.com",
+      "operator": "Tirana International Airport SHPK (Kastrati Group / Kastrati Aviation Holding)",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal; the operator additionally advertises a separate Private Terminal (VIP) facility.",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 11640044,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Tirana_International_Airport_N%C3%ABn%C3%AB_Tereza"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Tirana International Airport Nënë Tereza",
+          "url": "https://en.wikipedia.org/wiki/Tirana_International_Airport_N%C3%ABn%C3%AB_Tereza",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q217226",
+          "url": "https://www.wikidata.org/wiki/Q217226",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Tirana International Airport official website (homepage fetched 2026-12-07; shows 'Welcome to Tirana International Airport Nënë Tereza')",
+          "url": "https://www.tirana-airport.com/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        },
+        {
+          "title": "TIA press release: 10 Million Passengers before the end of 2024",
+          "url": "https://www.tirana-airport.com/en/article/1122/10-Million-Passengers,-Tirana-International-Airport-reaches-the-record-number-before-the-end-of-2024",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "annualPassengers"
+          ],
+          "note": "Seen via search results; confirms >10 million passengers in 2024."
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched and confirms the name; operator per Wikipedia (Kastrati Group acquired 100% of Tirana International Airport SHPK on 25 December 2020). 2025 passenger figure is from the Wikipedia infobox (11,640,044); the operator itself reported passing 10 million in December 2024. Located at Rinas (Krujë municipality, Durrës County), serving Tirana. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=41.4147,19.7206; wikidata=41.4147,19.7206; ourairports=41.4147,19.7206. Timezone Europe/Tirane confirmed by timezonefinder/airportsdata (Europe/Tirane)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "KFZ",
+      "alternateIata": [],
+      "icao": "LAKU",
+      "name": "Kukës International Airport Zayed",
+      "localName": "Aeroporti Ndërkombëtar i Kukësit Zayed",
+      "city": "Kukës",
+      "country": "Albania",
+      "countryCode": "AL",
+      "latitude": 42.0361,
+      "longitude": 20.4159,
+      "timezone": "Europe/Tirane",
+      "website": "https://kuiport.al",
+      "operator": "Kukës International Airport SHPK (Global Technical Mechanics SHPK)",
+      "terminals": [],
+      "terminalsNote": "Single small passenger terminal (designed for about 500,000 passengers per year per Wikipedia); no named terminals published.",
+      "operatingStatus": "limited",
+      "size": "small",
+      "annualPassengers": {
+        "value": 22554,
+        "year": 2023,
+        "source": "https://en.wikipedia.org/wiki/Kuk%C3%ABs_International_Airport_Zayed"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Kukës International Airport Zayed",
+          "url": "https://en.wikipedia.org/wiki/Kuk%C3%ABs_International_Airport_Zayed",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q1431804",
+          "url": "https://www.wikidata.org/wiki/Q1431804",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "kukes.org travel guide: Tirana to Kukës – Bus, the Nation's Road and the Airport",
+          "url": "https://kukes.org/getting-there/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "operatingStatus"
+          ],
+          "note": "Seen via search-result summary only (page not fetched): states 'No scheduled service for 2026'."
+        },
+        {
+          "title": "SeeNews: Wizz Air suspends operations at Albania's Kukes airport",
+          "url": "https://seenews.com/news/wizz-air-suspends-operations-at-albanias-kukes-airport-829342",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "operatingStatus"
+          ],
+          "note": "Seen via search results; Wizz Air withdrew about a year after launching Kukës routes; Air Albania also suspended its flights."
+        },
+        {
+          "title": "SHTEG: Air Kosova and a flying illusion of propaganda and hidden interests",
+          "url": "https://shteg.org/en/air-kosova-and-a-flying-illusion-of-propaganda-and-hidden-interests/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "operatingStatus"
+          ],
+          "note": "Seen via search results; analysis of the Air Kosova airline project announced for Kukës (registered 2024/2025); no evidence of operations found."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Codes and name agree across Wikipedia, Wikidata, OurAirports and airportsdata. Operating status: the airport is open and certified but has NO regular scheduled passenger service. Wikipedia (as of 4 June 2024) states there are no regular passenger flights; Air Albania (Zurich, Istanbul, Basel; 2021-2023) and Wizz Air (Vienna, Memmingen, Karlsruhe, Basel; 2022-2023) both suspended their Kukës operations; a new airline 'Air Kosova' was established 30 December 2024 to base flights at Kukës, but no 2025/2026 source confirming actual flights was found, and a November 2025 travel guide reports no scheduled service for 2026. Hence operatingStatus 'limited'. Last annual passenger figure available is 22,554 (2023, INSTAT via Wikipedia); 2022 was 39,752. Operator per Wikipedia infobox (owner_oper); OpenStreetMap and other sources instead name the Municipality of Kukës / Bami SHPK, so treat the operator as uncertain. Official site kuiport.al (Wikipedia, Wikidata, OSM) is behind a Cloudflare challenge and could not be fetched. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=42.0328,20.4149; wikidata=42.0361,20.4159; ourairports=42.0358,20.416. Sources differ by up to 0.0033 deg (~0.4 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Tirane confirmed by timezonefinder/airportsdata (Europe/Tirane)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "FRA",
+      "alternateIata": [],
+      "icao": "EDDF",
+      "name": "Frankfurt Airport",
+      "localName": "Flughafen Frankfurt Main",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 50.0333,
+      "longitude": 8.5706,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.frankfurt-airport.com",
+      "operator": "Fraport AG",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2",
+        "Terminal 3"
+      ],
+      "terminalsNote": "Terminal 3 opened on 22/23 April 2026 (Wikipedia; operator site has a 'Terminal 3' section). The operator site states that the airlines formerly in Terminal 2 are now located in Terminal 3; Terminal 2 is temporarily closed for refurbishment (Fraport announcement cited by Wikipedia). Lufthansa's First Class Terminal is a separate small facility.",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 63186114,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Frankfurt_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Frankfurt Airport",
+          "url": "https://en.wikipedia.org/wiki/Frankfurt_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q46033",
+          "url": "https://www.wikidata.org/wiki/Q46033",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Frankfurt Airport official website (fetched 2026-12-07)",
+          "url": "https://www.frankfurt-airport.com/en.html",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (og:site_name 'Frankfurt Airport', operator Fraport AG). German AIP name per Wikipedia: Frankfurt Main Airport. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=50.0333,8.5706; wikidata=50.0333,8.5705; ourairports=50.0267,8.5584. Sources differ by up to 0.0122 deg (~1.4 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "MUC",
+      "alternateIata": [],
+      "icao": "EDDM",
+      "name": "Munich Airport",
+      "localName": "Flughafen München",
+      "city": "Munich",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 48.3539,
+      "longitude": 11.7861,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.munich-airport.com",
+      "operator": "Flughafen München GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Terminal 2 Satellite (opened 26 April 2016) is part of the Terminal 2 system (Terminal 2 is co-operated by Flughafen München GmbH 60% / Lufthansa 40%). A new Terminal 1 pier entered regular operation on 21 April 2026 (operator press release).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 43394442,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Munich_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Munich Airport",
+          "url": "https://en.wikipedia.org/wiki/Munich_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q131402",
+          "url": "https://www.wikidata.org/wiki/Q131402",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Munich Airport official website (fetched 2026-12-07)",
+          "url": "https://www.munich-airport.com/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Welcome to MUC - Munich Airport', © Flughafen München GmbH). Full German name: Flughafen München 'Franz Josef Strauß'; AIP English name 'Muenchen Airport' (Wikipedia). Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=48.3539,11.7861; wikidata=48.3538,11.7861; ourairports=48.3538,11.7861. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "BER",
+      "alternateIata": [],
+      "icao": "EDDB",
+      "name": "Berlin Brandenburg Airport",
+      "localName": "Flughafen Berlin Brandenburg „Willy Brandt“",
+      "city": "Berlin",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 52.3622,
+      "longitude": 13.5007,
+      "timezone": "Europe/Berlin",
+      "website": "https://ber.berlin-airport.de",
+      "operator": "Flughafen Berlin Brandenburg GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Terminal 2 opened 24 March 2022. Terminal 5 (the refurbished former Berlin-Schönefeld terminals) is closed (Wikipedia: 'now closed Terminal 5').",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 26050880,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Berlin_Brandenburg_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Berlin Brandenburg Airport",
+          "url": "https://en.wikipedia.org/wiki/Berlin_Brandenburg_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q160556",
+          "url": "https://www.wikidata.org/wiki/Q160556",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "BER Airport official website (fetched 2026-12-07)",
+          "url": "https://ber.berlin-airport.de/en.html",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Welcome to BER | BER Airport', © Flughafen Berlin Brandenburg GmbH). Airport lies in Schönefeld (Brandenburg), serving Berlin. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=52.3667,13.5033; wikidata=52.3622,13.5007; ourairports=52.3617,13.5023. Sources differ by up to 0.0045 deg (~0.5 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "DUS",
+      "alternateIata": [],
+      "icao": "EDDL",
+      "name": "Düsseldorf Airport",
+      "localName": "Flughafen Düsseldorf",
+      "city": "Düsseldorf",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 51.2894,
+      "longitude": 6.7667,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.dus.com",
+      "operator": "Flughafen Düsseldorf GmbH",
+      "terminals": [
+        "Terminal A",
+        "Terminal B",
+        "Terminal C"
+      ],
+      "terminalsNote": "Terminals A, B and C are concourses within a single terminal building connected by a central spine (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 21031429,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/D%C3%BCsseldorf_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Düsseldorf Airport",
+          "url": "https://en.wikipedia.org/wiki/D%C3%BCsseldorf_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q58226",
+          "url": "https://www.wikidata.org/wiki/Q58226",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "DUS Airport official website (fetched 2026-12-07)",
+          "url": "https://www.dus.com/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (title 'DUS Airport'). Operator per Wikipedia infobox and Wikidata. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=51.2894,6.7667; wikidata=51.2809,6.7573; ourairports=51.2895,6.7668. Sources differ by up to 0.0094 deg (~1.0 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "HAM",
+      "alternateIata": [],
+      "icao": "EDDH",
+      "name": "Hamburg Airport",
+      "localName": "Flughafen Hamburg",
+      "city": "Hamburg",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 53.6304,
+      "longitude": 9.9882,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.hamburg-airport.de",
+      "operator": "Flughafen Hamburg GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Two interconnected terminals linked by the Airport Plaza (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 14770812,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Hamburg_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Hamburg Airport",
+          "url": "https://en.wikipedia.org/wiki/Hamburg_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q27706",
+          "url": "https://www.wikidata.org/wiki/Q27706",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Hamburg Airport official website (fetched 2026-12-07)",
+          "url": "https://www.hamburg-airport.de/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Welcome to HAM - Hamburg Airport', © Flughafen Hamburg GmbH). Full name since 10 November 2016: Hamburg Airport Helmut Schmidt. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=53.6303,9.9911; wikidata=53.6304,9.9882; ourairports=53.6304,9.9882. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "STR",
+      "alternateIata": [],
+      "icao": "EDDS",
+      "name": "Stuttgart Airport",
+      "localName": "Flughafen Stuttgart",
+      "city": "Stuttgart",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 48.69,
+      "longitude": 9.2219,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.stuttgart-airport.com",
+      "operator": "Flughafen Stuttgart GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2",
+        "Terminal 3",
+        "Terminal 4"
+      ],
+      "terminalsNote": "Operator facts page (via search results): Terminal 1 and Terminal 3 handle departures and arrivals, Terminal 2 departures only, Terminal 4 (a separate basic building east of T1-T3) departures and arrivals; a renovation of Terminal 4 has been contracted.",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 9585033,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Stuttgart_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Stuttgart Airport",
+          "url": "https://en.wikipedia.org/wiki/Stuttgart_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q158732",
+          "url": "https://www.wikidata.org/wiki/Q158732",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Stuttgart Airport: Facts and figures (operator page, seen via search results)",
+          "url": "https://www.stuttgart-airport.com/en/company/airport-development/facts-and-figures",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "terminals",
+            "annualPassengers"
+          ],
+          "note": "Not fetched directly (host not reachable from this session); search summary lists the terminal functions and 9.6 million passengers in 2025."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site not fetched directly: www.flughafen-stuttgart.de/en redirects to www.stuttgart-airport.com (English domain of the same operator). Website recorded as the English domain given in the Wikipedia infobox; German domain https://www.flughafen-stuttgart.de is equally official (Wikidata, OurAirports). Named after former mayor Manfred Rommel. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=48.69,9.2219; wikidata=48.6899,9.222; ourairports=48.6899,9.222. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "CGN",
+      "alternateIata": [],
+      "icao": "EDDK",
+      "name": "Cologne Bonn Airport",
+      "localName": "Flughafen Köln/Bonn",
+      "city": "Cologne",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 50.8658,
+      "longitude": 7.1428,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.koeln-bonn-airport.de",
+      "operator": "Flughafen Köln/Bonn GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Two adjacent terminals with separate check-in; both connected to the airport railway station (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 10060452,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Cologne_Bonn_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Cologne Bonn Airport",
+          "url": "https://en.wikipedia.org/wiki/Cologne_Bonn_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q157741",
+          "url": "https://www.wikidata.org/wiki/Q157741",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site not fetched: the English site redirects to www.cologne-bonn-airport.com, which was not reachable from this session; the recorded .de domain is the one listed by Wikipedia, Wikidata and OurAirports. Full German name: Flughafen Köln/Bonn 'Konrad Adenauer'. Serves Cologne and Bonn. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=50.8658,7.1428; wikidata=50.8659,7.1427; ourairports=50.8659,7.1427. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "DTM",
+      "alternateIata": [],
+      "icao": "EDLW",
+      "name": "Dortmund Airport",
+      "localName": "Flughafen Dortmund",
+      "city": "Dortmund",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 51.5183,
+      "longitude": 7.6122,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.dortmund-airport.com",
+      "operator": "Flughafen Dortmund GmbH",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (replacement terminal completed 2000).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 2934516,
+        "year": 2023,
+        "source": "https://en.wikipedia.org/wiki/Dortmund_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Dortmund Airport",
+          "url": "https://en.wikipedia.org/wiki/Dortmund_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q313587",
+          "url": "https://www.wikidata.org/wiki/Q313587",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "www.dortmund-airport.de (Wikipedia/Wikidata) redirects to www.dortmund-airport.com (OurAirports), which could not be fetched from this session; the .com domain is recorded. Latest passenger figure in the Wikipedia infobox is for 2023 (2,934,516). Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=51.5183,7.6122; wikidata=51.5183,7.6122; ourairports=51.5183,7.6122. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "FMM",
+      "alternateIata": [],
+      "icao": "EDJA",
+      "name": "Memmingen Airport",
+      "localName": "Flughafen Memmingen",
+      "city": "Memmingen",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 47.9888,
+      "longitude": 10.2395,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.memmingen-airport.com",
+      "operator": "Flughafen Memmingen GmbH",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (Zone A Schengen gates 1-7, Zone B non-Schengen gates 23-25; expansion planned) per Wikipedia.",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 3698900,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Memmingen_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Memmingen Airport",
+          "url": "https://en.wikipedia.org/wiki/Memmingen_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q651281",
+          "url": "https://www.wikidata.org/wiki/Q651281",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Memmingen Airport official website (fetched 2026-12-07)",
+          "url": "https://www.memmingen-airport.com/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Memmingen Airport: Welcome to FMM', og:site_name 'Flughafen Memmingen', © 2026 Flughafen Memmingen GmbH). Also marketed as Allgäu Airport Memmingen. Located in Memmingerberg. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=47.9925,10.2436; wikidata=47.9888,10.2395; ourairports=47.9881,10.2382. Sources differ by up to 0.0041 deg (~0.5 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "NUE",
+      "alternateIata": [],
+      "icao": "EDDN",
+      "name": "Nuremberg Airport",
+      "localName": "Flughafen Nürnberg",
+      "city": "Nuremberg",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 49.4986,
+      "longitude": 11.0781,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.airport-nuernberg.de",
+      "operator": "Flughafen Nürnberg GmbH",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal with two departure halls (Halls 1 and 2) and one arrivals hall (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 4508700,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Nuremberg_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Nuremberg Airport",
+          "url": "https://en.wikipedia.org/wiki/Nuremberg_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q265994",
+          "url": "https://www.wikidata.org/wiki/Q265994",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site responded (HTTP 200) but renders only via JavaScript, so its content could not be checked. Operator per Wikidata and Wikipedia (owned 50% Bavaria / 50% City of Nuremberg). Marketed as 'Albrecht Dürer Airport Nürnberg' since December 2014. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=49.4986,11.0781; wikidata=49.4987,11.078; ourairports=49.4987,11.0781. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "HAJ",
+      "alternateIata": [],
+      "icao": "EDDV",
+      "name": "Hannover Airport",
+      "localName": "Flughafen Hannover-Langenhagen",
+      "city": "Hanover",
+      "country": "Germany",
+      "countryCode": "DE",
+      "latitude": 52.4602,
+      "longitude": 9.6835,
+      "timezone": "Europe/Berlin",
+      "website": "https://www.hannover-airport.de",
+      "operator": "Flughafen Hannover-Langenhagen GmbH",
+      "terminals": [
+        "Terminal A",
+        "Terminal B",
+        "Terminal C"
+      ],
+      "terminalsNote": "Three interconnected main terminals A, B and C; a separate Terminal D lies east of the main terminals (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 5223745,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/Hannover_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Hannover Airport",
+          "url": "https://en.wikipedia.org/wiki/Hannover_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q170169",
+          "url": "https://www.wikidata.org/wiki/Q170169",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Hannover Airport official website (fetched 2026-12-07; footer names Flughafen Hannover-Langenhagen GmbH)",
+          "url": "https://www.hannover-airport.de/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site reached (page title 'Hannover Airport'; footer: Flughafen Hannover-Langenhagen GmbH, Petzelstraße 84, 30855 Langenhagen). Wikipedia infobox coordinates are drawn from Wikidata. Latest infobox passenger figure is 2024. Coordinates from Wikidata P625. Cross-check candidates: wikidata=52.4602,9.6835; ourairports=52.4611,9.6851. Timezone Europe/Berlin confirmed by timezonefinder/airportsdata (Europe/Berlin)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "ZRH",
+      "alternateIata": [],
+      "icao": "LSZH",
+      "name": "Zurich Airport",
+      "localName": "Flughafen Zürich",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "latitude": 47.4581,
+      "longitude": 8.5481,
+      "timezone": "Europe/Zurich",
+      "website": "https://www.flughafen-zuerich.ch",
+      "operator": "Flughafen Zürich AG",
+      "terminals": [
+        "Terminal A",
+        "Terminal B",
+        "Terminal E"
+      ],
+      "terminalsNote": "Three airside piers known as Terminals A, B and E (signposted Gates A, B/D and E; E is the midfield 'Dock E'), linked by the Airside Centre; landside check-in areas are Check-in 1-3 (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 32593966,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Zurich_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Zurich Airport",
+          "url": "https://en.wikipedia.org/wiki/Zurich_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q15114",
+          "url": "https://www.wikidata.org/wiki/Q15114",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Zurich Airport official website (fetched 2026-12-07)",
+          "url": "https://www.flughafen-zuerich.ch/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Passengers & Visitors – Flughafen Zuerich', © 2026 Zurich Airport Ltd.). www.zurich-airport.com (Wikipedia) is the same operator's English domain. Located in Kloten/Rümlang/Oberglatt/Winkel/Opfikon. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=47.4647,8.5492; wikidata=47.4581,8.5481; ourairports=47.4581,8.5481. Sources differ by up to 0.0066 deg (~0.7 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Zurich confirmed by timezonefinder/airportsdata (Europe/Zurich)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "GVA",
+      "alternateIata": [],
+      "icao": "LSGG",
+      "name": "Geneva Airport",
+      "localName": "Genève Aéroport",
+      "city": "Geneva",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "latitude": 46.2376,
+      "longitude": 6.1092,
+      "timezone": "Europe/Zurich",
+      "website": "https://www.gva.ch",
+      "operator": "Genève Aéroport",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Terminal 1 (main terminal, piers A-F) handles most flights; Terminal 2 is used only in the winter charter season; the French Sector lies within Terminal 1. The operator site lists 'Terminal 1', 'Terminal 2' and 'France Sector' (Wikipedia; gva.ch).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 17796333,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/Geneva_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Geneva Airport",
+          "url": "https://en.wikipedia.org/wiki/Geneva_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q289972",
+          "url": "https://www.wikidata.org/wiki/Q289972",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Genève Aéroport official website (fetched 2026-12-07)",
+          "url": "https://www.gva.ch/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (og:title 'Welcome to the official website of Genève Aéroport'). Operator Genève Aéroport is an autonomous public institution of the Canton of Geneva (owner). Latest infobox passenger figure is 2024. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=46.2376,6.1092; wikidata=46.2383,6.1094; ourairports=46.2381,6.109. Timezone Europe/Zurich confirmed by timezonefinder/airportsdata (Europe/Zurich)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "BSL",
+      "alternateIata": [
+        "MLH",
+        "EAP"
+      ],
+      "icao": "LFSB",
+      "name": "EuroAirport Basel Mulhouse Freiburg",
+      "localName": "Aéroport de Bâle-Mulhouse",
+      "city": "Basel / Mulhouse",
+      "country": "France",
+      "countryCode": "FR",
+      "latitude": 47.59,
+      "longitude": 7.5292,
+      "timezone": "Europe/Paris",
+      "website": "https://www.euroairport.com",
+      "operator": "Aéroport de Bâle-Mulhouse (EuroAirport), binational Franco-Swiss public entity",
+      "terminals": [],
+      "terminalsNote": "Single terminal building with separate Swiss and French (customs) sectors; the Swiss and French authorities have approved a landside terminal extension (operator news, 2026).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 8900000,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/EuroAirport_Basel%E2%80%93Mulhouse%E2%80%93Freiburg"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: EuroAirport Basel–Mulhouse–Freiburg",
+          "url": "https://en.wikipedia.org/wiki/EuroAirport_Basel%E2%80%93Mulhouse%E2%80%93Freiburg",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q156971",
+          "url": "https://www.wikidata.org/wiki/Q156971",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "EuroAirport official website (fetched 2026-12-07; 'The world's only binational airport')",
+          "url": "https://www.euroairport.com/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Binational Franco-Swiss airport physically located in France (communes of Saint-Louis/Hésingue/Blotzheim, Haut-Rhin) with a Swiss customs sector, serving Basel (CH), Mulhouse (FR) and Freiburg (DE); countryCode FR reflects the physical location, timezone Europe/Paris (same offsets as Europe/Zurich). IATA: BSL = Swiss sector, MLH = French sector, EAP = metropolitan code (Wikipedia). Wikidata also lists ICAO LSZM for the Swiss sector; LFSB is the primary ICAO code. German name: Flughafen Basel-Mülhausen. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=47.59,7.5292; wikidata=47.5997,7.5316; ourairports=47.6007,7.5211. Sources differ by up to 0.0107 deg (~1.2 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Paris confirmed by timezonefinder/airportsdata (Europe/Paris)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "VIE",
+      "alternateIata": [],
+      "icao": "LOWW",
+      "name": "Vienna International Airport",
+      "localName": "Flughafen Wien-Schwechat",
+      "city": "Vienna",
+      "country": "Austria",
+      "countryCode": "AT",
+      "latitude": 48.1103,
+      "longitude": 16.5697,
+      "timezone": "Europe/Vienna",
+      "website": "https://www.viennaairport.com",
+      "operator": "Flughafen Wien AG",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 1A",
+        "Terminal 3"
+      ],
+      "terminalsNote": "Check-in terminals in use: Terminal 1, Terminal 1A (reopened April 2025 after renovation) and Terminal 3 (central arrivals hall). The Terminal 2 building's check-in area closed in 2012; it now serves as entrance to Concourses C/D and baggage reclaim. A Terminal 3 southern enlargement is under construction (completion expected 2027) (Wikipedia; operator site references Terminal 1 and Terminal 3).",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 32559135,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Vienna_International_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Vienna International Airport",
+          "url": "https://en.wikipedia.org/wiki/Vienna_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q32999",
+          "url": "https://www.wikidata.org/wiki/Q32999",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Vienna Airport official website (fetched 2026-12-07)",
+          "url": "https://www.viennaairport.com/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Viennaairport - Passengers', © 2026 Vienna Airport). Austrian AIP name per Wikipedia: Wien-Schwechat Airport; operator brand 'Vienna Airport'. Located in Schwechat, Lower Austria. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=48.1103,16.5697; wikidata=48.1103,16.5697; ourairports=48.1103,16.5697. Timezone Europe/Vienna confirmed by timezonefinder/airportsdata (Europe/Vienna)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "SZG",
+      "alternateIata": [],
+      "icao": "LOWS",
+      "name": "Salzburg Airport W. A. Mozart",
+      "localName": "Flughafen Salzburg",
+      "city": "Salzburg",
+      "country": "Austria",
+      "countryCode": "AT",
+      "latitude": 47.7944,
+      "longitude": 13.0033,
+      "timezone": "Europe/Vienna",
+      "website": "https://www.salzburg-airport.com",
+      "operator": "Salzburger Flughafen GmbH",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Terminal 1 is the main building; the much smaller Terminal 2 is used for seasonal (winter) peak traffic (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "small",
+      "annualPassengers": {
+        "value": 1774454,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Salzburg_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Salzburg Airport",
+          "url": "https://en.wikipedia.org/wiki/Salzburg_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q251538",
+          "url": "https://www.wikidata.org/wiki/Q251538",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Salzburg Airport official website (fetched 2026-12-07)",
+          "url": "https://www.salzburg-airport.com/en/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (© 2026 Salzburger Flughafen GmbH). Branded 'Salzburg Airport W. A. Mozart' (Wikipedia); plain 'Salzburg Airport' is also used by the operator. Local name from Wikidata German label / dewiki title. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=47.7944,13.0033; wikidata=47.7944,13.0033; ourairports=47.7933,13.0043. Timezone Europe/Vienna confirmed by timezonefinder/airportsdata (Europe/Vienna)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "SKP",
+      "alternateIata": [],
+      "icao": "LWSK",
+      "name": "Skopje International Airport",
+      "localName": "Меѓународен аеродром Скопје",
+      "city": "Skopje",
+      "country": "North Macedonia",
+      "countryCode": "MK",
+      "latitude": 41.9611,
+      "longitude": 21.6269,
+      "timezone": "Europe/Skopje",
+      "website": "https://skp.airports.com.mk",
+      "operator": "TAV Airports (TAV Macedonia)",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (new terminal opened September 2011).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 2883378,
+        "year": 2023,
+        "source": "https://en.wikipedia.org/wiki/Skopje_International_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Skopje International Airport",
+          "url": "https://en.wikipedia.org/wiki/Skopje_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q1142389",
+          "url": "https://www.wikidata.org/wiki/Q1142389",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "skp.airports.com.mk (Wikipedia/Wikidata/OurAirports) redirects to https://airports.com.mk/en (TAV Macedonia), which was not reachable from this session, so the site content was not checked. Albanian name: Aeroporti Ndërkombëtar i Shkupit. Located in Petrovec. Latest infobox passenger figure is 2023 (2,883,378); the airport is operated under a 20-year TAV concession signed 2008. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=41.9611,21.6269; wikidata=41.9611,21.6269; ourairports=41.9581,21.6226. Sources differ by up to 0.0043 deg (~0.5 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Skopje confirmed by timezonefinder/airportsdata (Europe/Skopje)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "TGD",
+      "alternateIata": [],
+      "icao": "LYPG",
+      "name": "Podgorica Airport",
+      "localName": "Aerodrom Podgorica",
+      "city": "Podgorica",
+      "country": "Montenegro",
+      "countryCode": "ME",
+      "latitude": 42.3594,
+      "longitude": 19.2519,
+      "timezone": "Europe/Podgorica",
+      "website": "https://montenegroairports.com",
+      "operator": "Airports of Montenegro (Aerodromi Crne Gore AD)",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (in use since 14 May 2006); no jet bridges (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "small",
+      "annualPassengers": {
+        "value": 1751750,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Podgorica_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Podgorica Airport",
+          "url": "https://en.wikipedia.org/wiki/Podgorica_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q844825",
+          "url": "https://www.wikidata.org/wiki/Q844825",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Airports of Montenegro: Podgorica Airport page (fetched 2026-12-07)",
+          "url": "https://montenegroairports.com/en/podgorica-airport/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official operator page fetched ('Podgorica Airport - Aerodromi Crne Gore'; Airports of Montenegro JSC). Located at Golubovci. Montenegrin Cyrillic: Аеродром Подгорица. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=42.3594,19.2519; wikidata=42.3594,19.2519; ourairports=42.3594,19.2519. Timezone Europe/Podgorica confirmed by timezonefinder/airportsdata (Europe/Podgorica)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "BEG",
+      "alternateIata": [],
+      "icao": "LYBE",
+      "name": "Belgrade Nikola Tesla Airport",
+      "localName": "Aerodrom Nikola Tesla Beograd",
+      "city": "Belgrade",
+      "country": "Serbia",
+      "countryCode": "RS",
+      "latitude": 44.8194,
+      "longitude": 20.3069,
+      "timezone": "Europe/Belgrade",
+      "website": "https://beg.aero",
+      "operator": "VINCI Airports Serbia d.o.o. (Vinci Airports 25-year concession, extended to 1 July 2044)",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Two connected terminals; Terminal 2 is the larger (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 8911987,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Belgrade_Nikola_Tesla_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Belgrade Nikola Tesla Airport",
+          "url": "https://en.wikipedia.org/wiki/Belgrade_Nikola_Tesla_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q127955",
+          "url": "https://www.wikidata.org/wiki/Q127955",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site beg.aero (Wikipedia, Wikidata, OurAirports) is behind a Cloudflare challenge and could not be fetched. Serbian Cyrillic: Аеродром Никола Тесла Београд. Located near Surčin. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=44.8194,20.3069; wikidata=44.8194,20.3069; ourairports=44.8184,20.3091. Timezone Europe/Belgrade confirmed by timezonefinder/airportsdata (Europe/Belgrade)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "ZAG",
+      "alternateIata": [],
+      "icao": "LDZA",
+      "name": "Zagreb Franjo Tuđman Airport",
+      "localName": "Zračna luka Franjo Tuđman Zagreb",
+      "city": "Zagreb",
+      "country": "Croatia",
+      "countryCode": "HR",
+      "latitude": 45.7431,
+      "longitude": 16.0689,
+      "timezone": "Europe/Zagreb",
+      "website": "https://www.zagreb-airport.hr",
+      "operator": "MZLZ d.d. (Međunarodna zračna luka Zagreb; concession company whose owner is Groupe ADP per Wikipedia)",
+      "terminals": [],
+      "terminalsNote": "Single passenger terminal (new terminal opened 28 March 2017).",
+      "operatingStatus": "operational",
+      "size": "medium",
+      "annualPassengers": {
+        "value": 4721563,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Zagreb_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Zagreb Airport",
+          "url": "https://en.wikipedia.org/wiki/Zagreb_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q128016",
+          "url": "https://www.wikidata.org/wiki/Q128016",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site www.zagreb-airport.hr (Wikipedia, Wikidata, OurAirports) did not respond from this session. Name per Wikipedia infobox; Wikidata English label is 'Zagreb Airport' and the operator's own English rendering ('Franjo Tuđman Airport Zagreb') could not be checked at source. Located in Velika Gorica. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=45.7431,16.0689; wikidata=45.7431,16.0689; ourairports=45.7429,16.0688. Timezone Europe/Zagreb confirmed by timezonefinder/airportsdata (Europe/Zagreb)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "IST",
+      "alternateIata": [],
+      "icao": "LTFM",
+      "name": "Istanbul Airport",
+      "localName": "İstanbul Havalimanı",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "countryCode": "TR",
+      "latitude": 41.2622,
+      "longitude": 28.7278,
+      "timezone": "Europe/Istanbul",
+      "website": "https://www.istairport.com",
+      "operator": "İGA Havalimanı İşletmesi A.Ş. (iGA Istanbul Airport)",
+      "terminals": [],
+      "terminalsNote": "One main passenger terminal in service (90 million capacity); further terminals are planned in later expansion stages (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 84513937,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Istanbul_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Istanbul Airport",
+          "url": "https://en.wikipedia.org/wiki/Istanbul_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q3661908",
+          "url": "https://www.wikidata.org/wiki/Q3661908",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "iGA Istanbul Airport official website (fetched 2026-12-07)",
+          "url": "https://www.istairport.com/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('IGA Istanbul Airport | Gateway to Your Global Journey', og:site_name 'İGA İstanbul Havalimanı'). Owner: DHMİ (General Directorate of State Airports Authority). Wikipedia flags the ICAO code as 'citation needed', but LTFM is confirmed by Wikidata, OurAirports and airportsdata. Located in Arnavutköy. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=41.2622,28.7278; wikidata=41.2608,28.7422; ourairports=41.2749,28.7321. Sources differ by up to 0.0144 deg (~1.6 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Istanbul confirmed by timezonefinder/airportsdata (Europe/Istanbul)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "SAW",
+      "alternateIata": [],
+      "icao": "LTFJ",
+      "name": "Istanbul Sabiha Gökçen International Airport",
+      "localName": "İstanbul Sabiha Gökçen Havalimanı",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "countryCode": "TR",
+      "latitude": 40.8983,
+      "longitude": 29.3092,
+      "timezone": "Europe/Istanbul",
+      "website": "https://www.sabihagokcen.aero",
+      "operator": "Malaysia Airports (via ISG, the Istanbul Sabiha Gökçen airport company)",
+      "terminals": [],
+      "terminalsNote": "Single terminal building serving domestic and international flights under one roof; a separate General Aviation Terminal exists (Wikipedia; operator site).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 48407318,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Sabiha_G%C3%B6k%C3%A7en_International_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Sabiha Gökçen International Airport",
+          "url": "https://en.wikipedia.org/wiki/Sabiha_G%C3%B6k%C3%A7en_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q723622",
+          "url": "https://www.wikidata.org/wiki/Q723622",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Istanbul Sabiha Gokcen International Airport official website (fetched 2026-12-07)",
+          "url": "https://www.sabihagokcen.aero/homepage",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (title 'Istanbul Sabiha Gokcen International Airport', 'OFFICIAL WEBSITE'). Operator per Wikipedia infobox (Malaysia Airports); the site itself uses the ISG brand. Owner: HEAŞ. Located in Pendik (Asian side). Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=40.8983,29.3092; wikidata=40.8983,29.3092; ourairports=40.8986,29.3092. Timezone Europe/Istanbul confirmed by timezonefinder/airportsdata (Europe/Istanbul)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "AMS",
+      "alternateIata": [],
+      "icao": "EHAM",
+      "name": "Amsterdam Airport Schiphol",
+      "localName": "Luchthaven Schiphol",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "latitude": 52.3081,
+      "longitude": 4.7642,
+      "timezone": "Europe/Amsterdam",
+      "website": "https://www.schiphol.nl",
+      "operator": "Royal Schiphol Group",
+      "terminals": [],
+      "terminalsNote": "One-terminal concept: a single terminal building whose check-in area is divided into Departures halls 1, 2 and 3 with connected piers (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 68767548,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Amsterdam Airport Schiphol",
+          "url": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q9694",
+          "url": "https://www.wikidata.org/wiki/Q9694",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site www.schiphol.nl (Wikipedia, Wikidata, OurAirports) returned a bot-protection page and could not be read. Located in Haarlemmermeer. Coordinates from Wikidata P625 (agrees with OurAirports; Wikipedia infobox differs). Cross-check candidates: wikipedia=52.3,4.765; wikidata=52.3081,4.7642; ourairports=52.3086,4.7639. Sources differ by up to 0.0081 deg (~0.9 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Amsterdam confirmed by timezonefinder/airportsdata (Europe/Amsterdam)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "LHR",
+      "alternateIata": [],
+      "icao": "EGLL",
+      "name": "London Heathrow Airport",
+      "localName": null,
+      "city": "London",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "latitude": 51.4775,
+      "longitude": -0.4614,
+      "timezone": "Europe/London",
+      "website": "https://www.heathrow.com",
+      "operator": "Heathrow Airport Holdings (Heathrow Airport Limited)",
+      "terminals": [
+        "Terminal 2",
+        "Terminal 3",
+        "Terminal 4",
+        "Terminal 5"
+      ],
+      "terminalsNote": "Four passenger terminals numbered 2 to 5; Terminal 1 closed at the end of June 2015 (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 83859729,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/Heathrow_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Heathrow Airport",
+          "url": "https://en.wikipedia.org/wiki/Heathrow_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q8691",
+          "url": "https://www.wikidata.org/wiki/Q8691",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site www.heathrow.com (Wikipedia, Wikidata, OurAirports) blocked automated access ('Service unavailable – the request is blocked'). Latest infobox passenger figure is 2024 (83,859,729, record year). Wikidata also lists a secondary IATA code LAP not used here. Located in Hillingdon. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=51.4775,-0.4614; wikidata=51.4775,-0.4614; ourairports=51.4707,-0.4599. Sources differ by up to 0.0068 deg (~0.8 km, different reference points); value chosen by source-agreement rule. Timezone Europe/London confirmed by timezonefinder/airportsdata (Europe/London)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "CDG",
+      "alternateIata": [],
+      "icao": "LFPG",
+      "name": "Paris Charles de Gaulle Airport",
+      "localName": "Aéroport de Paris-Charles-de-Gaulle",
+      "city": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "latitude": 49.0097,
+      "longitude": 2.5478,
+      "timezone": "Europe/Paris",
+      "website": "https://www.parisaeroport.fr",
+      "operator": "Groupe ADP (operating brand Paris Aéroport)",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2",
+        "Terminal 3"
+      ],
+      "terminalsNote": "Terminal 2 comprises sub-terminals 2A-2G (2G is a satellite). Groupe ADP announced on 15 December 2025 a renumbering effective 16 March 2027: Terminal 3 becomes Terminal 2; 2A+2C become Terminal 3; 2B+2D become Terminal 4; 2E becomes Terminal 5; 2F becomes Terminal 6; 2G becomes Terminal 7 (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 72029407,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Paris_Charles_de_Gaulle_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Paris Charles de Gaulle Airport",
+          "url": "https://en.wikipedia.org/wiki/Paris_Charles_de_Gaulle_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q46280",
+          "url": "https://www.wikidata.org/wiki/Q46280",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site www.parisaeroport.fr responded (HTTP 200) with a JavaScript shell only, so content was not checked; URL per Wikipedia and Wikidata. Also known as Roissy Airport; located in Roissy-en-France. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=49.0097,2.5478; wikidata=49.0097,2.5478; ourairports=49.009,2.5541. Sources differ by up to 0.0063 deg (~0.7 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Paris confirmed by timezonefinder/airportsdata (Europe/Paris)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "FCO",
+      "alternateIata": [],
+      "icao": "LIRF",
+      "name": "Rome Fiumicino Leonardo da Vinci International Airport",
+      "localName": "Aeroporto internazionale di Roma-Fiumicino Leonardo da Vinci",
+      "city": "Rome",
+      "country": "Italy",
+      "countryCode": "IT",
+      "latitude": 41.8003,
+      "longitude": 12.2389,
+      "timezone": "Europe/Rome",
+      "website": "https://www.adr.it",
+      "operator": "Aeroporti di Roma S.p.A. (ADR, Mundys group)",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 3"
+      ],
+      "terminalsNote": "Terminal 2 closed permanently on 15 December 2017; the former Terminal 5 and the non-Schengen satellite are incorporated into Terminal 3 (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 49203734,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/Rome_Fiumicino_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Rome Fiumicino Airport",
+          "url": "https://en.wikipedia.org/wiki/Rome_Fiumicino_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q19101",
+          "url": "https://www.wikidata.org/wiki/Q19101",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        }
+      ],
+      "verification": {
+        "status": "partially_verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site www.adr.it responded (HTTP 202 bot check) and could not be read; URL per Wikipedia and Wikidata. Name per Wikipedia infobox (ADR markets it as Fiumicino 'Leonardo da Vinci' / Rome Fiumicino). Latest infobox passenger figure is 2024; the article lead reports over 50 million passengers in 2025. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=41.8003,12.2389; wikidata=41.7956,12.2499; ourairports=41.8045,12.252. Sources differ by up to 0.0131 deg (~1.5 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Rome confirmed by timezonefinder/airportsdata (Europe/Rome)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "MXP",
+      "alternateIata": [],
+      "icao": "LIMC",
+      "name": "Milan Malpensa Airport",
+      "localName": "Aeroporto di Milano-Malpensa",
+      "city": "Milan",
+      "country": "Italy",
+      "countryCode": "IT",
+      "latitude": 45.63,
+      "longitude": 8.7231,
+      "timezone": "Europe/Rome",
+      "website": "https://www.milanomalpensa-airport.com",
+      "operator": "SEA Aeroporti di Milano (SEA S.p.A.)",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2"
+      ],
+      "terminalsNote": "Terminal 1 (concourses A-C) and Terminal 2, linked by shuttle bus and rail (Wikipedia; operator site references 'T2').",
+      "operatingStatus": "operational",
+      "size": "large",
+      "annualPassengers": {
+        "value": 28910368,
+        "year": 2024,
+        "source": "https://en.wikipedia.org/wiki/Milan_Malpensa_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Milan Malpensa Airport",
+          "url": "https://en.wikipedia.org/wiki/Milan_Malpensa_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q60910",
+          "url": "https://www.wikidata.org/wiki/Q60910",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Milan Malpensa Airport official website (fetched 2026-12-07)",
+          "url": "https://www.milanomalpensa-airport.com/en",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Official website of Milan Malpensa Airport'). On 5 July 2024 the Italian government announced the airport would be named after Silvio Berlusconi (Wikidata label: Milan–Malpensa 'Silvio Berlusconi' Airport); the operator site still brands it Milan Malpensa Airport, so the brand name is kept. Located in Ferno (Varese). Latest infobox passenger figure is 2024. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=45.63,8.7231; wikidata=45.63,8.7231; ourairports=45.6306,8.7281. Sources differ by up to 0.005 deg (~0.6 km, different reference points); value chosen by source-agreement rule. Timezone Europe/Rome confirmed by timezonefinder/airportsdata (Europe/Rome)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "DXB",
+      "alternateIata": [],
+      "icao": "OMDB",
+      "name": "Dubai International Airport",
+      "localName": "مطار دبي الدولي",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "countryCode": "AE",
+      "latitude": 25.2528,
+      "longitude": 55.3644,
+      "timezone": "Asia/Dubai",
+      "website": "https://www.dubaiairports.ae",
+      "operator": "Dubai Airports",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2",
+        "Terminal 3"
+      ],
+      "terminalsNote": "Terminal 1 (Concourse D), Terminal 2 (separate), Terminal 3 (Concourses A, B, C) (Wikipedia).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 95200000,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Dubai_International_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Dubai International Airport",
+          "url": "https://en.wikipedia.org/wiki/Dubai_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q193439",
+          "url": "https://www.wikidata.org/wiki/Q193439",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Dubai Airports: Dubai International (DXB) official website (fetched 2026-12-07)",
+          "url": "https://www.dubaiairports.ae/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (title 'Dubai International (DXB)', © Dubai Airports). Located in Al Garhoud. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=25.2528,55.3644; wikidata=25.2528,55.3644; ourairports=25.2498,55.371. Sources differ by up to 0.0066 deg (~0.7 km, different reference points); value chosen by source-agreement rule. Timezone Asia/Dubai confirmed by timezonefinder/airportsdata (Asia/Dubai)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "DOH",
+      "alternateIata": [],
+      "icao": "OTHH",
+      "name": "Hamad International Airport",
+      "localName": "مطار حمد الدولي",
+      "city": "Doha",
+      "country": "Qatar",
+      "countryCode": "QA",
+      "latitude": 25.2731,
+      "longitude": 51.6081,
+      "timezone": "Asia/Qatar",
+      "website": "https://www.dohahamadairport.com",
+      "operator": "Qatar Airways (Qatar Airways Group)",
+      "terminals": [
+        "Terminal 1"
+      ],
+      "terminalsNote": "Single passenger terminal (Terminal 1) with Concourses A-E (Wikipedia); the operator site refers simply to 'the terminal'.",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 54300000,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Hamad_International_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Hamad International Airport",
+          "url": "https://en.wikipedia.org/wiki/Hamad_International_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q1198791",
+          "url": "https://www.wikidata.org/wiki/Q1198791",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Hamad International Airport official website (fetched 2026-12-07)",
+          "url": "https://www.dohahamadairport.com/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched ('Best Airport in The World | Hamad International Airport'). Owner: Qatar Civil Aviation Authority; operator per Wikipedia infobox is Qatar Airways (its airport-operations arm). Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=25.2731,51.6081; wikidata=25.2731,51.6081; ourairports=25.2731,51.6081. Timezone Asia/Qatar confirmed by timezonefinder/airportsdata (Asia/Qatar)."
+      },
+      "mappingStatus": "basic_information"
+    },
+    {
+      "iata": "SIN",
+      "alternateIata": [],
+      "icao": "WSSS",
+      "name": "Singapore Changi Airport",
+      "localName": null,
+      "city": "Singapore",
+      "country": "Singapore",
+      "countryCode": "SG",
+      "latitude": 1.3592,
+      "longitude": 103.9894,
+      "timezone": "Asia/Singapore",
+      "website": "https://www.changiairport.com",
+      "operator": "Changi Airport Group",
+      "terminals": [
+        "Terminal 1",
+        "Terminal 2",
+        "Terminal 3",
+        "Terminal 4"
+      ],
+      "terminalsNote": "Jewel Changi Airport (2019) links Terminals 1-3. Terminal 5 is under construction (groundbreaking 14 May 2025; opening expected mid-2030s). Operator site lists Terminal Guides for Terminals 1-4 (Wikipedia; changiairport.com).",
+      "operatingStatus": "operational",
+      "size": "hub",
+      "annualPassengers": {
+        "value": 69980000,
+        "year": 2025,
+        "source": "https://en.wikipedia.org/wiki/Changi_Airport"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia: Changi Airport",
+          "url": "https://en.wikipedia.org/wiki/Changi_Airport",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "name",
+            "localName",
+            "icao",
+            "coordinates",
+            "operator",
+            "terminals",
+            "annualPassengers",
+            "operatingStatus"
+          ]
+        },
+        {
+          "title": "Wikidata Q32159",
+          "url": "https://www.wikidata.org/wiki/Q32159",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "icao",
+            "coordinates",
+            "website",
+            "localName"
+          ]
+        },
+        {
+          "title": "OurAirports open data (airports.csv, downloaded 2026-12-07)",
+          "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "coordinates",
+            "icao",
+            "countryCode",
+            "timezone"
+          ],
+          "note": "Used as cross-check; timezone derived from coordinates with timezonefinder and compared with the airportsdata package."
+        },
+        {
+          "title": "airportsdata (PyPI package, release 20261126)",
+          "url": "https://pypi.org/project/airportsdata/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "timezone",
+            "icao"
+          ],
+          "note": "Cross-check only."
+        },
+        {
+          "title": "Changi Airport official website (fetched 2026-12-07)",
+          "url": "https://www.changiairport.com/",
+          "accessedAt": "2026-12-07",
+          "usedFor": [
+            "website",
+            "name",
+            "terminals"
+          ]
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-07",
+        "notes": "Official site fetched (og:title 'Welcome To Singapore Changi Airport', © 2026 Changi Airport Group). English is an official language so localName is null; Malay: Lapangan Terbang Changi Singapura; Chinese: 新加坡樟宜机场. Coordinates from Wikipedia infobox. Cross-check candidates: wikipedia=1.3592,103.9894; wikidata=1.3592,103.9894; ourairports=1.3502,103.994. Sources differ by up to 0.009 deg (~1.0 km, different reference points); value chosen by source-agreement rule. Timezone Asia/Singapore confirmed by timezonefinder/airportsdata (Asia/Singapore)."
+      },
+      "mappingStatus": "basic_information"
+    }
+  ]
+}

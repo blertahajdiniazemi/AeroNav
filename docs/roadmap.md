@@ -1,0 +1,63 @@
+# Roadmap
+
+The product specification defines six phases. This repository delivers **Phase 1**; the later
+phases are listed with what Phase 1 already prepares for them. Dates are not given: each phase is
+gated by verified data and partnerships, not by calendar.
+
+## Phase 1 – Functional MVP (delivered)
+
+Landing page · three-language UI with parity tests · airport registry and multilingual search ·
+fictional demonstration airport (2 terminals, 3 floors, 32 gates, 77 facilities) · multi-floor
+MapLibre map · manual starting position · graph-based A* routing with security / passport /
+customs awareness · accessible routing · translated turn-by-turn instructions · offline map
+packages · admin dashboard with map editor, GeoJSON import, licensing registry, validation,
+readiness score, versioning and rollback · FastAPI + PostGIS backend · Docker · CI · documentation.
+
+## Phase 2 – First verified real airport
+
+* Agreement with one airport operator (candidates in the research dashboard: TIA, PRN, SKP).
+* Import of licensed floor plans, on-site survey of the routing graph, native-speaker review of names.
+* Publication through the existing validation and licensing workflow; status `fully_mapped_verified`.
+* Already prepared: registry records with verified basic data, research dashboard, import pipeline,
+  editor, licence gating, `partially_mapped` status for staged roll-out.
+
+## Phase 3 – Regional airport expansion
+
+* Further airports in Albania, Kosovo, North Macedonia and the DACH region.
+* Tooling: bulk import formats (IMDF / CityGML evaluation), semi-automatic graph generation from
+  corridors, QA dashboards, community reporting with moderation (queue exists).
+* Positioning stays infrastructure-independent (manual start) unless an operator provides
+  verified infrastructure.
+
+## Phase 4 – Flight intelligence
+
+* Real flight-data provider (see `docs/flight-data-providers.md`), live gate and boarding updates,
+  "when to leave" estimates with safety buffers, push notifications for followed flights.
+* Boarding-pass camera scanner on top of the existing BCBP parser (names and PNR still never stored).
+* Already prepared: provider interface, simulated provider with labelling, manual flight entry,
+  notification preferences.
+
+## Phase 5 – Advanced indoor positioning
+
+Positioning roadmap from the specification:
+
+1. *Infrastructure-independent navigation* (Phase 1): manual start, no simulated progress.
+2. *Smartphone sensor integration*: pedestrian dead reckoning (step counter, compass, barometer for
+   floor changes) anchored to the manual start, always showing an accuracy estimate and never a
+   fake precise dot.
+3. *Airport infrastructure integration*: BLE beacons, Wi-Fi RTT or UWB where an operator installs
+   and verifies them, with per-airport capability flags in the map package.
+
+## Phase 6 – Global commercial platform
+
+* White-label apps and SDK, navigation API for airlines and travel platforms, partner portal
+  (registry exists), sponsored listings that never influence routing (flag exists), SLAs, multi-region
+  deployment, additional languages beyond sq/en/de.
+
+## Cross-cutting backlog
+
+* Optional passenger accounts with synchronisation (endpoints exist; UI minimal).
+* Accessibility audit with assistive-technology users; voice guidance quality per language.
+* Performance budget for low-end Android devices; map package streaming for large hubs.
+* Security hardening: refresh tokens, 2FA for admins, secrets management, penetration test.
+* Observability: metrics, tracing, alerting.

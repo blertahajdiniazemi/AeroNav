@@ -1,0 +1,1602 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeronav.local/schema/map-package.schema.json",
+  "title": "AeroNav map package (aeronav.map-package/1)",
+  "$defs": {
+    "Accessibility": {
+      "properties": {
+        "wheelchair": {
+          "default": "unknown",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "title": "Wheelchair",
+          "type": "string"
+        }
+      },
+      "title": "Accessibility",
+      "type": "object"
+    },
+    "AirportRecord": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "iata": {
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Iata",
+          "type": "string"
+        },
+        "alternateIata": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternateiata",
+          "type": "array"
+        },
+        "icao": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icao"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "localName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Localname"
+        },
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "countryCode": {
+          "maxLength": 2,
+          "minLength": 2,
+          "title": "Countrycode",
+          "type": "string"
+        },
+        "coordinates": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinates"
+        },
+        "timezone": {
+          "default": "UTC",
+          "title": "Timezone",
+          "type": "string"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Website"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "terminals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Terminals",
+          "type": "array"
+        },
+        "terminalsNote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalsnote"
+        },
+        "mappingStatus": {
+          "default": "basic_information",
+          "enum": [
+            "fully_mapped_verified",
+            "partially_mapped",
+            "basic_information",
+            "mapping_in_progress",
+            "navigation_unavailable"
+          ],
+          "title": "Mappingstatus",
+          "type": "string"
+        },
+        "navigationAvailable": {
+          "default": false,
+          "title": "Navigationavailable",
+          "type": "boolean"
+        },
+        "fictional": {
+          "default": false,
+          "title": "Fictional",
+          "type": "boolean"
+        },
+        "operatingStatus": {
+          "default": "unverified",
+          "enum": [
+            "operational",
+            "limited",
+            "closed",
+            "unverified",
+            "fictional"
+          ],
+          "title": "Operatingstatus",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "enum": [
+                "small",
+                "medium",
+                "large",
+                "hub"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "annualPassengers": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annualpassengers"
+        },
+        "mapVersion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapversion"
+        },
+        "lastVerifiedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lastverifiedat"
+        },
+        "licensing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicensingInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SourceRef"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sources"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verification"
+        }
+      },
+      "required": [
+        "id",
+        "iata",
+        "name",
+        "city",
+        "country",
+        "countryCode"
+      ],
+      "title": "AirportRecord",
+      "type": "object"
+    },
+    "Checkpoint": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "security",
+            "passport",
+            "customs"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "terminalId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalid"
+        },
+        "fromZone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Fromzone",
+          "type": "string"
+        },
+        "toZone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Tozone",
+          "type": "string"
+        },
+        "coordinates": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "edgeIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Edgeids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "floorId",
+        "fromZone",
+        "toZone",
+        "coordinates"
+      ],
+      "title": "Checkpoint",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "properties": {
+        "crs": {
+          "default": "EPSG:4326",
+          "title": "Crs",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "CoordinateSystem",
+      "type": "object"
+    },
+    "Facility": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "restaurant",
+            "cafe",
+            "fast_food",
+            "duty_free",
+            "fashion",
+            "electronics",
+            "shop",
+            "pharmacy",
+            "toilets",
+            "baby_care",
+            "family",
+            "prayer_room",
+            "smoking_area",
+            "lounge",
+            "charging",
+            "atm",
+            "currency_exchange",
+            "medical",
+            "information",
+            "taxi",
+            "train",
+            "bus",
+            "car_rental",
+            "parking",
+            "check_in",
+            "self_check_in",
+            "baggage_claim",
+            "baggage_services"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "terminalId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalid"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "zone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "coordinates": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "nodeId": {
+          "title": "Nodeid",
+          "type": "string"
+        },
+        "openingHours": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OpeningHours"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "contact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Website"
+        },
+        "accessibility": {
+          "$ref": "#/$defs/Accessibility"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        },
+        "verifiedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verifiedat"
+        },
+        "sponsored": {
+          "default": false,
+          "title": "Sponsored",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "name",
+        "floorId",
+        "zone",
+        "coordinates",
+        "nodeId"
+      ],
+      "title": "Facility",
+      "type": "object"
+    },
+    "FeatureCollection": {
+      "properties": {
+        "type": {
+          "const": "FeatureCollection",
+          "default": "FeatureCollection",
+          "title": "Type",
+          "type": "string"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/MapFeature"
+          },
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "title": "FeatureCollection",
+      "type": "object"
+    },
+    "Floor": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "shortLabel": {
+          "title": "Shortlabel",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "ordinal": {
+          "title": "Ordinal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "code",
+        "shortLabel",
+        "name",
+        "ordinal"
+      ],
+      "title": "Floor",
+      "type": "object"
+    },
+    "Gate": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "terminalId": {
+          "title": "Terminalid",
+          "type": "string"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "zone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "coordinates": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "nodeId": {
+          "title": "Nodeid",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "closed",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "terminalId",
+        "floorId",
+        "zone",
+        "coordinates",
+        "nodeId"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "Geometry": {
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "LineString",
+            "Polygon",
+            "MultiPolygon",
+            "MultiLineString",
+            "MultiPoint"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "coordinates": {
+          "title": "Coordinates"
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "title": "Geometry",
+      "type": "object"
+    },
+    "LicensingInfo": {
+      "properties": {
+        "status": {
+          "enum": [
+            "cleared",
+            "pending",
+            "blocked",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "LicensingInfo",
+      "type": "object"
+    },
+    "LocalizedText": {
+      "additionalProperties": true,
+      "description": "Text in all supported languages. English is always present; brand names repeat the same string.",
+      "properties": {
+        "en": {
+          "title": "En",
+          "type": "string"
+        },
+        "sq": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sq"
+        },
+        "de": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "De"
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "title": "LocalizedText",
+      "type": "object"
+    },
+    "MapFeature": {
+      "properties": {
+        "type": {
+          "const": "Feature",
+          "default": "Feature",
+          "title": "Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/MapFeatureProperties"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        }
+      },
+      "required": [
+        "properties",
+        "geometry"
+      ],
+      "title": "MapFeature",
+      "type": "object"
+    },
+    "MapFeatureProperties": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "enum": [
+            "building",
+            "exterior",
+            "restricted",
+            "corridor",
+            "checkpoint_area",
+            "room",
+            "wall",
+            "void"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "terminalId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalid"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "facilityId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facilityid"
+        }
+      },
+      "required": [
+        "kind",
+        "floorId"
+      ],
+      "title": "MapFeatureProperties",
+      "type": "object"
+    },
+    "MapVersionInfo": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "published",
+            "rolled_back",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "publishedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publishedat"
+        },
+        "changelog": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Changelog"
+        },
+        "attribution": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Attribution",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status"
+      ],
+      "title": "MapVersionInfo",
+      "type": "object"
+    },
+    "NavEdge": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "from": {
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "corridor",
+            "door",
+            "elevator",
+            "escalator",
+            "stairs",
+            "moving_walkway",
+            "skybridge",
+            "shuttle",
+            "security_checkpoint",
+            "passport_control",
+            "customs"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "distanceM": {
+          "minimum": 0,
+          "title": "Distancem",
+          "type": "number"
+        },
+        "durationS": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durations"
+        },
+        "direction": {
+          "default": "both",
+          "enum": [
+            "both",
+            "oneway"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "accessible": {
+          "default": true,
+          "title": "Accessible",
+          "type": "boolean"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "floorIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Floorids",
+          "type": "array"
+        },
+        "checkpointId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpointid"
+        },
+        "zoneTransition": {
+          "default": false,
+          "title": "Zonetransition",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to",
+        "type",
+        "distanceM"
+      ],
+      "title": "NavEdge",
+      "type": "object"
+    },
+    "NavNode": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "terminalId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalid"
+        },
+        "zone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "coordinates": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "corridor",
+            "junction",
+            "gate",
+            "facility",
+            "elevator",
+            "escalator",
+            "stairs",
+            "checkpoint",
+            "entrance",
+            "landmark"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "accessible": {
+          "default": true,
+          "title": "Accessible",
+          "type": "boolean"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "refId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refid"
+        }
+      },
+      "required": [
+        "id",
+        "floorId",
+        "zone",
+        "coordinates",
+        "type"
+      ],
+      "title": "NavNode",
+      "type": "object"
+    },
+    "OpeningHours": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "OpeningHours",
+      "type": "object"
+    },
+    "RoutingDefaults": {
+      "properties": {
+        "walkingSpeedMps": {
+          "default": 1.25,
+          "title": "Walkingspeedmps",
+          "type": "number"
+        },
+        "checkpointPenaltyM": {
+          "default": 300,
+          "title": "Checkpointpenaltym",
+          "type": "number"
+        },
+        "movingWalkwayFactor": {
+          "default": 1.6,
+          "title": "Movingwalkwayfactor",
+          "type": "number"
+        },
+        "floorChangeNominalM": {
+          "default": 4.0,
+          "title": "Floorchangenominalm",
+          "type": "number"
+        }
+      },
+      "title": "RoutingDefaults",
+      "type": "object"
+    },
+    "SecurityZone": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "floorId": {
+          "title": "Floorid",
+          "type": "string"
+        },
+        "terminalId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Terminalid"
+        },
+        "zone": {
+          "enum": [
+            "landside",
+            "airside",
+            "airside_international",
+            "arrivals",
+            "arrivals_international",
+            "restricted",
+            "unknown"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        }
+      },
+      "required": [
+        "id",
+        "floorId",
+        "zone",
+        "name",
+        "geometry"
+      ],
+      "title": "SecurityZone",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "commercialUse": {
+          "title": "Commercialuse",
+          "type": "boolean"
+        },
+        "redistribution": {
+          "title": "Redistribution",
+          "type": "boolean"
+        },
+        "modification": {
+          "title": "Modification",
+          "type": "boolean"
+        },
+        "attributionRequired": {
+          "title": "Attributionrequired",
+          "type": "boolean"
+        },
+        "attributionText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attributiontext"
+        },
+        "acquiredAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acquiredat"
+        },
+        "verifiedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verifiedat"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "license",
+        "commercialUse",
+        "redistribution",
+        "modification",
+        "attributionRequired"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Terminal": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "floorIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Floorids",
+          "type": "array"
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bounds"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name"
+      ],
+      "title": "Terminal",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "aeronav.map-package/1",
+      "default": "aeronav.map-package/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "airport": {
+      "$ref": "#/$defs/AirportRecord"
+    },
+    "version": {
+      "$ref": "#/$defs/MapVersionInfo"
+    },
+    "coordinateSystem": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoordinateSystem"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "terminals": {
+      "items": {
+        "$ref": "#/$defs/Terminal"
+      },
+      "title": "Terminals",
+      "type": "array"
+    },
+    "floors": {
+      "items": {
+        "$ref": "#/$defs/Floor"
+      },
+      "title": "Floors",
+      "type": "array"
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/SecurityZone"
+      },
+      "title": "Zones",
+      "type": "array"
+    },
+    "features": {
+      "$ref": "#/$defs/FeatureCollection"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/Gate"
+      },
+      "title": "Gates",
+      "type": "array"
+    },
+    "facilities": {
+      "items": {
+        "$ref": "#/$defs/Facility"
+      },
+      "title": "Facilities",
+      "type": "array"
+    },
+    "checkpoints": {
+      "items": {
+        "$ref": "#/$defs/Checkpoint"
+      },
+      "title": "Checkpoints",
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/NavNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/NavEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "routingDefaults": {
+      "$ref": "#/$defs/RoutingDefaults"
+    }
+  },
+  "required": [
+    "airport",
+    "version"
+  ],
+  "type": "object",
+  "description": "Generated from backend/app/schemas/map_package.py (mirror of frontend/src/lib/map-package/types.ts). Regenerate with `python backend/scripts/export_schema.py`."
+}

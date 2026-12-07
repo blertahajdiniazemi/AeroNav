@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (typecheck, unit, build, e2e)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: npm run embed:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: 1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7
+
+  backend:
+    name: Backend (ruff, pytest)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: aeronav
+          POSTGRES_USER: aeronav
+          POSTGRES_PASSWORD: aeronav
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aeronav -d aeronav"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+psycopg://aeronav:aeronav@localhost:5432/aeronav
+      RATE_LIMIT_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: alembic upgrade head
+      - run: pytest -q
+
+  data:
+    name: Data (locale parity, fixtures)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locale files have identical key sets
+        run: |
+          python3 - <<'PY'
+          import json
+          def flat(o, p=''):
+              out = {}
+              if isinstance(o, dict):
+                  for k, v in o.items():
+                      out.update(flat(v, f'{p}.{k}' if p else k))
+              else:
+                  out[p] = o
+              return out
+          keys = {loc: set(flat(json.load(open(f'locales/{loc}.json', encoding='utf-8')))) for loc in ('en', 'sq', 'de')}
+          for loc in ('sq', 'de'):
+              missing, extra = keys['en'] - keys[loc], keys[loc] - keys['en']
+              assert not missing and not extra, (loc, sorted(missing)[:10], sorted(extra)[:10])
+          print('locale parity ok:', len(keys['en']), 'keys')
+          PY
+      - name: Demo package parses and is labelled fictional
+        run: |
+          python3 - <<'PY'
+          import json
+          pkg = json.load(open('data/demo/aeronav-demo.map-package.json'))
+          assert pkg['schema'] == 'aeronav.map-package/1'
+          assert pkg['airport']['fictional'] is True and 'DEMO' in pkg['airport']['name']
+          assert len(pkg['gates']) >= 30 and len(pkg['facilities']) >= 20 and len(pkg['floors']) >= 3
+          print('demo package ok:', len(pkg['nodes']), 'nodes', len(pkg['edges']), 'edges')
+          PY

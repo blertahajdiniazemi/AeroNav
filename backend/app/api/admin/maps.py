@@ -1,0 +1,125 @@
+"""Admin: GeoJSON import, validation, publish, rollback and version history."""
+from __future__ import annotations
+
+from typing import Annotated
+
+import orjson
+from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
+
+from app.api.admin.common import get_source as _get_source
+from app.api.admin.common import source_to_ref
+from app.api.deps import DbSession, airport_or_404, request_id_of, require_role
+from app.core.audit import record_audit
+from app.core.errors import InvalidGeometryError, InvalidRequestError, LicenceBlockedError, NotFoundError
+from app.gis.geojson_import import ImportResult, import_geojson
+from app.models import DataImport, User
+from app.schemas.admin import PublishRequest, RollbackRequest, ValidateRequest
+from app.services.versions import get_draft, list_versions, mutate_draft, publish_draft, rollback_to_version, validate_version, version_to_dict
+
+router = APIRouter(prefix="/admin/maps", tags=["admin: maps"])
+GisAdmin = Depends(require_role("gis_admin"))
+SuperAdmin = Depends(require_role("super_admin"))
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+
+
+@router.post("/import", dependencies=[GisAdmin], summary="Import a GeoJSON FeatureCollection into the airport's draft")
+async def import_endpoint(
+    db: DbSession,
+    request: Request,
+    file: Annotated[UploadFile, File(...)],
+    airportId: Annotated[str, Form(...)],
+    sourceId: Annotated[str, Form(...)],
+    floorProperty: Annotated[str, Form()] = "floorId",
+    kindProperty: Annotated[str, Form()] = "kind",
+    mode: Annotated[str, Form()] = "merge",
+    terminalId: Annotated[str | None, Form()] = None,
+    user: User = GisAdmin,
+) -> dict:
+    airport = airport_or_404(db, airportId)
+    source = _get_source(db, sourceId)
+    if source.approval_status != "approved":
+        raise LicenceBlockedError("The data source must be approved by a data reviewer before it can be imported.", details={"sourceId": str(source.id), "ref": source.ref, "approvalStatus": source.approval_status})
+    if mode not in ("merge", "replace"):
+        raise InvalidRequestError("mode must be 'merge' or 'replace'.", details={"mode": mode})
+    raw = await file.read()
+    if len(raw) > MAX_UPLOAD_BYTES:
+        raise InvalidRequestError("The upload exceeds 25 MiB.")
+    try:
+        collection = orjson.loads(raw)
+    except orjson.JSONDecodeError as exc:
+        raise InvalidGeometryError("The uploaded file is not valid JSON/GeoJSON.") from exc
+
+    def mutate(package: dict) -> ImportResult:
+        try:
+            result = import_geojson(package, collection, floor_property=floorProperty, kind_property=kindProperty, mode=mode, terminal_id=terminalId)
+        except ValueError as exc:
+            raise InvalidGeometryError(str(exc)) from exc
+        if result.imported == 0:
+            raise InvalidGeometryError("No feature could be imported.", details={"warnings": result.warnings[:50]})
+        sources = package.setdefault("version", {}).setdefault("sources", [])
+        if not any(s.get("id") == source.ref for s in sources):
+            sources.append(source_to_ref(source))
+        return result
+
+    draft, result = mutate_draft(db, airport, user.id, mutate)
+    data_import = DataImport(
+        airport_id=airport.id, map_version_id=draft.id, source_id=source.id, filename=file.filename or "upload.geojson", format="geojson",
+        mode=mode, feature_count=result.imported, status="completed", warnings=result.warnings[:200],
+        details={"skipped": result.skipped, "floorsCreated": result.floors_created, "floorProperty": floorProperty, "kindProperty": kindProperty},
+        created_by=user.id,
+    )
+    db.add(data_import)
+    db.flush()
+    record_audit(db, user_id=user.id, action="map.import", target_type="data_import", target_id=str(data_import.id), details={"airportId": airport.id, "sourceRef": source.ref, "imported": result.imported, "skipped": result.skipped, "mode": mode}, request_id=request_id_of(request))
+    db.commit()
+    return {"importId": str(data_import.id), "featuresImported": result.imported, "featuresSkipped": result.skipped, "warnings": result.warnings, "floorsCreated": result.floors_created, "draftVersionId": str(draft.id)}
+
+
+@router.post("/validate", dependencies=[GisAdmin], summary="Validate the draft and compute the readiness score")
+def validate_endpoint(body: ValidateRequest, db: DbSession, request: Request, user: User = GisAdmin) -> dict:
+    airport = airport_or_404(db, body.airport_id)
+    draft = get_draft(db, airport)
+    if draft is None:
+        raise NotFoundError("There is no draft for this airport.", details={"airportId": airport.id})
+    result = validate_version(db, airport, draft)
+    record_audit(db, user_id=user.id, action="map.validate", target_type="map_version", target_id=str(draft.id), details={"airportId": airport.id, "passed": result["passed"], "licenceBlocked": result["licenceBlocked"], "readiness": result["readinessScore"]["total"]}, request_id=request_id_of(request))
+    db.commit()
+    return {**result, "versionId": str(draft.id), "airportId": airport.id}
+
+
+@router.post("/publish", dependencies=[GisAdmin], summary="Publish the draft as an immutable version")
+def publish_endpoint(body: PublishRequest, db: DbSession, request: Request, user: User = GisAdmin) -> dict:
+    airport = airport_or_404(db, body.airport_id)
+    version = publish_draft(db, airport, version=body.version, changelog=body.changelog, user_id=user.id, request_id=request_id_of(request))
+    db.commit()
+    return version_to_dict(version, airport)
+
+
+@router.post("/rollback", dependencies=[SuperAdmin], summary="Make a previous version the published one again")
+def rollback_endpoint(body: RollbackRequest, db: DbSession, request: Request, user: User = SuperAdmin) -> dict:
+    airport = airport_or_404(db, body.airport_id)
+    version = rollback_to_version(db, airport, body.version_id, user_id=user.id, request_id=request_id_of(request))
+    db.commit()
+    return version_to_dict(version, airport)
+
+
+@router.get("/versions", dependencies=[GisAdmin], summary="Version history")
+def versions_endpoint(db: DbSession, airportId: str = Query(..., alias="airportId")) -> list[dict]:
+    airport = airport_or_404(db, airportId)
+    return [version_to_dict(v, airport) for v in list_versions(db, airport)]
+
+
+@router.get("/versions/{version_id}", dependencies=[GisAdmin], summary="One version including its package")
+def version_detail_endpoint(version_id: str, db: DbSession) -> dict:
+    import uuid
+
+    from app.models import MapVersion
+
+    try:
+        row = db.get(MapVersion, uuid.UUID(version_id))
+    except ValueError:
+        row = None
+    if row is None:
+        raise NotFoundError("Unknown map version.", details={"versionId": version_id})
+    airport = airport_or_404(db, row.airport_id)
+    return {**version_to_dict(row, airport), "validationReport": row.validation_report, "package": row.package}

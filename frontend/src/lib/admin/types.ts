@@ -1,0 +1,180 @@
+import type { AirportRecord, Locale, MapPackage, MapVersionInfo, MappingStatus, SourceRef } from '@/lib/map-package/types';
+import type { ReadinessScore, ValidationIssue } from '@/lib/routing/validation';
+
+export type Role = 'super_admin' | 'gis_admin' | 'data_reviewer' | 'airport_partner' | 'commercial_partner' | 'passenger';
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  role: Role;
+  createdAt: string;
+}
+
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export interface AdminSource extends SourceRef {
+  approvalStatus: ApprovalStatus;
+  completeness: number | null;
+  accuracy: number | null;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
+}
+
+export interface AdminValidationReport {
+  passed: boolean;
+  errors: ValidationIssue[];
+  warnings: ValidationIssue[];
+  readinessScore: ReadinessScore;
+  licenceBlocked: boolean;
+  unapprovedSources: string[];
+  versionId: string | null;
+}
+
+export interface MapVersionRow extends MapVersionInfo {
+  airportId: string;
+  createdAt: string;
+  readinessScore: number | null;
+}
+
+export interface ResearchRow {
+  airportId: string;
+  iata: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  size: string | null;
+  publicMap: 'yes' | 'no' | null;
+  osmIndoor: 'none' | 'partial' | 'good' | null;
+  mappedGates: number | null;
+  mappedFacilities: number | null;
+  floorPlans: 'available' | 'unavailable' | null;
+  licensing: 'open' | 'restricted' | 'unknown' | null;
+  routingReadiness: 'none' | 'partial' | 'ready' | null;
+  freshness: string | null;
+  effort: 'low' | 'medium' | 'high' | null;
+  publicationStatus: MappingStatus;
+  readinessScore: number | null;
+  priority: 'high' | 'medium' | 'low' | null;
+  notes: string | null;
+}
+
+export type ReportStatus = 'queued' | 'in_review' | 'approved' | 'rejected' | 'needs_info';
+
+export interface CommunityReport {
+  id: string;
+  iata: string;
+  type: string;
+  description: string;
+  targetType: 'gate' | 'facility' | 'route' | 'other';
+  targetId?: string | null;
+  locale: Locale;
+  status: ReportStatus;
+  createdAt: string;
+  notes?: string | null;
+}
+
+export interface ImportRequest {
+  airportId: string;
+  sourceId: string;
+  floorProperty: string;
+  kindProperty: string;
+  mode: 'merge' | 'replace';
+  terminalId?: string;
+  geojson: GeoJSON.FeatureCollection;
+  fileName: string;
+}
+
+export interface ImportResult {
+  importId: string;
+  featuresImported: number;
+  featuresSkipped: number;
+  warnings: string[];
+  floorsCreated: string[];
+  draftVersionId: string | null;
+}
+
+export interface ImportRecord extends ImportResult {
+  airportId: string;
+  sourceId: string;
+  fileName: string;
+  createdAt: string;
+  status: 'completed' | 'failed';
+}
+
+export interface AnalyticsSummary {
+  dataMode: 'demo' | 'live';
+  searches: number;
+  routes: number;
+  downloads: number;
+  languages: Record<string, number>;
+  categories: Record<string, number>;
+}
+
+export interface Partner {
+  id: string;
+  type: 'airport' | 'commercial';
+  name: string;
+  contact: string | null;
+  status: 'prospect' | 'active' | 'inactive';
+  sponsoredListings: number;
+}
+
+export interface AuditEntry {
+  id: string;
+  at: string;
+  actor: string;
+  action: string;
+  target: string;
+  details?: string | null;
+}
+
+export class AdminError extends Error {
+  constructor(
+    public code: string,
+    message?: string,
+    public status = 400,
+  ) {
+    super(message ?? code);
+  }
+}
+
+export interface AdminProvider {
+  readonly mode: 'demo' | 'api';
+  login(email: string, password: string): Promise<AdminUser>;
+  logout(): Promise<void>;
+  me(): Promise<AdminUser | null>;
+
+  listAirports(): Promise<AirportRecord[]>;
+  getAirport(id: string): Promise<AirportRecord | null>;
+  saveAirport(record: AirportRecord): Promise<AirportRecord>;
+
+  getDraft(airportId: string): Promise<MapPackage | null>;
+  saveDraft(airportId: string, pkg: MapPackage): Promise<MapPackage>;
+  createDraft(airportId: string): Promise<MapPackage>;
+
+  listSources(): Promise<AdminSource[]>;
+  saveSource(source: AdminSource): Promise<AdminSource>;
+
+  importGeoJSON(req: ImportRequest): Promise<ImportResult>;
+  listImports(): Promise<ImportRecord[]>;
+
+  validate(airportId: string): Promise<AdminValidationReport>;
+  listVersions(airportId: string): Promise<MapVersionRow[]>;
+  publish(airportId: string, version: string, changelog: string): Promise<MapVersionRow>;
+  rollback(airportId: string, versionId: string): Promise<MapVersionRow>;
+
+  listResearch(): Promise<ResearchRow[]>;
+  saveResearch(row: ResearchRow): Promise<ResearchRow>;
+
+  listReports(): Promise<CommunityReport[]>;
+  moderateReport(id: string, status: ReportStatus, notes?: string): Promise<CommunityReport>;
+  submitReport(report: Omit<CommunityReport, 'id' | 'status' | 'createdAt'>): Promise<CommunityReport>;
+
+  analytics(): Promise<AnalyticsSummary>;
+  listUsers(): Promise<AdminUser[]>;
+  setRole(id: string, role: Role): Promise<AdminUser>;
+  inviteUser(email: string, role: Role): Promise<AdminUser>;
+  listPartners(): Promise<Partner[]>;
+  addPartner(p: Omit<Partner, 'id'>): Promise<Partner>;
+  listAudit(): Promise<AuditEntry[]>;
+}

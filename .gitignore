@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Builds
+frontend/.next/
+frontend/out/
+frontend/embed/dist/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+frontend/public/vendor/
+frontend/public/fonts/glyphs/
+frontend/playwright-report/
+frontend/test-results/
+dist/
+build/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Editors & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,1528 @@
+{
+  "common": {
+    "appName": "AeroNav",
+    "slogan": "Clever navigieren. Besser reisen.",
+    "languageName": "Deutsch",
+    "languages": {
+      "en": "English",
+      "sq": "Shqip",
+      "de": "Deutsch"
+    },
+    "selectLanguage": "Sprache auswählen",
+    "actions": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "skip": "Überspringen",
+      "close": "Schließen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "confirm": "Bestätigen",
+      "search": "Suchen",
+      "clear": "Leeren",
+      "retry": "Erneut versuchen",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "learnMore": "Mehr erfahren",
+      "startNavigating": "Navigation starten",
+      "getStarted": "Loslegen",
+      "continue": "Fortfahren",
+      "done": "Fertig",
+      "edit": "Bearbeiten",
+      "add": "Hinzufügen",
+      "remove": "Entfernen",
+      "open": "Öffnen",
+      "openMap": "Karte öffnen",
+      "download": "Herunterladen",
+      "update": "Aktualisieren",
+      "publish": "Veröffentlichen",
+      "rollback": "Zurücksetzen",
+      "validate": "Prüfen",
+      "import": "Importieren",
+      "export": "Exportieren",
+      "login": "Anmelden",
+      "logout": "Abmelden",
+      "register": "Konto erstellen",
+      "viewAll": "Alle anzeigen",
+      "showMore": "Mehr anzeigen",
+      "showLess": "Weniger anzeigen",
+      "tryDemo": "Demo-Flughafen ausprobieren",
+      "reset": "Zurücksetzen",
+      "apply": "Anwenden",
+      "select": "Auswählen",
+      "swap": "Start und Ziel tauschen",
+      "share": "Teilen",
+      "report": "Problem melden"
+    },
+    "labels": {
+      "loading": "Wird geladen…",
+      "offline": "Offline",
+      "online": "Online",
+      "demo": "Demo",
+      "fictional": "Fiktiv",
+      "new": "Neu",
+      "verified": "Verifiziert",
+      "unverified": "Nicht verifiziert",
+      "estimated": "Geschätzt",
+      "live": "Live",
+      "simulated": "Simuliert",
+      "unknown": "Unbekannt",
+      "open": "Geöffnet",
+      "closed": "Geschlossen",
+      "free": "Kostenlos",
+      "sponsored": "Gesponsert",
+      "optional": "Optional",
+      "required": "Erforderlich",
+      "comingSoon": "Folgt in einer späteren Phase",
+      "notAvailable": "Nicht verfügbar",
+      "yes": "Ja",
+      "no": "Nein",
+      "meters": "{count, plural, one {# Meter} other {# Meter}}",
+      "metersShort": "{count} m",
+      "minutes": "{count, plural, one {# Minute} other {# Minuten}}",
+      "minutesShort": "{count} Min.",
+      "approx": "ca. {value}",
+      "floorsChanged": "{count, plural, =0 {Kein Etagenwechsel} one {# Etagenwechsel} other {# Etagenwechsel}}",
+      "terminal": "Terminal",
+      "terminalNamed": "Terminal {code}",
+      "floor": "Etage",
+      "gate": "Gate",
+      "gateNamed": "Gate {code}",
+      "level": "Ebene {level}",
+      "lastUpdated": "Zuletzt aktualisiert {time}",
+      "source": "Quelle",
+      "dataSource": "Datenquelle",
+      "license": "Lizenz",
+      "version": "Version",
+      "status": "Status",
+      "name": "Name",
+      "category": "Kategorie",
+      "description": "Beschreibung",
+      "count": "{count}"
+    },
+    "theme": {
+      "label": "Darstellung",
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "madeWithOpenData": "Auf Open-Source-Technologie und rechtlich wiederverwendbaren Kartendaten aufgebaut."
+  },
+  "nav": {
+    "tabs": {
+      "home": "Startseite",
+      "map": "Karte",
+      "flights": "Flüge",
+      "favorites": "Favoriten",
+      "settings": "Einstellungen"
+    },
+    "openApp": "App öffnen",
+    "admin": "Verwaltung",
+    "landing": "Über AeroNav",
+    "help": "Hilfe & Support",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Globale intelligente Flughafennavigation",
+      "headline": "Verlieren Sie nie wieder die Orientierung am Flughafen.",
+      "description": "AeroNav führt Sie vom Eingang bis zu Ihrem Gate – über Terminals und Etagen hinweg, in Ihrer Sprache. Eine App für Flughäfen weltweit.",
+      "searchPlaceholder": "Flughafen, Stadt oder IATA-Code suchen",
+      "cta": "Navigation starten",
+      "secondaryCta": "Demo-Flughafen erkunden",
+      "previewCaption": "Interaktive Vorschau: der fiktive Demonstrationsflughafen",
+      "noAccountNeeded": "Kein Konto erforderlich. Funktioniert auf jedem Smartphone."
+    },
+    "howItWorks": {
+      "title": "So funktioniert AeroNav",
+      "steps": {
+        "1": {
+          "title": "Flughafen wählen",
+          "text": "Suchen Sie nach Flughafenname, Stadt, Land oder IATA/ICAO-Code. Der Abdeckungsgrad wird für jeden Flughafen transparent angezeigt."
+        },
+        "2": {
+          "title": "Standort angeben",
+          "text": "Wählen Sie Ihr aktuelles Gate, Geschäft oder einen Orientierungspunkt auf der Karte – ganz ohne Indoor-GPS. Verifizierte Ortungstechnologien kommen hinzu, wo sie verfügbar sind."
+        },
+        "3": {
+          "title": "Schritt für Schritt folgen",
+          "text": "Eine echte Routing-Engine berechnet eine gültige Fußroute über Etagen und Terminals – unter Berücksichtigung von Sicherheits- und Passkontrolle."
+        }
+      }
+    },
+    "demo": {
+      "title": "Live erleben",
+      "text": "Testen Sie eine vollständige Route über mehrere Etagen im fiktiven Flughafen AeroNav International – DEMO. Jede Schaltfläche funktioniert; nichts ist nur Attrappe.",
+      "cta": "Demo öffnen"
+    },
+    "coverage": {
+      "title": "Unterstützte Flughäfen",
+      "text": "AeroNav wächst Flughafen für Flughafen. Indoor-Navigation veröffentlichen wir erst, wenn Kartengeometrie, Routing-Graph und Datenlizenzen geprüft sind.",
+      "legendTitle": "Abdeckungsstufen",
+      "viewAirport": "Flughafendetails anzeigen"
+    },
+    "features": {
+      "title": "Wichtigste Funktionen",
+      "items": {
+        "routing": {
+          "title": "Graphbasiertes Indoor-Routing",
+          "text": "A*-Routing über einen verifizierten Navigationsgraphen. Routen führen nie durch Wände, gesperrte Gänge oder Sicherheitsgrenzen."
+        },
+        "floors": {
+          "title": "Mehrere Etagen, mehrere Terminals",
+          "text": "Aufzüge, Rolltreppen, Treppen und Verbindungsbrücken sind explizit modelliert – Etagenwechsel sind Teil Ihrer Wegbeschreibung."
+        },
+        "accessible": {
+          "title": "Barrierefreies Routing",
+          "text": "Stufenlose Routen nur über Aufzüge; unbekannte Barrierefreiheit wird klar gekennzeichnet statt angenommen."
+        },
+        "offline": {
+          "title": "Offline-Karten",
+          "text": "Laden Sie einen Flughafen vor dem Flug herunter. Suche, Routing und Wegbeschreibung funktionieren ohne Verbindung."
+        },
+        "flights": {
+          "title": "Flug- und Boarding-Assistenz",
+          "text": "Verknüpfen Sie Ihren Flug, um Ihr Gate zu sehen und eine ehrliche Einschätzung zu erhalten, wann Sie losgehen sollten."
+        },
+        "privacy": {
+          "title": "Datenschutz von Anfang an",
+          "text": "Die Navigation funktioniert ohne Konto. Wir verfolgen Passagiere nie dauerhaft und verkaufen keine Standortdaten."
+        }
+      }
+    },
+    "multilingual": {
+      "title": "Drei Sprachen, gleichberechtigt",
+      "text": "Albanisch, Englisch und Deutsch werden vollständig unterstützt – Oberfläche, Wegbeschreibung, Benachrichtigungen und Hilfe – und Sie können jederzeit wechseln, ohne Ihre Route zu verlieren."
+    },
+    "travelers": {
+      "title": "Vorteile für Reisende",
+      "items": {
+        "1": "Finden Sie Gate, Toiletten, Lounges und Restaurants in Sekunden.",
+        "2": "Wissen Sie vor dem Losgehen, wie lang der Weg ist.",
+        "3": "Planen Sie Umstiege über Terminals hinweg – mit Sicherheits- und Passkontrolle.",
+        "4": "Nutzen Sie es in Ihrer Sprache an jedem von AeroNav abgedeckten Flughafen."
+      }
+    },
+    "accessibility": {
+      "title": "Barrierefreiheit",
+      "items": {
+        "1": "Rollstuhlgerechtes und stufenloses Routing",
+        "2": "Große Schrift, hoher Kontrast und reduzierte Bewegung",
+        "3": "Screenreader- und tastaturfreundliche Oberfläche",
+        "4": "Informationen werden nie allein durch Farbe vermittelt"
+      }
+    },
+    "airports": {
+      "title": "Für Flughäfen und Airlines",
+      "text": "Lizenzieren Sie AeroNav als White-Label-Navigations-App, integrieren Sie die Routing-API in Ihre Kanäle oder lassen Sie Ihre Terminals mit korrekt lizenzierten Daten kartieren.",
+      "items": {
+        "1": "White-Label-Passagiernavigation",
+        "2": "Navigations-API und SDK",
+        "3": "Indoor-Kartierung und Routing-Graph-Services",
+        "4": "Benachrichtigungen bei Gate-Änderungen und Boarding"
+      }
+    },
+    "partners": {
+      "title": "Partnerschaften",
+      "text": "Wir suchen Flughäfen, Airlines und Reiseplattformen mit Interesse an verifizierter Indoor-Navigation. Sprechen Sie uns für Pilotprojekte und Datenpartnerschaften an.",
+      "cta": "Kontakt aufnehmen"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "1": {
+          "q": "Nutzt AeroNav GPS im Terminal?",
+          "a": "GPS ist in Gebäuden unzuverlässig. In dieser Version wählen Sie Ihren Startpunkt manuell (Gate, Geschäft oder Orientierungspunkt). Sensor- und infrastrukturbasierte Ortung ist für spätere Phasen vorbereitet und zeigt stets ihre Genauigkeit an."
+        },
+        "2": {
+          "q": "Welche Flughäfen sind verfügbar?",
+          "a": "Jeder Flughafen zeigt seine Abdeckungsstufe. Nur Flughäfen mit der Kennzeichnung „Vollständig kartiert und verifiziert“ bieten Indoor-Navigation. Die übrigen liefern derzeit Basisinformationen, während die Kartierungsrecherche läuft."
+        },
+        "3": {
+          "q": "Woher stammen die Kartendaten?",
+          "a": "Aus rechtlich wiederverwendbaren Quellen wie OpenStreetMap (mit Attribution), offenen Behördendaten und von Flughäfen autorisierten Gebäudeplänen – nie aus proprietären Kartendiensten kopiert."
+        },
+        "4": {
+          "q": "Brauche ich ein Konto?",
+          "a": "Nein. Die Navigation funktioniert ohne Registrierung. Ein optionales Konto ergänzt nur die Synchronisierung von Favoriten und Einstellungen."
+        },
+        "5": {
+          "q": "Sind die Fluginformationen live?",
+          "a": "Nur wenn ein Flugdatenanbieter konfiguriert ist. Andernfalls kennzeichnet AeroNav Fluginformationen eindeutig als simulierte Demonstrationsdaten."
+        }
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Fragen, Partnerschaften oder Datenkorrekturen – wir freuen uns auf Ihre Nachricht.",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "partnerships@example.com (in den Einstellungen konfigurieren)"
+    },
+    "footer": {
+      "tagline": "Clever navigieren. Besser reisen.",
+      "osmAttribution": "Kartendaten von OpenStreetMap-Mitwirkenden werden, wo angegeben, unter der ODbL verwendet.",
+      "noFakeData": "AeroNav zeigt keine fiktiven Kundenzahlen, Partnerschaften oder Abdeckungsstatistiken.",
+      "rights": "© {year} AeroNav-Projekt"
+    }
+  },
+  "onboarding": {
+    "progress": "Schritt {current} von {total}",
+    "language": {
+      "title": "Wählen Sie Ihre Sprache",
+      "text": "Sie können sie jederzeit ändern – auch während der Navigation."
+    },
+    "navigation": {
+      "title": "Indoor-Navigation am Flughafen",
+      "text": "Interaktive Karten über mehrere Etagen und Schritt-für-Schritt-Wegbeschreibungen zu Gates, Geschäften und Services – ohne Indoor-GPS."
+    },
+    "flights": {
+      "title": "Flug- und Boarding-Assistenz",
+      "text": "Verknüpfen Sie einen Flug, um Ihr Gate und eine ehrliche Einschätzung zu sehen, wann Sie losgehen sollten. Live-Daten sind gekennzeichnet; Demo-Daten ebenfalls."
+    },
+    "permissions": {
+      "title": "Optionale Berechtigungen",
+      "text": "AeroNav funktioniert ohne jede Berechtigung. Sie können sie später erteilen, wenn eine Funktion sie benötigt.",
+      "location": "Standort – nur zum Vorschlagen nahegelegener Flughäfen und zur Ortung im Freien",
+      "notifications": "Benachrichtigungen – nur für Flüge, die Sie verfolgen möchten",
+      "notNow": "Nicht jetzt"
+    },
+    "start": {
+      "title": "Wohin möchten Sie?",
+      "text": "Wählen Sie einen Flughafen oder scannen Sie eine Bordkarte (Scanner folgt in einer späteren Phase).",
+      "scan": "Bordkarte scannen",
+      "searchPlaceholder": "Flughafen suchen"
+    },
+    "finish": "AeroNav verwenden"
+  },
+  "home": {
+    "welcome": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend",
+      "generic": "Willkommen bei AeroNav"
+    },
+    "subtitle": "Wohin möchten Sie?",
+    "searchPlaceholder": "Flughafen, Stadt, Land, IATA oder ICAO suchen",
+    "scanBoardingPass": "Bordkarte scannen",
+    "scanComingSoon": "Der Scanner ist für Phase 4 geplant. Unter „Flüge“ können Sie einen Flug manuell eingeben.",
+    "sections": {
+      "currentAirport": "Aktueller Flughafen",
+      "nearby": "Flughäfen in der Nähe",
+      "recent": "Zuletzt angesehen",
+      "popular": "Beliebte Flughäfen",
+      "saved": "Gespeicherte Flughäfen",
+      "downloaded": "Heruntergeladene Karten",
+      "shortcuts": "Schnellnavigation",
+      "upcomingFlight": "Nächster Flug",
+      "demo": "Demonstrationsflughafen"
+    },
+    "nearbyNeedsLocation": "Erlauben Sie den Standortzugriff, um Flughäfen in der Nähe zu sehen.",
+    "enableLocation": "Meinen Standort verwenden",
+    "locationDenied": "Standortzugriff nicht verfügbar. Sie können trotzdem jeden Flughafen suchen.",
+    "noRecent": "Angesehene Flughäfen erscheinen hier.",
+    "noSaved": "Speichern Sie Flughäfen, um sie schnell zu finden.",
+    "noDownloads": "Noch keine Karten heruntergeladen.",
+    "shortcuts": {
+      "gates": "Gate finden",
+      "toilets": "Toiletten",
+      "restaurants": "Restaurants",
+      "lounges": "Lounges",
+      "baggage": "Gepäckausgabe",
+      "transport": "Verkehrsmittel"
+    },
+    "noFlight": "Kein Flug verknüpft. Fügen Sie unter „Flüge“ einen hinzu.",
+    "distanceAway": "{distance} km entfernt"
+  },
+  "airports": {
+    "title": "Flughäfen",
+    "selectAirport": "Flughafen auswählen",
+    "searchAirport": "Flughafen suchen",
+    "results": "{count, plural, =0 {Keine Flughäfen gefunden} one {# Flughafen} other {# Flughäfen}}",
+    "noResults": "Kein Flughafen passt zu „{query}“. Versuchen Sie eine Stadt, ein Land oder einen IATA-Code.",
+    "fictionalBadge": "Fiktiver Demo-Flughafen",
+    "indoorNavigation": "Indoor-Navigation",
+    "available": "Verfügbar",
+    "unavailable": "Noch nicht verfügbar",
+    "detail": {
+      "about": "Über diesen Flughafen",
+      "terminals": "Terminals",
+      "timezone": "Zeitzone",
+      "localTime": "Ortszeit",
+      "website": "Offizielle Website",
+      "coverage": "Abdeckung",
+      "mapVersion": "Kartenversion",
+      "lastVerified": "Zuletzt verifiziert",
+      "neverVerified": "Noch nicht verifiziert",
+      "sources": "Datenquellen & Lizenzen",
+      "noSources": "Für diesen Flughafen wurden noch keine Indoor-Kartendaten importiert.",
+      "licensingStatus": "Lizenzstatus",
+      "operatingStatus": "Betriebsstatus",
+      "openMap": "Indoor-Karte öffnen",
+      "basicInfoNotice": "Es sind nur Basisinformationen verfügbar. Die Indoor-Navigation für diesen Flughafen ist noch nicht veröffentlicht – die Kartierungsrecherche läuft.",
+      "fictionalNotice": "Dieser Flughafen ist fiktiv. Er demonstriert das Navigationssystem von AeroNav und stellt keinen realen Flughafen dar.",
+      "saveAirport": "Flughafen speichern",
+      "unsaveAirport": "Aus Gespeicherten entfernen",
+      "downloadMap": "Karte herunterladen",
+      "deleteMap": "Heruntergeladene Karte löschen",
+      "downloaded": "Heruntergeladen ({size})",
+      "offlineReady": "Offline verfügbar"
+    },
+    "operatingStatus": {
+      "operational": "In Betrieb",
+      "limited": "Eingeschränkter Betrieb",
+      "closed": "Geschlossen",
+      "unverified": "Nicht verifiziert",
+      "fictional": "Fiktiv"
+    },
+    "licensing": {
+      "cleared": "Zur Veröffentlichung freigegeben",
+      "pending": "Lizenzprüfung ausstehend",
+      "blocked": "Blockiert – Lizenz ungeklärt",
+      "not_applicable": "Keine Kartendaten"
+    }
+  },
+  "coverage": {
+    "fully_mapped_verified": {
+      "label": "Vollständig kartiert und verifiziert",
+      "description": "Indoor-Karte, Routing-Graph und Lizenzen wurden geprüft. Navigation ist verfügbar."
+    },
+    "partially_mapped": {
+      "label": "Teilweise kartiert",
+      "description": "Einige Bereiche sind kartiert. Routen sind möglicherweise nicht überall verfügbar."
+    },
+    "basic_information": {
+      "label": "Basisinformationen",
+      "description": "Nur Flughafendetails. Noch keine Indoor-Navigation."
+    },
+    "mapping_in_progress": {
+      "label": "Kartierung läuft",
+      "description": "Daten werden importiert und geprüft. Noch nicht veröffentlicht."
+    },
+    "navigation_unavailable": {
+      "label": "Indoor-Navigation nicht verfügbar",
+      "description": "Für diesen Flughafen liegen keine wiederverwendbaren Indoor-Kartendaten vor."
+    }
+  },
+  "map": {
+    "title": "Karte",
+    "searchPlaceholder": "Gates, Geschäfte und Services suchen",
+    "noMapTitle": "Indoor-Karte nicht verfügbar",
+    "noMapText": "Dieser Flughafen hat noch keine veröffentlichte Indoor-Karte. Sie können die Basisinformationen ansehen oder den Demonstrationsflughafen ausprobieren.",
+    "loadingMap": "Flughafenkarte wird geladen…",
+    "controls": {
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "recenter": "Karte zentrieren",
+      "resetBearing": "Ausrichtung zurücksetzen",
+      "rotate": "Karte drehen",
+      "layers": "Kartenebenen",
+      "floor": "Etage",
+      "terminal": "Terminal",
+      "fullscreen": "Vollbild-Navigation",
+      "exitFullscreen": "Vollbild beenden",
+      "legend": "Legende",
+      "style": "Kartenstil",
+      "labels": "Beschriftungen",
+      "showFacilities": "Services anzeigen",
+      "showGates": "Gates anzeigen",
+      "showZones": "Sicherheitszonen anzeigen",
+      "colorBlind": "Farbenblindfreundlich"
+    },
+    "legend": {
+      "title": "Legende",
+      "landside": "Öffentlicher Bereich (vor der Sicherheitskontrolle)",
+      "airside": "Abflugbereich (nach der Sicherheitskontrolle)",
+      "airside_international": "Internationaler Bereich (nach der Passkontrolle)",
+      "arrivals": "Ankunft – Gepäckausgabe",
+      "arrivals_international": "Ankunft – vor der Passkontrolle",
+      "restricted": "Gesperrt (nur Personal)",
+      "corridor": "Begehbarer Gang",
+      "room": "Geschäfte und Services",
+      "checkpoint": "Kontrollstelle",
+      "vertical": "Aufzug / Rolltreppe / Treppe",
+      "route": "Ihre Route",
+      "start": "Startpunkt",
+      "destination": "Ziel",
+      "wall": "Wand"
+    },
+    "zones": {
+      "landside": "Öffentlicher Bereich",
+      "airside": "Abflugbereich",
+      "airside_international": "Internationaler Bereich",
+      "arrivals": "Ankunft",
+      "arrivals_international": "Internationale Ankunft",
+      "restricted": "Gesperrt",
+      "unknown": "Unbekannte Zone"
+    },
+    "panel": {
+      "from": "Von",
+      "to": "Nach",
+      "selectStart": "Aktuellen Standort auswählen",
+      "selectDestination": "Ziel auswählen",
+      "whereAreYou": "Wo befinden Sie sich gerade?",
+      "startHint": "Wählen Sie ein Gate, ein Geschäft oder einen Orientierungspunkt in Ihrer Nähe. AeroNav verwendet in dieser Version keine Live-Position im Gebäude.",
+      "destinationHint": "Wählen Sie ein Gate, ein Geschäft oder einen Service.",
+      "walkingDistance": "Gehstrecke",
+      "walkingTime": "Gehzeit",
+      "estimatedArrival": "Voraussichtliche Ankunft",
+      "startNavigation": "Navigation starten",
+      "endNavigation": "Navigation beenden",
+      "previewRoute": "Routenvorschau",
+      "options": "Routenoptionen",
+      "profile": "Priorität",
+      "fastest": "Schnellste",
+      "shortest": "Kürzeste",
+      "accessible": "Barrierefreie Route",
+      "accessibleHint": "Stufenlos: nur Aufzüge, keine Treppen oder Rolltreppen",
+      "avoidStairs": "Treppen vermeiden",
+      "avoidEscalators": "Rolltreppen vermeiden",
+      "elevatorsOnly": "Nur Aufzüge für Etagenwechsel",
+      "walkingSpeed": "Gehgeschwindigkeit",
+      "instructions": "Schritt-für-Schritt-Wegbeschreibung",
+      "passesThrough": "Diese Route führt durch",
+      "checkpointNote": "Bearbeitungszeiten an Kontrollstellen sind in der Gehzeit nicht enthalten.",
+      "estimateNote": "Die Gehzeit ist eine Schätzung auf Basis Ihrer Gehgeschwindigkeit und der Routenlänge.",
+      "zonesNote": "Route nutzt: {zones}",
+      "floorsNote": "{count, plural, =0 {Bleibt auf einer Etage} one {# Etagenwechsel} other {# Etagenwechsel}}",
+      "routeUnavailable": "Keine gültige Route gefunden",
+      "routeUnavailableHint": "Das Ziel ist von Ihrem Startpunkt mit den gewählten Optionen möglicherweise nicht erreichbar (z. B. Passkontrolle in nur einer Richtung oder keine stufenlose Verbindung). Versuchen Sie andere Optionen oder einen anderen Startpunkt.",
+      "sameStartAndEnd": "Start und Ziel sind derselbe Ort.",
+      "recalculated": "Route neu berechnet",
+      "startKind": {
+        "manual": "Position manuell gesetzt",
+        "estimated": "Position geschätzt",
+        "detected": "Position erkannt"
+      },
+      "noLivePosition": "Keine Live-Position im Gebäude – AeroNav zeigt nie einen simulierten GPS-Standort.",
+      "confirmStep": "Ich habe diesen Punkt erreicht",
+      "nextStep": "Weiter",
+      "previousStep": "Zurück",
+      "remaining": "Verbleibend",
+      "stepOf": "Schritt {current} von {total}",
+      "arrived": "Sie sind angekommen",
+      "arrivedText": "Sie haben {destination} erreicht.",
+      "openInstructions": "Wegbeschreibung anzeigen",
+      "closeInstructions": "Wegbeschreibung ausblenden",
+      "setAsStart": "Als Startpunkt festlegen",
+      "setAsDestination": "Hierhin navigieren",
+      "distanceFromStart": "{distance} von Ihrem Start",
+      "unknownAccessibility": "Barrierefreiheit unbekannt"
+    },
+    "search": {
+      "gates": "Gates",
+      "facilities": "Services und Geschäfte",
+      "landmarks": "Orientierungspunkte",
+      "noResults": "Nichts passt zu „{query}“.",
+      "allTerminals": "Alle Terminals",
+      "filters": {
+        "nearest": "In meiner Nähe",
+        "nearGate": "Nahe meinem Gate",
+        "accessible": "Barrierefrei",
+        "openNow": "Jetzt geöffnet",
+        "beforeSecurity": "Vor der Sicherheitskontrolle",
+        "afterSecurity": "Nach der Sicherheitskontrolle"
+      },
+      "openNowUnknown": "Öffnungszeiten nicht verifiziert"
+    },
+    "positioning": {
+      "title": "Ortung",
+      "manual": "Manuelle Auswahl",
+      "manualText": "Wählen Sie auf der Karte, wo Sie sich befinden. Dies ist der einzige Ortungsmodus in dieser Version.",
+      "gps": "GPS (nur im Freien)",
+      "gpsText": "GPS kann im Freien zur Erkennung des Flughafens genutzt werden. In Gebäuden wird es nicht verwendet.",
+      "qr": "Standort-QR-Codes",
+      "qrText": "Scannen Sie einen autorisierten AeroNav-Standortcode am Flughafen (wo vorhanden).",
+      "accuracy": "Genauigkeit: {value}",
+      "accuracyUnknown": "Genauigkeit unbekannt"
+    }
+  },
+  "route": {
+    "instructions": {
+      "depart": "Starten Sie bei {place}",
+      "straight": "Gehen Sie {distance} geradeaus",
+      "straightTowards": "Gehen Sie {distance} geradeaus in Richtung {target}",
+      "turnLeft": "Biegen Sie links ab",
+      "turnRight": "Biegen Sie rechts ab",
+      "slightLeft": "Halten Sie sich links",
+      "slightRight": "Halten Sie sich rechts",
+      "sharpLeft": "Biegen Sie scharf links ab",
+      "sharpRight": "Biegen Sie scharf rechts ab",
+      "turnLeftAfter": "Biegen Sie nach {landmark} links ab",
+      "turnRightAfter": "Biegen Sie nach {landmark} rechts ab",
+      "slightLeftAfter": "Halten Sie sich nach {landmark} links",
+      "slightRightAfter": "Halten Sie sich nach {landmark} rechts",
+      "uTurn": "Kehren Sie um",
+      "towards": "Gehen Sie in Richtung {target}",
+      "takeElevatorUp": "Nehmen Sie den Aufzug nach oben zu {floor}",
+      "takeElevatorDown": "Nehmen Sie den Aufzug nach unten zu {floor}",
+      "takeEscalatorUp": "Nehmen Sie die Rolltreppe nach oben zu {floor}",
+      "takeEscalatorDown": "Nehmen Sie die Rolltreppe nach unten zu {floor}",
+      "takeStairsUp": "Nehmen Sie die Treppe nach oben zu {floor}",
+      "takeStairsDown": "Nehmen Sie die Treppe nach unten zu {floor}",
+      "security": "Passieren Sie {name}",
+      "passport": "Passieren Sie {name}",
+      "customs": "Verlassen Sie den Bereich über {name}",
+      "movingWalkway": "Nutzen Sie das Laufband für {distance}",
+      "skybridge": "Überqueren Sie die Verbindungsbrücke in Richtung {target}",
+      "enter": "Betreten Sie das Gebäude durch {name}",
+      "exit": "Verlassen Sie das Gebäude durch {name}",
+      "arriveLeft": "{destination} befindet sich auf Ihrer linken Seite",
+      "arriveRight": "{destination} befindet sich auf Ihrer rechten Seite",
+      "arriveAhead": "{destination} befindet sich direkt vor Ihnen",
+      "arrive": "Sie haben {destination} erreicht"
+    },
+    "summary": {
+      "title": "Routenübersicht",
+      "distance": "Entfernung",
+      "duration": "Gehzeit",
+      "checkpoints": "{count, plural, =0 {Keine Kontrollstellen} one {# Kontrollstelle} other {# Kontrollstellen}}",
+      "floorChange": "Etagenwechsel: {from} → {to}",
+      "estimatedNote": "Alle Zeiten sind Schätzungen. Bearbeitungszeiten an Kontrollstellen sind nicht enthalten.",
+      "securityRequired": "Sicherheitskontrolle erforderlich",
+      "passportRequired": "Passkontrolle erforderlich",
+      "oneWay": "Ein Teil dieser Route ist nur in einer Richtung passierbar (kein Rückweg auf demselben Weg)."
+    }
+  },
+  "facilities": {
+    "title": "Einrichtungen am Flughafen",
+    "categories": {
+      "all": "Alle",
+      "restaurant": "Restaurants",
+      "cafe": "Cafés",
+      "fast_food": "Schnellrestaurants",
+      "duty_free": "Duty-free-Shopping",
+      "fashion": "Modegeschäfte",
+      "electronics": "Elektronikgeschäfte",
+      "shop": "Geschäfte",
+      "pharmacy": "Apotheken",
+      "toilets": "Toiletten",
+      "baby_care": "Wickelräume",
+      "family": "Familienbereiche",
+      "prayer_room": "Gebetsräume",
+      "smoking_area": "Raucherbereiche",
+      "lounge": "Flughafen-Lounges",
+      "charging": "Ladestationen",
+      "atm": "Geldautomaten",
+      "currency_exchange": "Geldwechsel",
+      "medical": "Medizinische Hilfe",
+      "information": "Informationsschalter",
+      "taxi": "Taxi",
+      "train": "Bahn",
+      "bus": "Bus",
+      "car_rental": "Mietwagen",
+      "parking": "Parken",
+      "check_in": "Check-in-Schalter",
+      "self_check_in": "Self-Service-Check-in",
+      "baggage_claim": "Gepäckausgabe",
+      "baggage_services": "Gepäckservice",
+      "gate": "Abfluggates",
+      "security": "Sicherheitskontrolle",
+      "passport": "Passkontrolle",
+      "customs": "Zoll",
+      "elevator": "Aufzüge",
+      "escalator": "Rolltreppen",
+      "stairs": "Treppen",
+      "entrance": "Ein- und Ausgänge"
+    },
+    "details": {
+      "openingHours": "Öffnungszeiten",
+      "hoursUnknown": "Öffnungszeiten nicht verifiziert",
+      "contact": "Kontakt",
+      "website": "Website",
+      "distance": "Entfernung",
+      "walkingTime": "Gehzeit",
+      "accessibility": "Barrierefreiheit",
+      "wheelchairYes": "Rollstuhlgerecht",
+      "wheelchairNo": "Nicht rollstuhlgerecht",
+      "wheelchairUnknown": "Rollstuhlgerechtigkeit unbekannt",
+      "zone": "Bereich",
+      "source": "Datenquelle",
+      "lastVerified": "Zuletzt verifiziert",
+      "notVerified": "Noch nicht verifiziert",
+      "sponsoredNote": "Gesponserter Eintrag. Sponsoring verändert Ihre Route nie."
+    },
+    "reachability": {
+      "reachable": "Von Ihrer Position erreichbar",
+      "notReachable": "Von Ihrer Position nicht ohne Passieren einer Einweg-Kontrollstelle erreichbar",
+      "unknown": "Erreichbarkeit unbekannt"
+    }
+  },
+  "flights": {
+    "title": "Flüge",
+    "subtitle": "Flugassistent",
+    "intro": "Verknüpfen Sie einen Flug, um sein Gate zu sehen und Boarding-Hinweise zu erhalten. Flugdaten sind eindeutig als live oder simuliert gekennzeichnet.",
+    "manualEntry": "Flug manuell eingeben",
+    "flightNumber": "Flugnummer",
+    "flightNumberPlaceholder": "z. B. AN 123",
+    "date": "Datum",
+    "search": "Flug suchen",
+    "scanner": {
+      "title": "Bordkarten-Scanner",
+      "text": "Kamerascan und Bild-Upload sind für Phase 4 geplant. Die manuelle Eingabe ist jetzt verfügbar."
+    },
+    "demoNotice": "Es ist kein Flugdatenanbieter konfiguriert. Die angezeigten Informationen sind simulierte Demonstrationsdaten und dürfen nicht für Reiseentscheidungen verwendet werden.",
+    "liveNotice": "Live-Daten von {provider}. Beachten Sie stets die Fluginformationsanzeigen des Flughafens.",
+    "fields": {
+      "airline": "Airline",
+      "flight": "Flug",
+      "from": "Von",
+      "to": "Nach",
+      "scheduled": "Planmäßig",
+      "estimated": "Voraussichtlich",
+      "actual": "Tatsächlich",
+      "status": "Status",
+      "terminal": "Terminal",
+      "gate": "Gate",
+      "boarding": "Boarding",
+      "seat": "Sitzplatz",
+      "provider": "Anbieter",
+      "lastUpdated": "Zuletzt aktualisiert"
+    },
+    "statuses": {
+      "scheduled": "Planmäßig",
+      "boarding": "Boarding",
+      "delayed": "Verspätet",
+      "cancelled": "Annulliert",
+      "departed": "Abgeflogen",
+      "gate_changed": "Gate geändert",
+      "unknown": "Unbekannt"
+    },
+    "notFound": "Kein Flug für „{query}“ gefunden. Prüfen Sie Flugnummer und Datum.",
+    "unavailable": "Fluginformationen sind derzeit nicht verfügbar.",
+    "navigateToGate": "Zu Gate {gate} navigieren",
+    "gateUnknown": "Das Gate wurde noch nicht zugewiesen.",
+    "gateNotOnMap": "Gate {gate} ist nicht auf der veröffentlichten Karte dieses Flughafens.",
+    "linkFlight": "Diesen Flug verfolgen",
+    "unlinkFlight": "Nicht mehr verfolgen",
+    "linked": "Flug verknüpft",
+    "boardingAssistant": {
+      "title": "Wann sollte ich zum Gate gehen?",
+      "sufficient": "Ausreichend geschätzte Zeit",
+      "prepare": "Bereiten Sie sich auf den Weg zum Gate vor",
+      "goNow": "Gehen Sie jetzt zum Gate",
+      "message": "Das Boarding beginnt in {minutes, plural, one {# Minute} other {# Minuten}}. Ihr Gate ist etwa {walk, plural, one {# Gehminute} other {# Gehminuten}} entfernt. Planen Sie zusätzliche Zeit für unerwartete Verzögerungen ein.",
+      "buffer": "Sicherheitspuffer: {minutes} Min.",
+      "needsRoute": "Legen Sie Ihren aktuellen Standort auf der Karte fest, um den Weg zum Gate zu schätzen.",
+      "disclaimer": "AeroNav kann nicht garantieren, dass Sie Ihren Flug erreichen. Planzeiten, Live-Informationen und Schätzungen werden getrennt angezeigt."
+    },
+    "gateChange": {
+      "title": "Gate geändert",
+      "text": "Bisheriges Gate: {previous}. Neues Gate: {next}.",
+      "newTime": "Neue Gehzeit: {time}",
+      "navigate": "Zum neuen Gate navigieren"
+    },
+    "connection": {
+      "title": "Umsteige-Assistent",
+      "text": "Geben Sie Ankunfts- und Abflugdetails ein, um die Transferroute zu schätzen.",
+      "arrivalGate": "Ankunftsgate",
+      "departureGate": "Abfluggate",
+      "connectionTime": "Umsteigezeit (Minuten)",
+      "estimate": "Transfer schätzen",
+      "unknown": "Eine verlässliche Einschätzung des Umstiegs ist nicht möglich, da das Transferverfahren oder ein Gate unbekannt ist.",
+      "result": "Geschätzter Transfer: {time} Gehzeit, {checkpoints}."
+    }
+  },
+  "favorites": {
+    "title": "Favoriten",
+    "airports": "Gespeicherte Flughäfen",
+    "places": "Gespeicherte Orte",
+    "trips": "Gespeicherte Reisen",
+    "emptyAirports": "Sie haben noch keine Flughäfen gespeichert.",
+    "emptyPlaces": "Speichern Sie Gates und Einrichtungen von der Karte, um sie schneller zu finden.",
+    "savedLocally": "Favoriten werden auf diesem Gerät gespeichert. Erstellen Sie ein optionales Konto, um sie zu synchronisieren."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "languageHint": "Ein Sprachwechsel unterbricht nie eine aktive Route.",
+    "appearance": "Darstellung",
+    "accessibility": {
+      "title": "Barrierefreiheit",
+      "largeText": "Große Schrift",
+      "highContrast": "Hoher Kontrast",
+      "reducedMotion": "Bewegung reduzieren",
+      "colorBlind": "Farbenblindfreundliche Karte",
+      "voice": "Sprachansagen",
+      "voiceUnavailable": "Sprachausgabe ist in diesem Browser für die gewählte Sprache nicht verfügbar.",
+      "screenReaderHint": "Alle Bedienelemente tragen Textbeschriftungen für Screenreader."
+    },
+    "navigation": {
+      "title": "Navigationseinstellungen",
+      "walkingSpeed": "Gehgeschwindigkeit",
+      "speeds": {
+        "slow": "Gemütlich (1,0 m/s)",
+        "normal": "Normal (1,25 m/s)",
+        "fast": "Zügig (1,5 m/s)"
+      },
+      "defaultAccessible": "Barrierefreie Routen bevorzugen",
+      "avoidStairs": "Treppen vermeiden",
+      "avoidEscalators": "Rolltreppen vermeiden",
+      "safetyBuffer": "Sicherheitspuffer fürs Boarding (Minuten)"
+    },
+    "offline": {
+      "title": "Offline-Karten",
+      "text": "Mit heruntergeladenen Karten können Sie ohne Verbindung suchen, Routen berechnen und Wegbeschreibungen lesen.",
+      "download": "Herunterladen",
+      "delete": "Löschen",
+      "size": "Größe",
+      "version": "Version",
+      "downloadedAt": "Heruntergeladen",
+      "updateAvailable": "Update verfügbar",
+      "none": "Keine Karten heruntergeladen.",
+      "outdated": "Dieses Kartenpaket ist möglicherweise veraltet.",
+      "storageNote": "Karten werden in diesem Browser gespeichert. Das Löschen der Website-Daten entfernt sie."
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "text": "Optional, nur für Flüge, die Sie verfolgen.",
+      "gateChanges": "Gate- und Terminalwechsel",
+      "boarding": "Boarding-Beginn",
+      "delays": "Verspätungen und Annullierungen",
+      "walkReminder": "Empfohlener Zeitpunkt für den Weg zum Gate",
+      "permissionNeeded": "Die Benachrichtigungsberechtigung des Browsers ist erforderlich."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "analytics": "Anonyme Nutzungsstatistiken teilen",
+      "analyticsHint": "Nur aggregierte Zahlen (z. B. wie oft Routen berechnet werden). Nie Ihre Identität oder ein fortlaufender Standort.",
+      "clearData": "App-Daten auf diesem Gerät löschen",
+      "clearDataConfirm": "Dadurch werden Favoriten, heruntergeladene Karten und in diesem Browser gespeicherte Einstellungen entfernt.",
+      "policy": "Datenschutzerklärung lesen"
+    },
+    "account": {
+      "title": "Konto",
+      "text": "Optional. Erstellen Sie ein Konto, um Favoriten, Reisen und Einstellungen geräteübergreifend zu synchronisieren.",
+      "guest": "Sie nutzen AeroNav als Gast.",
+      "deleteAccount": "Konto löschen"
+    },
+    "about": {
+      "title": "Über",
+      "version": "Version {version}",
+      "dataSources": "Datenquellen und Attribution",
+      "osm": "Wo OpenStreetMap-Daten verwendet werden: © OpenStreetMap-Mitwirkende, ODbL.",
+      "help": "Hilfe & Support",
+      "privacy": "Datenschutzerklärung",
+      "terms": "Nutzungsbedingungen",
+      "admin": "Verwaltungs-Dashboard"
+    }
+  },
+  "help": {
+    "title": "Hilfe & Support",
+    "intro": "Antworten auf häufige Fragen zur Nutzung von AeroNav.",
+    "topics": {
+      "start": {
+        "title": "Wie lege ich meinen Startpunkt fest?",
+        "text": "Öffnen Sie die Flughafenkarte und tippen Sie auf „Aktuellen Standort auswählen“, dann wählen Sie das Gate, Geschäft oder den Orientierungspunkt in Ihrer Nähe. Sie können auch einen Ort auf der Karte antippen und „Als Startpunkt festlegen“ wählen."
+      },
+      "route": {
+        "title": "Wie werden Routen berechnet?",
+        "text": "AeroNav verwendet einen Routing-Graphen aus begehbaren Gängen, Türen, Aufzügen, Rolltreppen, Treppen und Kontrollstellen. Der A*-Algorithmus findet den schnellsten oder kürzesten gültigen Weg. Routen führen nie durch Wände, gesperrte Bereiche oder Sicherheitsgrenzen."
+      },
+      "accessible": {
+        "title": "Wie funktionieren barrierefreie Routen?",
+        "text": "Barrierefreie Routen nutzen nur stufenlose Verbindungen (Aufzüge, Rampen, ebene Gänge). Wo Informationen zur Barrierefreiheit fehlen, sagt AeroNav das, statt sie anzunehmen."
+      },
+      "language": {
+        "title": "Kann ich die Sprache während der Navigation wechseln?",
+        "text": "Ja. Nutzen Sie jederzeit die Sprachauswahl. Route, Startpunkt und Fluginformationen bleiben erhalten."
+      },
+      "offline": {
+        "title": "Funktioniert es offline?",
+        "text": "Laden Sie eine Flughafenkarte unter Einstellungen → Offline-Karten herunter. Suche, Routing und Wegbeschreibung funktionieren dann ohne Verbindung. Live-Fluginformationen werden offline als nicht verfügbar gekennzeichnet."
+      },
+      "flights": {
+        "title": "Sind Fluginformationen live?",
+        "text": "Nur wenn der Betreiber einen Flugdatenanbieter konfiguriert hat. Andernfalls sind Flugdaten als simulierte Demonstrationsdaten gekennzeichnet."
+      },
+      "report": {
+        "title": "Ich habe einen Fehler auf der Karte gefunden",
+        "text": "Nutzen Sie „Problem melden“ bei jedem Gate oder jeder Einrichtung. Meldungen werden von einem Moderator geprüft, bevor die Karte aktualisiert wird; nichts wird automatisch veröffentlicht."
+      }
+    },
+    "contact": "Support kontaktieren",
+    "reportProblem": "Kartenproblem melden"
+  },
+  "community": {
+    "title": "Problem melden",
+    "intro": "Helfen Sie, die Karte korrekt zu halten. Meldungen werden vor der Veröffentlichung geprüft.",
+    "types": {
+      "wrong_gate_location": "Falsche Gate-Position",
+      "outdated_floor_plan": "Veralteter Gebäudeplan",
+      "closed_facility": "Geschlossenes Geschäft oder geschlossene Einrichtung",
+      "new_facility": "Neue Einrichtung",
+      "wrong_directions": "Falsche Wegbeschreibung",
+      "closed_corridor": "Gesperrter Gang",
+      "accessibility_issue": "Problem mit der Barrierefreiheit",
+      "wrong_hours": "Falsche Öffnungszeiten",
+      "other": "Sonstiges"
+    },
+    "describe": "Beschreiben Sie das Problem",
+    "submit": "Meldung senden",
+    "submitted": "Vielen Dank. Ihre Meldung ist in der Moderationswarteschlange.",
+    "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
+  },
+  "legal": {
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "updated": "Zuletzt aktualisiert: {date}",
+      "sections": {
+        "1": {
+          "title": "Was AeroNav verarbeitet",
+          "text": "AeroNav ist so gestaltet, dass es ohne personenbezogene Daten funktioniert. Navigation, Flughafensuche und Offline-Karten laufen ohne Konto. Einstellungen, Favoriten und heruntergeladene Karten werden auf Ihrem Gerät gespeichert."
+        },
+        "2": {
+          "title": "Standort",
+          "text": "Der Standortzugriff ist optional und wird nur verwendet, wenn Sie ihn erteilen – zum Vorschlagen nahegelegener Flughäfen und zur Ortung im Freien. AeroNav verfolgt Sie nie dauerhaft und zeigt nie eine simulierte Live-Position."
+        },
+        "3": {
+          "title": "Flug- und Bordkartendaten",
+          "text": "Bordkarten werden lokal auf Ihrem Gerät verarbeitet. Passagiernamen und Buchungsreferenzen werden nicht gespeichert, es sei denn, Sie speichern eine Reise ausdrücklich in einem optionalen Konto."
+        },
+        "4": {
+          "title": "Optionales Konto",
+          "text": "Wenn Sie ein Konto erstellen, speichern wir Ihre E-Mail-Adresse, ein gehashtes Passwort und die Einstellungen, die Sie synchronisieren möchten. Sie können Ihr Konto und alle zugehörigen Daten jederzeit löschen."
+        },
+        "5": {
+          "title": "Analysen",
+          "text": "Falls aktiviert, erhebt AeroNav aggregierte, datenschutzfreundliche Kennzahlen (z. B. die Anzahl der Routenberechnungen pro Flughafen). Es werden keine identifizierbaren Bewegungsdaten von Passagieren erhoben oder verkauft."
+        },
+        "6": {
+          "title": "Ihre Rechte",
+          "text": "Sie können auf Ihre Daten zugreifen, sie berichtigen und löschen. Kontaktieren Sie den Betreiber über die Angaben im Hilfebereich."
+        }
+      }
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "updated": "Zuletzt aktualisiert: {date}",
+      "sections": {
+        "1": {
+          "title": "Leistung",
+          "text": "AeroNav stellt Flughafennavigationsinformationen auf Basis verifizierter Kartendaten bereit. Die Abdeckung unterscheidet sich je Flughafen und wird transparent angezeigt."
+        },
+        "2": {
+          "title": "Keine Garantie für Reiseergebnisse",
+          "text": "Gehzeiten, Boarding-Schätzungen und Fluginformationen sind Schätzungen oder Daten Dritter. AeroNav garantiert nicht, dass Sie Ihr Gate oder Ihren Flug rechtzeitig erreichen. Folgen Sie stets der offiziellen Beschilderung und den Durchsagen des Flughafens."
+        },
+        "3": {
+          "title": "Fluginformationen",
+          "text": "Live-Fluginformationen stammen, wo konfiguriert, von Drittanbietern. Simulierte Demonstrationsdaten sind immer gekennzeichnet und dürfen nicht für Reiseentscheidungen verwendet werden."
+        },
+        "4": {
+          "title": "Kartendaten und Attribution",
+          "text": "Kartendaten stammen aus lizenzierten und offenen Quellen. Wo OpenStreetMap-Daten verwendet werden, gilt © OpenStreetMap-Mitwirkende, lizenziert unter der ODbL. Der Demonstrationsflughafen ist fiktiv."
+        },
+        "5": {
+          "title": "Zulässige Nutzung",
+          "text": "Versuchen Sie nicht, gesperrte Flughafenbereiche zu betreten oder den Dienst zu missbrauchen. Community-Korrekturen müssen wahrheitsgemäß sein und können moderiert werden."
+        },
+        "6": {
+          "title": "Änderungen",
+          "text": "Diese Bedingungen können sich mit der Weiterentwicklung des Dienstes ändern. Wesentliche Änderungen werden in der Anwendung angekündigt."
+        }
+      }
+    }
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "network": "Internetverbindung unterbrochen. Heruntergeladene Karten und das Routing funktionieren offline weiter.",
+    "mapUnavailable": "Die Flughafenkarte ist nicht verfügbar.",
+    "mapUnavailableHint": "Probieren Sie den Demonstrationsflughafen oder versuchen Sie es später erneut.",
+    "gateNotFound": "Gate nicht gefunden.",
+    "gateNotFoundHint": "Prüfen Sie die Gate-Bezeichnung auf Ihrer Bordkarte oder den Anzeigen des Flughafens.",
+    "noRoute": "Keine gültige Route verfügbar.",
+    "noRouteHint": "Versuchen Sie andere Routenoptionen oder einen anderen Startpunkt.",
+    "locationDenied": "Standortberechtigung verweigert.",
+    "locationDeniedHint": "Sie können Ihren Startpunkt manuell auf der Karte wählen.",
+    "positionUnknown": "Position im Gebäude unbekannt.",
+    "positionUnknownHint": "Wählen Sie Ihr aktuelles Gate, Geschäft oder einen Orientierungspunkt manuell.",
+    "flightUnavailable": "Fluginformationen nicht verfügbar.",
+    "flightUnavailableHint": "Beachten Sie die Fluginformationsanzeigen des Flughafens.",
+    "boardingPassUnreadable": "Die Bordkarte konnte nicht gelesen werden.",
+    "boardingPassUnreadableHint": "Versuchen Sie es bei besserer Beleuchtung erneut oder geben Sie den Flug manuell ein.",
+    "packageExpired": "Dieses Offline-Kartenpaket ist veraltet.",
+    "packageExpiredHint": "Verbinden Sie sich mit dem Internet, um die neueste Version herunterzuladen.",
+    "elevatorUnavailable": "Ein Aufzug auf dieser Route wurde als nicht verfügbar gemeldet.",
+    "elevatorUnavailableHint": "Eine Alternativroute wird berechnet.",
+    "securityUnknown": "Die Sicherheitsanforderungen für diese Verbindung sind unbekannt.",
+    "securityUnknownHint": "Folgen Sie der Beschilderung des Flughafens. AeroNav nimmt nicht an, dass Bereiche verbunden sind.",
+    "invalidGeometry": "Die importierte Geometrie ist ungültig.",
+    "invalidGeometryHint": "Details finden Sie im Prüfbericht.",
+    "offlineFlights": "Live-Fluginformationen sind offline nicht verfügbar und möglicherweise veraltet.",
+    "notFound": "Seite nicht gefunden.",
+    "unauthorized": "Sie haben keine Berechtigung, diese Seite anzuzeigen."
+  },
+  "pwa": {
+    "install": "AeroNav installieren",
+    "installHint": "Fügen Sie AeroNav Ihrem Startbildschirm hinzu – für schnellen Zugriff und Offline-Nutzung.",
+    "offlineReady": "AeroNav ist bereit für die Offline-Nutzung.",
+    "updateAvailable": "Eine neue Version ist verfügbar.",
+    "reload": "Neu laden"
+  },
+  "a11y": {
+    "mainNavigation": "Hauptnavigation",
+    "languageSelector": "Sprachauswahl",
+    "mapRegion": "Interaktive Flughafenkarte",
+    "floorSelector": "Etagenauswahl",
+    "routePanel": "Routenbereich",
+    "expandPanel": "Bereich ausklappen",
+    "collapsePanel": "Bereich einklappen",
+    "currentFloor": "Aktuelle Etage: {floor}",
+    "selectedTerminal": "Ausgewähltes Terminal: {terminal}",
+    "loading": "Wird geladen",
+    "closeDialog": "Dialog schließen",
+    "menu": "Menü",
+    "stepList": "Routenschritte"
+  },
+  "admin": {
+    "title": "AeroNav-Verwaltung",
+    "subtitle": "Globale Flughafen-Kartierungsplattform",
+    "demoModeBanner": "Demo-Modus: Diese Vorschau läuft ohne Backend. Änderungen bleiben nur in diesem Browser erhalten.",
+    "nav": {
+      "overview": "Übersicht",
+      "airports": "Flughäfen",
+      "editor": "Karteneditor",
+      "imports": "Datenimporte",
+      "sources": "Quellen & Lizenzen",
+      "validation": "Prüfung",
+      "versions": "Kartenversionen",
+      "research": "Kartierungsrecherche",
+      "community": "Community-Meldungen",
+      "flights": "Flugdaten-Integrationen",
+      "analytics": "Analysen",
+      "partners": "Partner",
+      "users": "Benutzer & Rollen",
+      "backToApp": "Zurück zur Passagier-App"
+    },
+    "overview": {
+      "title": "Übersicht",
+      "airports": "Flughäfen im Register",
+      "mapped": "Veröffentlichte Indoor-Karten",
+      "pendingLicences": "Lizenzen in Prüfung",
+      "openReports": "Offene Community-Meldungen",
+      "demoDataNote": "Mit „Demo“ gekennzeichnete Zahlen stammen aus Demonstrationsdaten, nicht aus realer Nutzung.",
+      "demoAirportHint": "Die einzige veröffentlichte Innenkarte ist der fiktive Demonstrationsflughafen. Echte Flughäfen erscheinen mit Basisinformationen, bis eine lizenzierte Karte importiert, validiert und veröffentlicht wurde.",
+      "noActivity": "Noch keine Aktivität aufgezeichnet.",
+      "quickActions": "Schnellzugriff",
+      "recentAudit": "Letzte Aktivitäten"
+    },
+    "roles": {
+      "super_admin": "Super-Administrator",
+      "gis_admin": "GIS-Administrator",
+      "data_reviewer": "Datenprüfer",
+      "airport_partner": "Flughafenpartner",
+      "commercial_partner": "Kommerzieller Partner",
+      "passenger": "Passagier"
+    },
+    "airports": {
+      "title": "Flughafenverwaltung",
+      "create": "Flughafen anlegen",
+      "edit": "Flughafen bearbeiten",
+      "fields": {
+        "iata": "IATA-Code",
+        "icao": "ICAO-Code",
+        "name": "Offizieller Name",
+        "localName": "Lokaler Name",
+        "city": "Stadt",
+        "country": "Land",
+        "countryCode": "Ländercode",
+        "latitude": "Breitengrad",
+        "longitude": "Längengrad",
+        "timezone": "Zeitzone",
+        "website": "Website",
+        "mappingStatus": "Kartierungsstatus",
+        "fictional": "Fiktiver Flughafen"
+      },
+      "saved": "Flughafen gespeichert.",
+      "terminals": "Terminals",
+      "floors": "Etagen",
+      "gates": "Gates",
+      "facilities": "Einrichtungen",
+      "addTerminal": "Terminal hinzufügen",
+      "addFloor": "Etage hinzufügen",
+      "addGate": "Gate hinzufügen",
+      "addFacility": "Einrichtung hinzufügen",
+      "noMapData": "Für diesen Flughafen existiert noch kein Kartenpaket. Importieren Sie Geometrie oder zeichnen Sie sie im Karteneditor.",
+      "intro": "Verzeichnis der AeroNav bekannten Flughäfen. Indoor-Navigation gibt es nur dort, wo ein Kartenpaket veröffentlicht wurde.",
+      "noAirports": "Keine passenden Flughäfen.",
+      "navigationOn": "Navigation verfügbar",
+      "mapPackage": "Kartenpaket",
+      "fictionalNotice": "Fiktive Flughäfen werden immer als solche gekennzeichnet und niemals unter dem Namen eines echten Flughafens veröffentlicht.",
+      "terminalCode": "Terminal-Code",
+      "gatesHint": "Gates werden im Karteneditor angelegt: Routing-Knoten auswählen und Gate-Code hinzufügen.",
+      "facilitiesHint": "Einrichtungen werden im Karteneditor angelegt: Routing-Knoten auswählen und Einrichtung hinzufügen."
+    },
+    "editor": {
+      "title": "Indoor-Karteneditor",
+      "tools": {
+        "select": "Auswählen",
+        "move": "Verschieben",
+        "polygon": "Polygon zeichnen",
+        "line": "Linie zeichnen",
+        "point": "Punkt hinzufügen",
+        "editGeometry": "Geometrie bearbeiten",
+        "snap": "An Geometrie einrasten",
+        "measure": "Entfernung messen",
+        "undo": "Rückgängig",
+        "redo": "Wiederholen",
+        "delete": "Löschen",
+        "addNode": "Routing-Knoten hinzufügen",
+        "connectNodes": "Knoten verbinden",
+        "splitCorridor": "Gang teilen",
+        "merge": "Geometrie zusammenführen",
+        "duplicateFloor": "Etage duplizieren",
+        "validate": "Karte prüfen"
+      },
+      "layers": {
+        "nodes": "Routing-Knoten",
+        "edges": "Routing-Kanten",
+        "walls": "Wände",
+        "corridors": "Gänge",
+        "zones": "Sicherheitszonen",
+        "rooms": "Räume",
+        "gates": "Gates",
+        "facilities": "Einrichtungen",
+        "title": "Ebenen"
+      },
+      "nodeProperties": "Knoteneigenschaften",
+      "edgeProperties": "Kanteneigenschaften",
+      "featureProperties": "Objekteigenschaften",
+      "nodeType": "Knotentyp",
+      "edgeType": "Verbindungstyp",
+      "direction": "Richtung",
+      "both": "Beide Richtungen",
+      "oneway": "Einbahn",
+      "accessible": "Rollstuhlgerecht",
+      "statusOpen": "Offen",
+      "statusClosed": "Gesperrt",
+      "zone": "Sicherheitszone",
+      "distance": "Entfernung (m)",
+      "duration": "Dauer (s)",
+      "testRoute": "Route testen",
+      "selectTwoNodes": "Wählen Sie zwei Knoten, um sie zu verbinden.",
+      "connected": "Knoten verbunden.",
+      "nothingSelected": "Nichts ausgewählt.",
+      "unsaved": "Ungespeicherte Änderungen",
+      "saveDraft": "Entwurf speichern",
+      "intro": "Flughafen auswählen, um den Entwurf des Kartenpakets zu bearbeiten.",
+      "autoConnect": "Neue Knoten automatisch verbinden",
+      "autoConnectHint": "Jeder neue Knoten wird mit dem zuvor ausgewählten Knoten derselben Etage verbunden.",
+      "clickToDelete": "Knoten oder Kante anklicken, um sie zu löschen.",
+      "clickToMove": "Knoten auswählen und dann auf die Karte klicken, um ihn dorthin zu verschieben.",
+      "clickToPlace": "Auf die Karte klicken, um einen Routing-Knoten zu setzen.",
+      "clickToSplit": "Kante anklicken, um sie in der Mitte zu teilen.",
+      "connectHint": "Zweiten Knoten anklicken, um ihn zu verbinden.",
+      "coordinates": "Koordinaten",
+      "defaults": "Neue Elemente",
+      "drawHint": "Klicken, um Eckpunkte hinzuzufügen. Mit Schaltfläche oder Enter abschließen; Escape bricht ab.",
+      "duplicateTo": "Umriss auf Etage kopieren",
+      "edgeDeleted": "Kante gelöscht.",
+      "edgeExists": "Diese Knoten sind bereits verbunden.",
+      "featureKind": "Formtyp",
+      "features": "Formen auf dieser Etage",
+      "finishShape": "Form abschließen",
+      "floorDuplicated": "Etagenumriss kopiert.",
+      "floorLevel": "Ebene",
+      "floorName": "Etagenname (Englisch)",
+      "measureHint": "Zwei Punkte anklicken, um die Entfernung zu messen.",
+      "name": "Name",
+      "newFloorAdded": "Etage hinzugefügt.",
+      "noFeatures": "Auf dieser Etage sind noch keine Formen gezeichnet.",
+      "noRouteFound": "Zwischen den ausgewählten Knoten gibt es keine Route.",
+      "nodeDeleted": "Knoten gelöscht.",
+      "nodeReferenced": "Dieser Knoten gehört zu einem Gate oder einer Einrichtung. Zuerst diese Zuordnung entfernen.",
+      "saved": "Entwurf gespeichert.",
+      "selectionHint": "Knoten, Kante, Gate oder Einrichtung auf der Karte anklicken, um sie zu bearbeiten.",
+      "shapeAdded": "Form hinzugefügt.",
+      "summary": "Entwurfsübersicht",
+      "testRouteHint": "Zwei Knoten auswählen (einen wählen, dann einen weiteren anklicken) und die Testroute berechnen.",
+      "vertices": "{count, plural, one {# Eckpunkt} other {# Eckpunkte}}",
+      "wheelchair": "Rollstuhlzugang",
+      "nodeTypes": {
+        "corridor": "Korridorpunkt",
+        "junction": "Kreuzung",
+        "entrance": "Eingang",
+        "gate": "Gate",
+        "facility": "Einrichtung",
+        "elevator": "Aufzug",
+        "escalator": "Rolltreppe",
+        "stairs": "Treppe",
+        "checkpoint": "Kontrollpunkt",
+        "landmark": "Orientierungspunkt"
+      },
+      "edgeTypes": {
+        "corridor": "Korridor",
+        "door": "Tür",
+        "elevator": "Aufzug",
+        "escalator": "Rolltreppe",
+        "stairs": "Treppe",
+        "moving_walkway": "Laufband",
+        "skybridge": "Verbindungsbrücke",
+        "shuttle": "Shuttle",
+        "security_checkpoint": "Sicherheitskontrolle",
+        "passport_control": "Passkontrolle",
+        "customs": "Zoll"
+      },
+      "featureKinds": {
+        "building": "Gebäudeumriss",
+        "exterior": "Außenbereich",
+        "restricted": "Sperrbereich",
+        "corridor": "Korridor",
+        "checkpoint_area": "Kontrollbereich",
+        "room": "Raum / Geschäft",
+        "wall": "Wand",
+        "void": "Leerfläche (nicht begehbar)"
+      }
+    },
+    "imports": {
+      "title": "Datenimporte",
+      "upload": "Datei hochladen",
+      "formats": "Unterstützt: GeoJSON (jetzt); OSM XML/PBF, IMDF, IndoorGML, SVG, CAD/PDF (geplant).",
+      "source": "Quelle",
+      "selectSource": "Wählen Sie die registrierte Quelle, aus der diese Datei stammt",
+      "licenceRequired": "Vor dem Import ist eine Quelle mit geklärter Lizenz erforderlich.",
+      "preview": "Importvorschau",
+      "features": "{count, plural, one {# Objekt} other {# Objekte}}",
+      "run": "Import ausführen",
+      "success": "Import abgeschlossen.",
+      "failed": "Import fehlgeschlagen.",
+      "history": "Importverlauf",
+      "mapping": "Eigenschaftszuordnung",
+      "floorField": "Etagen-Eigenschaft",
+      "kindField": "Objekttyp-Eigenschaft",
+      "chooseFile": "GeoJSON-Datei auswählen",
+      "floorsCreated": "Erstellte Etagen",
+      "imported": "Importiert",
+      "invalidFile": "Die Datei ist keine gültige GeoJSON-FeatureCollection.",
+      "lines": "Linien",
+      "mode": "Importmodus",
+      "modeMerge": "In den Entwurf einfügen",
+      "modeReplace": "Entwurfsgeometrie ersetzen",
+      "noImports": "Noch keine Importe.",
+      "otherGeometry": "Sonstige Geometrie",
+      "points": "Punkte",
+      "pointsAsNodes": "Punkte werden zu Routing-Knoten, Polygone und Linien zu Kartenformen. Fehlende Etagen werden aus der Etagen-Eigenschaft angelegt.",
+      "polygons": "Polygone",
+      "properties": "Gefundene Eigenschaften",
+      "skipped": "{count} übersprungen",
+      "skippedLabel": "Übersprungen",
+      "terminal": "Terminal-ID (optional)",
+      "warnings": "Warnungen",
+      "status": {
+        "completed": "Abgeschlossen",
+        "failed": "Fehlgeschlagen"
+      }
+    },
+    "sources": {
+      "title": "Quellen & Lizenzen",
+      "addSource": "Quelle registrieren",
+      "fields": {
+        "name": "Quellenname",
+        "url": "Quellen-URL",
+        "license": "Lizenz",
+        "commercialUse": "Kommerzielle Nutzung erlaubt",
+        "redistribution": "Weiterverbreitung erlaubt",
+        "modification": "Änderung erlaubt",
+        "attribution": "Attributionsanforderungen",
+        "acquiredAt": "Erfassungsdatum",
+        "verifiedAt": "Letzte Prüfung",
+        "coverage": "Geografische Abdeckung",
+        "completeness": "Datenvollständigkeit",
+        "accuracy": "Datengenauigkeit",
+        "approval": "Administrative Freigabe"
+      },
+      "approval": {
+        "pending": "Ausstehend",
+        "approved": "Freigegeben",
+        "rejected": "Abgelehnt"
+      },
+      "blocksPublication": "Ungeklärte Lizenz – blockiert die Veröffentlichung",
+      "osmNote": "OpenStreetMap-Daten erfordern Attribution (© OpenStreetMap-Mitwirkende) und ODbL-Konformität für abgeleitete Datenbanken.",
+      "noScraping": "Proprietäre Indoor-Karten (z. B. Google Maps, Apple Maps) dürfen nicht importiert werden.",
+      "intro": "Jeder Datensatz muss mit seiner Lizenz registriert werden, bevor er importiert werden kann. Die Veröffentlichung ist blockiert, solange eine Quelle nicht freigegeben ist.",
+      "edit": "Quelle bearbeiten",
+      "noSources": "Keine Quellen registriert.",
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "saved": "Quelle gespeichert.",
+      "attributionRequired": "Namensnennung erforderlich",
+      "approvedBy": "Freigegeben von {name}"
+    },
+    "validation": {
+      "title": "Kartenprüfung",
+      "run": "Prüfung starten",
+      "passed": "Prüfung bestanden",
+      "failed": "Prüfung fehlgeschlagen",
+      "errors": "{count, plural, =0 {Keine Fehler} one {# Fehler} other {# Fehler}}",
+      "warnings": "{count, plural, =0 {Keine Warnungen} one {# Warnung} other {# Warnungen}}",
+      "rules": {
+        "disconnected_nodes": "Nicht verbundene Navigationsknoten",
+        "invalid_polygon": "Ungültige Polygone",
+        "overlapping_geometry": "Überlappende Geometrie",
+        "duplicate_gates": "Doppelte Gates",
+        "edge_crosses_wall": "Routen durch Wände",
+        "edge_crosses_prohibited": "Routen durch verbotene Zonen",
+        "missing_floor_connection": "Fehlende Etagenverbindungen",
+        "inaccessible_elevator": "Nicht erreichbare Aufzüge",
+        "wrong_floor": "Falsche Etagenzuordnungen",
+        "missing_source": "Fehlende Quellenangaben",
+        "missing_license": "Fehlende Lizenzangaben",
+        "unverified_dataset": "Nicht verifizierte Datensätze",
+        "zone_transition_without_checkpoint": "Zonenwechsel ohne Kontrollstelle",
+        "gate_without_node": "Gates ohne Routing-Knoten",
+        "unreachable_gate": "Nicht erreichbare Gates"
+      },
+      "requiredBeforePublish": "Die Prüfung muss bestanden sein, bevor eine Kartenversion veröffentlicht werden kann.",
+      "issues": "Befunde",
+      "licenceBlocked": "Durch Lizenzierung blockiert",
+      "noIssues": "Keine Befunde.",
+      "noReport": "Flughafen auswählen und Validierung starten, um den Bericht zu sehen.",
+      "refs": "Betroffen: {refs}",
+      "unapprovedSources": "Nicht freigegebene Quellen: {ids}",
+      "breakdown": {
+        "licence": "Lizenzierung",
+        "floorGeometry": "Etagengeometrie",
+        "gateCoverage": "Gate-Abdeckung",
+        "routingConnectivity": "Routing-Konnektivität",
+        "facilityCoverage": "Einrichtungsabdeckung",
+        "accessibility": "Barrierefreiheitsdaten",
+        "freshness": "Aktualität der Verifizierung"
+      }
+    },
+    "versions": {
+      "title": "Kartenversionen",
+      "current": "Veröffentlichte Version",
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "rolled_back": "Zurückgesetzt",
+      "archived": "Archiviert",
+      "publish": "Version veröffentlichen",
+      "rollbackTo": "Auf diese Version zurücksetzen",
+      "publishedAt": "Veröffentlicht",
+      "changelog": "Änderungsprotokoll",
+      "readiness": "Kartierungs-Bereitschaftswert",
+      "readinessHint": "Interne Bereitschaft 0–100. Kein Maß für verifizierte Navigationsgenauigkeit. Eine ungeklärte Lizenz blockiert die Veröffentlichung unabhängig vom Wert.",
+      "blockedByLicence": "Veröffentlichung blockiert: Eine Datenquelle hat eine ungeklärte Lizenz.",
+      "blockedByValidation": "Veröffentlichung blockiert: Die Prüfung wurde nicht bestanden.",
+      "published_success": "Version veröffentlicht.",
+      "rolled_back_success": "Version zurückgesetzt.",
+      "intro": "Durch Veröffentlichen wird ein validierter Entwurf für Passagiere sichtbar. Rollback stellt eine frühere veröffentlichte Version wieder her.",
+      "version": "Versionsnummer",
+      "noVersions": "Noch keine Versionen.",
+      "noDraftToPublish": "Für diesen Flughafen konnte kein Entwurf validiert werden.",
+      "confirmRollback": "Auf Version {version} zurücksetzen? Die aktuell veröffentlichte Karte wird archiviert."
+    },
+    "research": {
+      "title": "Flughafen-Kartierungsrecherche",
+      "intro": "Finden Sie Flughäfen, die legal und effizient kartiert werden können. Keine Zahl hier ist erfunden: Unbekannte Werte werden als unbekannt angezeigt.",
+      "columns": {
+        "airport": "Flughafen",
+        "country": "Land",
+        "iata": "IATA",
+        "publicMap": "Öffentliche Karte",
+        "osmIndoor": "OSM-Indoor-Abdeckung",
+        "gates": "Kartierte Gates",
+        "facilities": "Kartierte Einrichtungen",
+        "floorPlans": "Gebäudepläne",
+        "licensing": "Lizenzierung",
+        "routing": "Routing-Bereitschaft",
+        "freshness": "Datenaktualität",
+        "effort": "Gesch. Aufwand",
+        "publication": "Veröffentlichung",
+        "score": "Bereitschaftswert",
+        "priority": "Priorität"
+      },
+      "filters": {
+        "country": "Land",
+        "size": "Flughafengröße",
+        "data": "Datenverfügbarkeit",
+        "licensing": "Lizenzstatus",
+        "readiness": "Kartierungsbereitschaft",
+        "demand": "Passagiernachfrage",
+        "priority": "Entwicklungspriorität"
+      },
+      "unknown": "Unbekannt",
+      "notResearched": "Noch nicht recherchiert",
+      "effort": {
+        "low": "Gering",
+        "medium": "Mittel",
+        "high": "Hoch",
+        "unknown": "Unbekannt"
+      },
+      "edit": "Recherche bearbeiten",
+      "saved": "Recherche gespeichert.",
+      "data": {
+        "public": "Öffentliche Karte vorhanden",
+        "osm": "OSM-Indoor-Daten",
+        "none": "Keine bekannten Daten"
+      },
+      "size": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß",
+        "hub": "Drehkreuz"
+      },
+      "osm": {
+        "none": "Keine",
+        "partial": "Teilweise",
+        "good": "Gut"
+      },
+      "floorPlans": {
+        "available": "Verfügbar",
+        "unavailable": "Nicht verfügbar"
+      },
+      "licensing": {
+        "open": "Offene Lizenz",
+        "restricted": "Eingeschränkt",
+        "unknown": "Unbekannt"
+      },
+      "routing": {
+        "none": "Keine",
+        "partial": "Teilweise",
+        "ready": "Bereit"
+      },
+      "priority": {
+        "high": "Hoch",
+        "medium": "Mittel",
+        "low": "Niedrig"
+      }
+    },
+    "community": {
+      "title": "Community-Meldungen",
+      "queue": "Moderationswarteschlange",
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "needsInfo": "Weitere Informationen anfordern",
+      "empty": "Keine offenen Meldungen.",
+      "all": "Alle Meldungen",
+      "moderated": "Meldung aktualisiert.",
+      "neverAutoPublish": "Community-Meldungen werden niemals automatisch veröffentlicht. Die Freigabe einer Meldung plant nur eine verifizierte Kartenaktualisierung ein.",
+      "notes": "Moderationsnotizen",
+      "status": {
+        "queued": "In Warteschlange",
+        "in_review": "In Prüfung",
+        "approved": "Freigegeben",
+        "rejected": "Abgelehnt",
+        "needs_info": "Informationen erforderlich"
+      },
+      "targets": {
+        "gate": "Gate",
+        "facility": "Einrichtung",
+        "route": "Route",
+        "other": "Sonstiges"
+      }
+    },
+    "flights": {
+      "title": "Flugdaten-Integrationen",
+      "provider": "Anbieter",
+      "configured": "Konfiguriert",
+      "notConfigured": "Nicht konfiguriert – simulierte Daten in Verwendung",
+      "note": "Prüfen Sie Verfügbarkeit, Kosten, Lizenzierung, Ratenlimits und Gate-Abdeckung, bevor Sie einen Anbieter aktivieren.",
+      "criteria": "Bewertungskriterien",
+      "criteriaList": {
+        "availability": "Verfügbarkeit und Zuverlässigkeit der API",
+        "cost": "Kostenmodell und kostenloses Kontingent (hier werden keine Zahlen angenommen)",
+        "licensing": "Lizenzbedingungen für Anzeige und Zwischenspeicherung",
+        "rateLimits": "Ratenlimits und Aktualisierungsfrequenz",
+        "coverage": "Abdeckung von Flughäfen und Airlines",
+        "gateData": "Qualität der Gate- und Terminaldaten",
+        "privacy": "Datenschutz: Keine Passagierdaten verlassen das Gerät"
+      },
+      "neverLive": "Demonstrationsflüge werden immer als simuliert gekennzeichnet und niemals als Live-Luftfahrtdaten dargestellt.",
+      "noKeys": "API-Schlüssel werden nur auf dem Server konfiguriert. Der Browser erhält niemals Anbieter-Zugangsdaten.",
+      "notConfiguredShort": "Nicht konfiguriert",
+      "serverManaged": "Die Verfügbarkeit hängt von der Serverkonfiguration ab (FLIGHT_PROVIDER und API-Schlüssel).",
+      "serverManagedShort": "Serverseitig",
+      "simulatedNote": "Deterministische Demonstrationsflüge nur für den fiktiven Flughafen. Liefert keine Daten für echte Flughäfen.",
+      "providers": {
+        "simulated": "Simulierter Anbieter",
+        "aerodatabox": "AeroDataBox"
+      }
+    },
+    "analytics": {
+      "title": "Geschäftsanalysen",
+      "demoLabel": "Demonstrationsdaten",
+      "searches": "Flughafensuchen",
+      "routes": "Routenberechnungen",
+      "languages": "Sprachverteilung",
+      "downloads": "Offline-Downloads",
+      "categories": "Meistgesuchte Kategorien",
+      "noData": "Noch keine realen Nutzungsdaten.",
+      "localOnly": "Zähler werden nur in dieser Browsersitzung geführt und beim Neuladen zurückgesetzt. Nichts wird irgendwohin gesendet.",
+      "privacyNote": "Analysen sind aggregiert und anonym. Es werden keine Positionen, Routen oder personenbezogenen Daten gespeichert."
+    },
+    "partners": {
+      "title": "Partnerverwaltung",
+      "airportPartners": "Flughafenpartner",
+      "commercialPartners": "Kommerzielle Partner",
+      "sponsoredListings": "Gesponserte Einträge",
+      "sponsoredRule": "Gesponserte Inhalte sind immer gekennzeichnet und verändern das Routing nie.",
+      "empty": "Keine Partner registriert.",
+      "add": "Partner hinzufügen",
+      "fields": {
+        "name": "Name",
+        "contact": "Kontakt",
+        "type": "Partnertyp"
+      },
+      "saved": "Partner gespeichert.",
+      "sponsoredExplainer": "Gesponserte Einträge können ein Geschäft oder einen Service in den Suchergebnissen hervorheben. Sie sind immer als gesponsert gekennzeichnet, verändern niemals die Routenberechnung und werden in dieser Demonstration nicht angezeigt.",
+      "status": {
+        "prospect": "Interessent",
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      }
+    },
+    "users": {
+      "title": "Benutzer & Rollen",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "created": "Erstellt",
+      "invite": "Benutzer einladen",
+      "intro": "Rollen steuern, was jedes Konto ändern darf. Nur Superadministratoren verwalten Benutzer und setzen Versionen zurück.",
+      "inviteHint": "Im Demomodus werden Einladungen nur in diesem Browser gespeichert.",
+      "invited": "Benutzer eingeladen.",
+      "roleUpdated": "Rolle aktualisiert.",
+      "you": "Sie",
+      "cannotChangeOwnRole": "Sie können Ihre eigene Rolle nicht ändern."
+    },
+    "auth": {
+      "title": "Administrator-Anmeldung",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "login": "Anmelden",
+      "invalid": "Ungültige E-Mail oder ungültiges Passwort.",
+      "demoHint": "Demo-Zugangsdaten stehen in der README des Projekts.",
+      "demoCredentials": "Anmeldung im Demomodus: {email} / {password}",
+      "useDemo": "Demo-Zugangsdaten verwenden"
+    },
+    "common": {
+      "action": "Aktion",
+      "actions": "Aktionen",
+      "airport": "Flughafen",
+      "auditLog": "Audit-Protokoll",
+      "createDraft": "Entwurf erstellen",
+      "date": "Datum",
+      "draftCreated": "Entwurf erstellt.",
+      "file": "Datei",
+      "filterAll": "Alle",
+      "id": "ID",
+      "none": "Keine",
+      "notes": "Notizen",
+      "openEditor": "Karteneditor öffnen",
+      "openValidation": "Validierung öffnen",
+      "openVersions": "Kartenversionen öffnen",
+      "results": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis} other {# Ergebnisse}}",
+      "selectAirport": "Flughafen auswählen",
+      "selectFloor": "Etage auswählen",
+      "target": "Ziel"
+    },
+    "licensing": {
+      "cleared": "Geklärt",
+      "pending": "Ausstehend",
+      "blocked": "Blockiert",
+      "not_applicable": "Nicht zutreffend"
+    }
+  }
+}

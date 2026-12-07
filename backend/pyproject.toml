@@ -1,0 +1,23 @@
+[project]
+name = "aeronav-backend"
+version = "0.1.0"
+description = "AeroNav – Global Smart Airport Navigation Platform: FastAPI + PostGIS backend"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 180
+target-version = "py313"
+src = ["app", "tests", "scripts"]
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["B008", "B904", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,1000 @@
+{
+  "schema": "aeronav.routing-fixtures/1",
+  "generatedAt": "2026-12-07T03:36:02Z",
+  "generator": "backend/scripts/generate_routing_fixtures.py (aeronav-python/1)",
+  "package": "data/demo/aeronav-demo.map-package.json",
+  "mapVersion": "1.0.0",
+  "tolerances": {
+    "distanceM": 0.05,
+    "durationS": 0.05
+  },
+  "cases": [
+    {
+      "name": "gate_A12_to_gate_A3_fastest",
+      "from": {
+        "gateCode": "A12"
+      },
+      "to": {
+        "gateCode": "A3"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_A12",
+          "n_A_L2_corridor_120_110",
+          "n_A_L2_stairs_135_92",
+          "n_A_L1_stairs_135_92",
+          "n_A_L1_corridor_140_110",
+          "n_A_L1_corridor_110_110",
+          "n_A_L1_corridor_80_110",
+          "n_gate_A3"
+        ],
+        "edgeIds": [
+          "e_n_A_L2_corridor_120_110__n_gate_A12",
+          "e_n_A_L2_corridor_120_110__n_A_L2_stairs_135_92",
+          "e_n_A_L1_stairs_135_92__n_A_L2_stairs_135_92",
+          "e_n_A_L1_corridor_140_110__n_A_L1_stairs_135_92",
+          "e_n_A_L1_corridor_110_110__n_A_L1_corridor_140_110",
+          "e_n_A_L1_corridor_80_110__n_A_L1_corridor_110_110",
+          "e_n_A_L1_corridor_80_110__n_gate_A3"
+        ],
+        "distanceM": 170.11,
+        "durationS": 172.89,
+        "floorIds": [
+          "L2",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "airside"
+        ],
+        "checkpointIds": [],
+        "oneWay": false,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "slight_left",
+          "straight",
+          "stairs_down",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_A12_to_gate_A3_shortest",
+      "from": {
+        "gateCode": "A12"
+      },
+      "to": {
+        "gateCode": "A3"
+      },
+      "options": {
+        "profile": "shortest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_A12",
+          "n_A_L2_corridor_120_110",
+          "n_A_L2_stairs_135_92",
+          "n_A_L1_stairs_135_92",
+          "n_A_L1_corridor_140_110",
+          "n_A_L1_corridor_110_110",
+          "n_A_L1_corridor_80_110",
+          "n_gate_A3"
+        ],
+        "edgeIds": [
+          "e_n_A_L2_corridor_120_110__n_gate_A12",
+          "e_n_A_L2_corridor_120_110__n_A_L2_stairs_135_92",
+          "e_n_A_L1_stairs_135_92__n_A_L2_stairs_135_92",
+          "e_n_A_L1_corridor_140_110__n_A_L1_stairs_135_92",
+          "e_n_A_L1_corridor_110_110__n_A_L1_corridor_140_110",
+          "e_n_A_L1_corridor_80_110__n_A_L1_corridor_110_110",
+          "e_n_A_L1_corridor_80_110__n_gate_A3"
+        ],
+        "distanceM": 170.11,
+        "durationS": 172.89,
+        "floorIds": [
+          "L2",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "airside"
+        ],
+        "checkpointIds": [],
+        "oneWay": false,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "slight_left",
+          "straight",
+          "stairs_down",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_A12_to_horizon_lounge",
+      "from": {
+        "gateCode": "A12"
+      },
+      "to": {
+        "facilityId": "fac_A_L2_lounge"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_A12",
+          "n_A_L2_corridor_120_110",
+          "n_A_L2_corridor_90_110",
+          "n_fac_fac_A_L2_lounge"
+        ],
+        "edgeIds": [
+          "e_n_A_L2_corridor_120_110__n_gate_A12",
+          "e_n_A_L2_corridor_90_110__n_A_L2_corridor_120_110",
+          "e_n_A_L2_corridor_90_110__n_fac_fac_A_L2_lounge"
+        ],
+        "distanceM": 80.68,
+        "durationS": 64.54,
+        "floorIds": [
+          "L2"
+        ],
+        "floorChanges": 0,
+        "zones": [
+          "airside"
+        ],
+        "checkpointIds": [],
+        "oneWay": false,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "turn_right",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "entrance_A_L0_to_gate_B5_fastest",
+      "from": {
+        "nodeId": "n_A_L0_entrance_150_0"
+      },
+      "to": {
+        "gateCode": "B5"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_A_L0_entrance_150_0",
+          "n_A_L0_corridor_150_30",
+          "n_A_L0_corridor_200_30",
+          "n_A_L0_corridor_240_30",
+          "n_A_L0_corridor_280_30",
+          "n_X_L0_corridor_310_20",
+          "n_X_L0_corridor_360_20",
+          "n_X_L0_corridor_410_20",
+          "n_B_L0_corridor_440_30",
+          "n_B_L0_corridor_480_30",
+          "n_B_L0_escalator_480_48",
+          "n_B_L1_escalator_480_48",
+          "n_B_L1_corridor_480_30",
+          "n_B_L1_corridor_520_30",
+          "n_B_L1_corridor_570_30",
+          "n_B_L1_checkpoint_570_60",
+          "n_B_L1_checkpoint_570_76",
+          "n_B_L1_checkpoint_570_80",
+          "n_B_L1_checkpoint_570_94",
+          "n_B_L1_junction_570_110",
+          "n_B_L1_corridor_560_110",
+          "n_gate_B5"
+        ],
+        "edgeIds": [
+          "e_n_A_L0_corridor_150_30__n_A_L0_entrance_150_0",
+          "e_n_A_L0_corridor_150_30__n_A_L0_corridor_200_30",
+          "e_n_A_L0_corridor_200_30__n_A_L0_corridor_240_30",
+          "e_n_A_L0_corridor_240_30__n_A_L0_corridor_280_30",
+          "e_n_A_L0_corridor_280_30__n_X_L0_corridor_310_20",
+          "e_n_X_L0_corridor_310_20__n_X_L0_corridor_360_20",
+          "e_n_X_L0_corridor_360_20__n_X_L0_corridor_410_20",
+          "e_n_X_L0_corridor_410_20__n_B_L0_corridor_440_30",
+          "e_n_B_L0_corridor_440_30__n_B_L0_corridor_480_30",
+          "e_n_B_L0_corridor_480_30__n_B_L0_escalator_480_48",
+          "e_n_B_L0_escalator_480_48__n_B_L1_escalator_480_48",
+          "e_n_B_L1_corridor_480_30__n_B_L1_escalator_480_48",
+          "e_n_B_L1_corridor_480_30__n_B_L1_corridor_520_30",
+          "e_n_B_L1_corridor_520_30__n_B_L1_corridor_570_30",
+          "e_n_B_L1_corridor_570_30__n_B_L1_checkpoint_570_60",
+          "e_n_B_L1_checkpoint_570_60__n_B_L1_checkpoint_570_76",
+          "e_n_B_L1_checkpoint_570_76__n_B_L1_checkpoint_570_80",
+          "e_n_B_L1_checkpoint_570_80__n_B_L1_checkpoint_570_94",
+          "e_n_B_L1_checkpoint_570_94__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_gate_B5"
+        ],
+        "distanceM": 615.24,
+        "durationS": 518.99,
+        "floorIds": [
+          "L0",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "landside",
+          "airside",
+          "airside_international"
+        ],
+        "checkpointIds": [
+          "cp_B_security",
+          "cp_B_passport"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "enter",
+          "straight",
+          "turn_left",
+          "straight",
+          "escalator_up",
+          "straight",
+          "turn_left",
+          "straight",
+          "turn_left",
+          "straight",
+          "security",
+          "straight",
+          "passport",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "entrance_A_L0_to_gate_B5_wheelchair",
+      "from": {
+        "nodeId": "n_A_L0_entrance_150_0"
+      },
+      "to": {
+        "gateCode": "B5"
+      },
+      "options": {
+        "profile": "fastest",
+        "wheelchair": true
+      },
+      "expected": {
+        "nodeIds": [
+          "n_A_L0_entrance_150_0",
+          "n_A_L0_corridor_150_30",
+          "n_A_L0_corridor_200_30",
+          "n_A_L0_corridor_240_30",
+          "n_A_L0_corridor_280_30",
+          "n_X_L0_corridor_310_20",
+          "n_X_L0_corridor_360_20",
+          "n_X_L0_corridor_410_20",
+          "n_B_L0_corridor_440_30",
+          "n_B_L0_corridor_480_30",
+          "n_B_L0_corridor_520_30",
+          "n_B_L0_elevator_540_48",
+          "n_B_L1_elevator_540_48",
+          "n_B_L1_corridor_520_30",
+          "n_B_L1_corridor_570_30",
+          "n_B_L1_checkpoint_570_60",
+          "n_B_L1_checkpoint_570_76",
+          "n_B_L1_checkpoint_570_80",
+          "n_B_L1_checkpoint_570_94",
+          "n_B_L1_junction_570_110",
+          "n_B_L1_corridor_560_110",
+          "n_gate_B5"
+        ],
+        "edgeIds": [
+          "e_n_A_L0_corridor_150_30__n_A_L0_entrance_150_0",
+          "e_n_A_L0_corridor_150_30__n_A_L0_corridor_200_30",
+          "e_n_A_L0_corridor_200_30__n_A_L0_corridor_240_30",
+          "e_n_A_L0_corridor_240_30__n_A_L0_corridor_280_30",
+          "e_n_A_L0_corridor_280_30__n_X_L0_corridor_310_20",
+          "e_n_X_L0_corridor_310_20__n_X_L0_corridor_360_20",
+          "e_n_X_L0_corridor_360_20__n_X_L0_corridor_410_20",
+          "e_n_X_L0_corridor_410_20__n_B_L0_corridor_440_30",
+          "e_n_B_L0_corridor_440_30__n_B_L0_corridor_480_30",
+          "e_n_B_L0_corridor_480_30__n_B_L0_corridor_520_30",
+          "e_n_B_L0_corridor_520_30__n_B_L0_elevator_540_48",
+          "e_n_B_L0_elevator_540_48__n_B_L1_elevator_540_48",
+          "e_n_B_L1_corridor_520_30__n_B_L1_elevator_540_48",
+          "e_n_B_L1_corridor_520_30__n_B_L1_corridor_570_30",
+          "e_n_B_L1_corridor_570_30__n_B_L1_checkpoint_570_60",
+          "e_n_B_L1_checkpoint_570_60__n_B_L1_checkpoint_570_76",
+          "e_n_B_L1_checkpoint_570_76__n_B_L1_checkpoint_570_80",
+          "e_n_B_L1_checkpoint_570_80__n_B_L1_checkpoint_570_94",
+          "e_n_B_L1_checkpoint_570_94__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_gate_B5"
+        ],
+        "distanceM": 633.06,
+        "durationS": 573.25,
+        "floorIds": [
+          "L0",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "landside",
+          "airside",
+          "airside_international"
+        ],
+        "checkpointIds": [
+          "cp_B_security",
+          "cp_B_passport"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "enter",
+          "straight",
+          "slight_left",
+          "straight",
+          "elevator_up",
+          "straight",
+          "sharp_left",
+          "straight",
+          "turn_left",
+          "straight",
+          "security",
+          "straight",
+          "passport",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "kiosks_B_to_gate_B14",
+      "from": {
+        "facilityId": "fac_B_kiosks"
+      },
+      "to": {
+        "gateCode": "B14"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_fac_fac_B_kiosks",
+          "n_B_L1_corridor_570_30",
+          "n_B_L1_checkpoint_570_60",
+          "n_B_L1_checkpoint_570_76",
+          "n_B_L1_checkpoint_570_80",
+          "n_B_L1_checkpoint_570_94",
+          "n_B_L1_junction_570_110",
+          "n_B_L1_corridor_560_110",
+          "n_B_L1_escalator_550_98",
+          "n_B_L2_escalator_550_98",
+          "n_B_L2_corridor_540_110",
+          "n_B_L2_corridor_570_110",
+          "n_B_L2_corridor_600_110",
+          "n_gate_B14"
+        ],
+        "edgeIds": [
+          "e_n_B_L1_corridor_570_30__n_fac_fac_B_kiosks",
+          "e_n_B_L1_corridor_570_30__n_B_L1_checkpoint_570_60",
+          "e_n_B_L1_checkpoint_570_60__n_B_L1_checkpoint_570_76",
+          "e_n_B_L1_checkpoint_570_76__n_B_L1_checkpoint_570_80",
+          "e_n_B_L1_checkpoint_570_80__n_B_L1_checkpoint_570_94",
+          "e_n_B_L1_checkpoint_570_94__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_B_L1_junction_570_110",
+          "e_n_B_L1_corridor_560_110__n_B_L1_escalator_550_98",
+          "e_n_B_L1_escalator_550_98__n_B_L2_escalator_550_98",
+          "e_n_B_L2_corridor_540_110__n_B_L2_escalator_550_98",
+          "e_n_B_L2_corridor_540_110__n_B_L2_corridor_570_110",
+          "e_n_B_L2_corridor_570_110__n_B_L2_corridor_600_110",
+          "e_n_B_L2_corridor_600_110__n_gate_B14"
+        ],
+        "distanceM": 231.24,
+        "durationS": 211.79,
+        "floorIds": [
+          "L1",
+          "L2"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "landside",
+          "airside",
+          "airside_international"
+        ],
+        "checkpointIds": [
+          "cp_B_security",
+          "cp_B_passport"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "u_turn",
+          "straight",
+          "security",
+          "straight",
+          "passport",
+          "straight",
+          "turn_left",
+          "straight",
+          "slight_left",
+          "straight",
+          "escalator_up",
+          "straight",
+          "sharp_right",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_B14_to_gate_A5",
+      "from": {
+        "gateCode": "B14"
+      },
+      "to": {
+        "gateCode": "A5"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_B14",
+          "n_B_L2_corridor_600_110",
+          "n_B_L2_corridor_570_110",
+          "n_B_L2_corridor_540_110",
+          "n_B_L2_escalator_550_98",
+          "n_B_L1_escalator_550_98",
+          "n_B_L1_corridor_560_110",
+          "n_B_L1_corridor_530_110",
+          "n_B_L1_corridor_500_110",
+          "n_B_L1_corridor_470_110",
+          "n_B_L1_corridor_440_110",
+          "n_X_L1_corridor_404_101",
+          "n_X_L1_corridor_330_101",
+          "n_X_L1_checkpoint_316_101",
+          "n_X_L1_checkpoint_300_101",
+          "n_A_L1_corridor_290_110",
+          "n_A_L1_corridor_260_110",
+          "n_A_L1_corridor_230_110",
+          "n_A_L1_corridor_200_110",
+          "n_A_L1_corridor_170_110",
+          "n_A_L1_junction_150_110",
+          "n_A_L1_corridor_140_110",
+          "n_gate_A5"
+        ],
+        "edgeIds": [
+          "e_n_B_L2_corridor_600_110__n_gate_B14",
+          "e_n_B_L2_corridor_570_110__n_B_L2_corridor_600_110",
+          "e_n_B_L2_corridor_540_110__n_B_L2_corridor_570_110",
+          "e_n_B_L2_corridor_540_110__n_B_L2_escalator_550_98",
+          "e_n_B_L1_escalator_550_98__n_B_L2_escalator_550_98",
+          "e_n_B_L1_corridor_560_110__n_B_L1_escalator_550_98",
+          "e_n_B_L1_corridor_530_110__n_B_L1_corridor_560_110",
+          "e_n_B_L1_corridor_500_110__n_B_L1_corridor_530_110",
+          "e_n_B_L1_corridor_470_110__n_B_L1_corridor_500_110",
+          "e_n_B_L1_corridor_440_110__n_B_L1_corridor_470_110",
+          "e_n_X_L1_corridor_404_101__n_B_L1_corridor_440_110",
+          "e_n_X_L1_corridor_330_101__n_X_L1_corridor_404_101",
+          "e_n_X_L1_checkpoint_316_101__n_X_L1_corridor_330_101",
+          "e_n_X_L1_checkpoint_316_101__n_X_L1_checkpoint_300_101",
+          "e_n_A_L1_corridor_290_110__n_X_L1_checkpoint_300_101",
+          "e_n_A_L1_corridor_260_110__n_A_L1_corridor_290_110",
+          "e_n_A_L1_corridor_230_110__n_A_L1_corridor_260_110",
+          "e_n_A_L1_corridor_200_110__n_A_L1_corridor_230_110",
+          "e_n_A_L1_corridor_170_110__n_A_L1_corridor_200_110",
+          "e_n_A_L1_junction_150_110__n_A_L1_corridor_170_110",
+          "e_n_A_L1_corridor_140_110__n_A_L1_junction_150_110",
+          "e_n_A_L1_corridor_140_110__n_gate_A5"
+        ],
+        "distanceM": 583.8,
+        "durationS": 471.64,
+        "floorIds": [
+          "L2",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "airside_international",
+          "airside"
+        ],
+        "checkpointIds": [
+          "cp_skybridge_passport"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "turn_right",
+          "straight",
+          "sharp_left",
+          "straight",
+          "escalator_down",
+          "straight",
+          "sharp_left",
+          "straight",
+          "moving_walkway",
+          "straight",
+          "passport",
+          "straight",
+          "slight_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_A3_to_taxi_rank_A",
+      "from": {
+        "gateCode": "A3"
+      },
+      "to": {
+        "facilityId": "fac_A_taxi"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_A3",
+          "n_A_L1_corridor_80_110",
+          "n_A_L1_escalator_95_135",
+          "n_A_L0_escalator_95_135",
+          "n_A_L0_corridor_95_135",
+          "n_A_L0_corridor_125_135",
+          "n_A_L0_corridor_155_135",
+          "n_A_L0_junction_150_118",
+          "n_A_L0_corridor_150_90",
+          "n_A_L0_checkpoint_150_66",
+          "n_A_L0_checkpoint_150_54",
+          "n_A_L0_corridor_150_30",
+          "n_A_L0_entrance_150_0",
+          "n_A_L0_junction_150_-14",
+          "n_fac_fac_A_taxi"
+        ],
+        "edgeIds": [
+          "e_n_A_L1_corridor_80_110__n_gate_A3",
+          "e_n_A_L1_corridor_80_110__n_A_L1_escalator_95_135",
+          "e_n_A_L1_escalator_95_135__n_A_L0_escalator_95_135",
+          "e_n_A_L0_corridor_95_135__n_A_L0_escalator_95_135",
+          "e_n_A_L0_corridor_95_135__n_A_L0_corridor_125_135",
+          "e_n_A_L0_corridor_125_135__n_A_L0_corridor_155_135",
+          "e_n_A_L0_corridor_155_135__n_A_L0_junction_150_118",
+          "e_n_A_L0_junction_150_118__n_A_L0_corridor_150_90",
+          "e_n_A_L0_corridor_150_90__n_A_L0_checkpoint_150_66",
+          "e_n_A_L0_checkpoint_150_66__n_A_L0_checkpoint_150_54",
+          "e_n_A_L0_checkpoint_150_54__n_A_L0_corridor_150_30",
+          "e_n_A_L0_corridor_150_30__n_A_L0_entrance_150_0",
+          "e_n_A_L0_entrance_150_0__n_A_L0_junction_150_-14",
+          "e_n_A_L0_junction_150_-14__n_fac_fac_A_taxi"
+        ],
+        "distanceM": 319.87,
+        "durationS": 282.7,
+        "floorIds": [
+          "L1",
+          "L0"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "airside",
+          "arrivals",
+          "landside"
+        ],
+        "checkpointIds": [
+          "cp_A_customs"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "sharp_left",
+          "straight",
+          "escalator_down",
+          "straight",
+          "turn_right",
+          "straight",
+          "customs",
+          "straight",
+          "exit",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_B3_to_taxi_rank_B",
+      "from": {
+        "gateCode": "B3"
+      },
+      "to": {
+        "facilityId": "fac_B_taxi"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_B3",
+          "n_B_L1_corridor_500_110",
+          "n_B_L1_escalator_515_135",
+          "n_B_L0_escalator_515_135",
+          "n_B_L0_corridor_515_135",
+          "n_B_L0_corridor_545_135",
+          "n_B_L0_corridor_575_135",
+          "n_B_L0_checkpoint_570_126",
+          "n_B_L0_checkpoint_570_112",
+          "n_B_L0_corridor_570_90",
+          "n_B_L0_checkpoint_570_66",
+          "n_B_L0_checkpoint_570_54",
+          "n_B_L0_corridor_570_30",
+          "n_B_L0_entrance_570_0",
+          "n_B_L0_junction_570_-14",
+          "n_fac_fac_B_taxi"
+        ],
+        "edgeIds": [
+          "e_n_B_L1_corridor_500_110__n_gate_B3",
+          "e_n_B_L1_corridor_500_110__n_B_L1_escalator_515_135",
+          "e_n_B_L1_escalator_515_135__n_B_L0_escalator_515_135",
+          "e_n_B_L0_corridor_515_135__n_B_L0_escalator_515_135",
+          "e_n_B_L0_corridor_515_135__n_B_L0_corridor_545_135",
+          "e_n_B_L0_corridor_545_135__n_B_L0_corridor_575_135",
+          "e_n_B_L0_corridor_575_135__n_B_L0_checkpoint_570_126",
+          "e_n_B_L0_checkpoint_570_126__n_B_L0_checkpoint_570_112",
+          "e_n_B_L0_checkpoint_570_112__n_B_L0_corridor_570_90",
+          "e_n_B_L0_corridor_570_90__n_B_L0_checkpoint_570_66",
+          "e_n_B_L0_checkpoint_570_66__n_B_L0_checkpoint_570_54",
+          "e_n_B_L0_checkpoint_570_54__n_B_L0_corridor_570_30",
+          "e_n_B_L0_corridor_570_30__n_B_L0_entrance_570_0",
+          "e_n_B_L0_entrance_570_0__n_B_L0_junction_570_-14",
+          "e_n_B_L0_junction_570_-14__n_fac_fac_B_taxi"
+        ],
+        "distanceM": 320.45,
+        "durationS": 283.16,
+        "floorIds": [
+          "L1",
+          "L0"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "airside_international",
+          "arrivals_international",
+          "arrivals",
+          "landside"
+        ],
+        "checkpointIds": [
+          "cp_B_passport_arrivals",
+          "cp_B_customs"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "sharp_left",
+          "straight",
+          "escalator_down",
+          "straight",
+          "turn_right",
+          "straight",
+          "passport",
+          "straight",
+          "customs",
+          "straight",
+          "exit",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "gate_A3_to_checkin_A_01_12_via_arrivals",
+      "from": {
+        "gateCode": "A3"
+      },
+      "to": {
+        "facilityId": "fac_A_checkin_1"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_gate_A3",
+          "n_A_L1_corridor_80_110",
+          "n_A_L1_escalator_95_135",
+          "n_A_L0_escalator_95_135",
+          "n_A_L0_corridor_95_135",
+          "n_A_L0_corridor_125_135",
+          "n_A_L0_corridor_155_135",
+          "n_A_L0_junction_150_118",
+          "n_A_L0_corridor_150_90",
+          "n_A_L0_checkpoint_150_66",
+          "n_A_L0_checkpoint_150_54",
+          "n_A_L0_corridor_150_30",
+          "n_A_L0_corridor_100_30",
+          "n_A_L0_corridor_60_30",
+          "n_A_L0_escalator_60_48",
+          "n_A_L1_escalator_60_48",
+          "n_A_L1_corridor_60_30",
+          "n_fac_fac_A_checkin_1"
+        ],
+        "edgeIds": [
+          "e_n_A_L1_corridor_80_110__n_gate_A3",
+          "e_n_A_L1_corridor_80_110__n_A_L1_escalator_95_135",
+          "e_n_A_L1_escalator_95_135__n_A_L0_escalator_95_135",
+          "e_n_A_L0_corridor_95_135__n_A_L0_escalator_95_135",
+          "e_n_A_L0_corridor_95_135__n_A_L0_corridor_125_135",
+          "e_n_A_L0_corridor_125_135__n_A_L0_corridor_155_135",
+          "e_n_A_L0_corridor_155_135__n_A_L0_junction_150_118",
+          "e_n_A_L0_junction_150_118__n_A_L0_corridor_150_90",
+          "e_n_A_L0_corridor_150_90__n_A_L0_checkpoint_150_66",
+          "e_n_A_L0_checkpoint_150_66__n_A_L0_checkpoint_150_54",
+          "e_n_A_L0_checkpoint_150_54__n_A_L0_corridor_150_30",
+          "e_n_A_L0_corridor_100_30__n_A_L0_corridor_150_30",
+          "e_n_A_L0_corridor_60_30__n_A_L0_corridor_100_30",
+          "e_n_A_L0_corridor_60_30__n_A_L0_escalator_60_48",
+          "e_n_A_L0_escalator_60_48__n_A_L1_escalator_60_48",
+          "e_n_A_L1_corridor_60_30__n_A_L1_escalator_60_48",
+          "e_n_A_L1_corridor_60_30__n_fac_fac_A_checkin_1"
+        ],
+        "distanceM": 391.68,
+        "durationS": 366.94,
+        "floorIds": [
+          "L1",
+          "L0",
+          "L1"
+        ],
+        "floorChanges": 2,
+        "zones": [
+          "airside",
+          "arrivals",
+          "landside"
+        ],
+        "checkpointIds": [
+          "cp_A_customs"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "sharp_left",
+          "straight",
+          "escalator_down",
+          "straight",
+          "turn_right",
+          "straight",
+          "customs",
+          "straight",
+          "turn_right",
+          "straight",
+          "turn_right",
+          "straight",
+          "escalator_up",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "railway_station_to_gate_A1",
+      "from": {
+        "facilityId": "fac_station"
+      },
+      "to": {
+        "gateCode": "A1"
+      },
+      "options": {
+        "profile": "fastest"
+      },
+      "expected": {
+        "nodeIds": [
+          "n_fac_fac_station",
+          "n_X_L0_entrance_360_8",
+          "n_X_L0_corridor_360_20",
+          "n_X_L0_corridor_310_20",
+          "n_A_L0_corridor_280_30",
+          "n_A_L0_corridor_240_30",
+          "n_A_L0_stairs_240_48",
+          "n_A_L1_stairs_240_48",
+          "n_A_L1_corridor_240_30",
+          "n_A_L1_corridor_200_30",
+          "n_A_L1_corridor_150_30",
+          "n_A_L1_checkpoint_150_60",
+          "n_A_L1_checkpoint_150_76",
+          "n_A_L1_junction_150_110",
+          "n_A_L1_corridor_140_110",
+          "n_A_L1_corridor_110_110",
+          "n_A_L1_corridor_80_110",
+          "n_A_L1_corridor_50_110",
+          "n_A_L1_corridor_20_110",
+          "n_gate_A1"
+        ],
+        "edgeIds": [
+          "e_n_X_L0_entrance_360_8__n_fac_fac_station",
+          "e_n_X_L0_corridor_360_20__n_X_L0_entrance_360_8",
+          "e_n_X_L0_corridor_310_20__n_X_L0_corridor_360_20",
+          "e_n_A_L0_corridor_280_30__n_X_L0_corridor_310_20",
+          "e_n_A_L0_corridor_240_30__n_A_L0_corridor_280_30",
+          "e_n_A_L0_corridor_240_30__n_A_L0_stairs_240_48",
+          "e_n_A_L0_stairs_240_48__n_A_L1_stairs_240_48",
+          "e_n_A_L1_corridor_240_30__n_A_L1_stairs_240_48",
+          "e_n_A_L1_corridor_200_30__n_A_L1_corridor_240_30",
+          "e_n_A_L1_corridor_150_30__n_A_L1_corridor_200_30",
+          "e_n_A_L1_corridor_150_30__n_A_L1_checkpoint_150_60",
+          "e_n_A_L1_checkpoint_150_60__n_A_L1_checkpoint_150_76",
+          "e_n_A_L1_checkpoint_150_76__n_A_L1_junction_150_110",
+          "e_n_A_L1_corridor_140_110__n_A_L1_junction_150_110",
+          "e_n_A_L1_corridor_110_110__n_A_L1_corridor_140_110",
+          "e_n_A_L1_corridor_80_110__n_A_L1_corridor_110_110",
+          "e_n_A_L1_corridor_50_110__n_A_L1_corridor_80_110",
+          "e_n_A_L1_corridor_20_110__n_A_L1_corridor_50_110",
+          "e_n_A_L1_corridor_20_110__n_gate_A1"
+        ],
+        "distanceM": 533.62,
+        "durationS": 463.7,
+        "floorIds": [
+          "L0",
+          "L1"
+        ],
+        "floorChanges": 1,
+        "zones": [
+          "landside",
+          "airside"
+        ],
+        "checkpointIds": [
+          "cp_A_security"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "enter",
+          "straight",
+          "turn_right",
+          "straight",
+          "stairs_up",
+          "straight",
+          "turn_right",
+          "straight",
+          "turn_right",
+          "straight",
+          "security",
+          "straight",
+          "turn_left",
+          "straight",
+          "arrive"
+        ]
+      }
+    },
+    {
+      "name": "horizon_lounge_to_skyline_lounge_avoid_escalators",
+      "from": {
+        "facilityId": "fac_A_L2_lounge"
+      },
+      "to": {
+        "facilityId": "fac_B_L2_lounge"
+      },
+      "options": {
+        "profile": "fastest",
+        "avoidEscalators": true
+      },
+      "expected": {
+        "nodeIds": [
+          "n_fac_fac_A_L2_lounge",
+          "n_A_L2_corridor_90_110",
+          "n_A_L2_corridor_120_110",
+          "n_A_L2_stairs_135_92",
+          "n_A_L1_stairs_135_92",
+          "n_A_L1_corridor_140_110",
+          "n_A_L1_junction_150_110",
+          "n_A_L1_corridor_170_110",
+          "n_A_L1_corridor_200_110",
+          "n_A_L1_corridor_230_110",
+          "n_A_L1_corridor_260_110",
+          "n_A_L1_corridor_290_110",
+          "n_X_L1_checkpoint_300_101",
+          "n_X_L1_checkpoint_316_101",
+          "n_X_L1_corridor_330_101",
+          "n_X_L1_corridor_404_101",
+          "n_B_L1_corridor_440_110",
+          "n_B_L1_corridor_470_110",
+          "n_B_L1_corridor_500_110",
+          "n_B_L1_corridor_530_110",
+          "n_B_L1_stairs_520_98",
+          "n_B_L2_stairs_520_98",
+          "n_B_L2_corridor_510_110",
+          "n_B_L2_corridor_540_110",
+          "n_B_L2_corridor_570_110",
+          "n_fac_fac_B_L2_lounge"
+        ],
+        "edgeIds": [
+          "e_n_A_L2_corridor_90_110__n_fac_fac_A_L2_lounge",
+          "e_n_A_L2_corridor_90_110__n_A_L2_corridor_120_110",
+          "e_n_A_L2_corridor_120_110__n_A_L2_stairs_135_92",
+          "e_n_A_L1_stairs_135_92__n_A_L2_stairs_135_92",
+          "e_n_A_L1_corridor_140_110__n_A_L1_stairs_135_92",
+          "e_n_A_L1_corridor_140_110__n_A_L1_junction_150_110",
+          "e_n_A_L1_junction_150_110__n_A_L1_corridor_170_110",
+          "e_n_A_L1_corridor_170_110__n_A_L1_corridor_200_110",
+          "e_n_A_L1_corridor_200_110__n_A_L1_corridor_230_110",
+          "e_n_A_L1_corridor_230_110__n_A_L1_corridor_260_110",
+          "e_n_A_L1_corridor_260_110__n_A_L1_corridor_290_110",
+          "e_n_A_L1_corridor_290_110__n_X_L1_checkpoint_300_101",
+          "e_n_X_L1_checkpoint_300_101__n_X_L1_checkpoint_316_101",
+          "e_n_X_L1_checkpoint_316_101__n_X_L1_corridor_330_101",
+          "e_n_X_L1_corridor_330_101__n_X_L1_corridor_404_101",
+          "e_n_X_L1_corridor_404_101__n_B_L1_corridor_440_110",
+          "e_n_B_L1_corridor_440_110__n_B_L1_corridor_470_110",
+          "e_n_B_L1_corridor_470_110__n_B_L1_corridor_500_110",
+          "e_n_B_L1_corridor_500_110__n_B_L1_corridor_530_110",
+          "e_n_B_L1_corridor_530_110__n_B_L1_stairs_520_98",
+          "e_n_B_L1_stairs_520_98__n_B_L2_stairs_520_98",
+          "e_n_B_L2_corridor_510_110__n_B_L2_stairs_520_98",
+          "e_n_B_L2_corridor_510_110__n_B_L2_corridor_540_110",
+          "e_n_B_L2_corridor_540_110__n_B_L2_corridor_570_110",
+          "e_n_B_L2_corridor_570_110__n_fac_fac_B_L2_lounge"
+        ],
+        "distanceM": 608.02,
+        "durationS": 537.82,
+        "floorIds": [
+          "L2",
+          "L1",
+          "L2"
+        ],
+        "floorChanges": 2,
+        "zones": [
+          "airside",
+          "airside_international"
+        ],
+        "checkpointIds": [
+          "cp_skybridge_passport"
+        ],
+        "oneWay": true,
+        "instructionTypes": [
+          "depart",
+          "straight",
+          "turn_right",
+          "straight",
+          "slight_right",
+          "straight",
+          "stairs_down",
+          "straight",
+          "turn_right",
+          "straight",
+          "slight_right",
+          "straight",
+          "passport",
+          "straight",
+          "moving_walkway",
+          "straight",
+          "sharp_right",
+          "straight",
+          "stairs_up",
+          "straight",
+          "sharp_right",
+          "straight",
+          "arrive"
+        ]
+      }
+    }
+  ]
+}

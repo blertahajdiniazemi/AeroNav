@@ -1,0 +1,1528 @@
+{
+  "common": {
+    "appName": "AeroNav",
+    "slogan": "Navigo më zgjuar. Udhëto më mirë.",
+    "languageName": "Shqip",
+    "languages": {
+      "en": "English",
+      "sq": "Shqip",
+      "de": "Deutsch"
+    },
+    "selectLanguage": "Zgjidhni gjuhën",
+    "actions": {
+      "back": "Prapa",
+      "next": "Tjetra",
+      "skip": "Kalo",
+      "close": "Mbyll",
+      "save": "Ruaj",
+      "cancel": "Anulo",
+      "delete": "Fshi",
+      "confirm": "Konfirmo",
+      "search": "Kërko",
+      "clear": "Pastro",
+      "retry": "Provo përsëri",
+      "copy": "Kopjo",
+      "copied": "U kopjua",
+      "learnMore": "Mësoni më shumë",
+      "startNavigating": "Fillo navigimin",
+      "getStarted": "Fillo tani",
+      "continue": "Vazhdo",
+      "done": "U krye",
+      "edit": "Ndrysho",
+      "add": "Shto",
+      "remove": "Hiq",
+      "open": "Hap",
+      "openMap": "Hap hartën",
+      "download": "Shkarko",
+      "update": "Përditëso",
+      "publish": "Publiko",
+      "rollback": "Rikthe versionin",
+      "validate": "Valido",
+      "import": "Importo",
+      "export": "Eksporto",
+      "login": "Hyni",
+      "logout": "Dilni",
+      "register": "Krijo llogari",
+      "viewAll": "Shiko të gjitha",
+      "showMore": "Shfaq më shumë",
+      "showLess": "Shfaq më pak",
+      "tryDemo": "Provoni aeroportin demonstrues",
+      "reset": "Rivendos",
+      "apply": "Apliko",
+      "select": "Zgjidh",
+      "swap": "Ndërro pikën e nisjes me destinacionin",
+      "share": "Ndaj",
+      "report": "Raporto një problem"
+    },
+    "labels": {
+      "loading": "Duke u ngarkuar…",
+      "offline": "Jashtë linje",
+      "online": "Në linjë",
+      "demo": "Demo",
+      "fictional": "Fiktiv",
+      "new": "I ri",
+      "verified": "I verifikuar",
+      "unverified": "I paverifikuar",
+      "estimated": "I vlerësuar",
+      "live": "Në kohë reale",
+      "simulated": "I simuluar",
+      "unknown": "I panjohur",
+      "open": "Hapur",
+      "closed": "Mbyllur",
+      "free": "Falas",
+      "sponsored": "I sponsorizuar",
+      "optional": "Opsionale",
+      "required": "E detyrueshme",
+      "comingSoon": "Vjen në një fazë të mëvonshme",
+      "notAvailable": "Nuk ofrohet",
+      "yes": "Po",
+      "no": "Jo",
+      "meters": "{count, plural, one {# metër} other {# metra}}",
+      "metersShort": "{count} m",
+      "minutes": "{count, plural, one {# minutë} other {# minuta}}",
+      "minutesShort": "{count} min",
+      "approx": "afërsisht {value}",
+      "floorsChanged": "{count, plural, =0 {Pa ndryshim kati} one {# ndryshim kati} other {# ndryshime kati}}",
+      "terminal": "Terminali",
+      "terminalNamed": "Terminali {code}",
+      "floor": "Kati",
+      "gate": "Porta",
+      "gateNamed": "Porta {code}",
+      "level": "Kati {level}",
+      "lastUpdated": "Përditësuar së fundi {time}",
+      "source": "Burimi",
+      "dataSource": "Burimi i të dhënave",
+      "license": "Licenca",
+      "version": "Versioni",
+      "status": "Statusi",
+      "name": "Emri",
+      "category": "Kategoria",
+      "description": "Përshkrimi",
+      "count": "{count}"
+    },
+    "theme": {
+      "label": "Pamja",
+      "system": "Sistemi",
+      "light": "E ndritshme",
+      "dark": "E errët"
+    },
+    "madeWithOpenData": "Ndërtuar me teknologji me burim të hapur dhe të dhëna hartografike të ripërdorshme ligjërisht."
+  },
+  "nav": {
+    "tabs": {
+      "home": "Kryefaqja",
+      "map": "Harta",
+      "flights": "Fluturimet",
+      "favorites": "Të preferuarat",
+      "settings": "Cilësimet"
+    },
+    "openApp": "Hap aplikacionin",
+    "admin": "Administrimi",
+    "landing": "Rreth AeroNav",
+    "help": "Ndihma dhe mbështetja",
+    "privacy": "Politika e privatësisë",
+    "terms": "Kushtet e shërbimit",
+    "skipToContent": "Kalo te përmbajtja kryesore"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Navigim i zgjuar global në aeroporte",
+      "headline": "Mos humbisni më rrugën në aeroport.",
+      "description": "AeroNav ju udhëheq nga hyrja deri te porta juaj, nëpër terminale dhe kate, në gjuhën tuaj — një aplikacion i vetëm për aeroportet në të gjithë botën.",
+      "searchPlaceholder": "Kërkoni aeroportin, qytetin ose kodin IATA",
+      "cta": "Fillo navigimin",
+      "secondaryCta": "Eksploroni aeroportin demonstrues",
+      "previewCaption": "Pamje interaktive: aeroporti fiktiv demonstrues",
+      "noAccountNeeded": "Nuk kërkohet llogari. Funksionon në çdo smartphone."
+    },
+    "howItWorks": {
+      "title": "Si funksionon AeroNav",
+      "steps": {
+        "1": {
+          "title": "Zgjidhni aeroportin tuaj",
+          "text": "Kërkoni sipas emrit të aeroportit, qytetit, shtetit ose kodit IATA/ICAO. Mbulimi shfaqet në mënyrë transparente për çdo aeroport."
+        },
+        "2": {
+          "title": "Na tregoni ku jeni",
+          "text": "Zgjidhni portën, dyqanin ose pikën orientuese ku ndodheni në hartë — pa nevojë për GPS të brendshëm. Teknologjitë e verifikuara të pozicionimit shtohen aty ku ofrohen."
+        },
+        "3": {
+          "title": "Ndiqni udhëzimet hap pas hapi",
+          "text": "Një motor i vërtetë rrugëzimi llogarit një itinerar të vlefshëm ecjeje nëpër kate dhe terminale, duke respektuar kontrollin e sigurisë dhe të pasaportave."
+        }
+      }
+    },
+    "demo": {
+      "title": "Shiheni në veprim",
+      "text": "Provoni një itinerar të plotë nëpër disa kate në aeroportin fiktiv AeroNav International – DEMO. Çdo buton funksionon; asgjë nuk është vetëm pamje.",
+      "cta": "Hap demonstrimin"
+    },
+    "coverage": {
+      "title": "Aeroportet e mbështetura",
+      "text": "AeroNav rritet aeroport pas aeroporti. Ne publikojmë navigim të brendshëm vetëm pasi gjeometria e hartës, grafi i rrugëzimit dhe licencat e të dhënave janë verifikuar.",
+      "legendTitle": "Nivelet e mbulimit",
+      "viewAirport": "Shiko detajet e aeroportit"
+    },
+    "features": {
+      "title": "Veçoritë kryesore",
+      "items": {
+        "routing": {
+          "title": "Rrugëzim i brendshëm i bazuar në graf",
+          "text": "Rrugëzim A* mbi një graf navigimi të verifikuar. Itineraret nuk kalojnë kurrë nëpër mure, korridore të mbyllura ose kufij sigurie."
+        },
+        "floors": {
+          "title": "Shumë kate, shumë terminale",
+          "text": "Ashensorët, shkallët lëvizëse, shkallët dhe urat lidhëse modelohen shprehimisht, kështu që ndryshimet e katit janë pjesë e udhëzimeve tuaja."
+        },
+        "accessible": {
+          "title": "Rrugëzim i aksesueshëm",
+          "text": "Itinerare pa shkallë që përdorin vetëm ashensorë, ku aksesueshmëria e panjohur shënohet qartë në vend që të supozohet."
+        },
+        "offline": {
+          "title": "Harta jashtë linje",
+          "text": "Shkarkoni një aeroport para se të fluturoni. Kërkimi, rrugëzimi dhe udhëzimet funksionojnë pa lidhje interneti."
+        },
+        "flights": {
+          "title": "Asistencë për fluturimin dhe imbarkimin",
+          "text": "Lidhni fluturimin tuaj për të parë portën dhe për të marrë një vlerësim të ndershëm se kur të filloni të ecni."
+        },
+        "privacy": {
+          "title": "Privatësi që nga projektimi",
+          "text": "Navigimi funksionon pa llogari. Ne nuk i ndjekim kurrë pasagjerët vazhdimisht dhe nuk shesim të dhëna vendndodhjeje."
+        }
+      }
+    },
+    "multilingual": {
+      "title": "Tri gjuhë, në të njëjtin nivel",
+      "text": "Shqipja, anglishtja dhe gjermanishtja mbështeten plotësisht — ndërfaqja, udhëzimet, njoftimet dhe ndihma — dhe mund të ndërroni gjuhën në çdo moment pa humbur itinerarin."
+    },
+    "travelers": {
+      "title": "Përfitimet për udhëtarët",
+      "items": {
+        "1": "Gjeni portën, tualetet, sallat e pritjes dhe restorantet në sekonda.",
+        "2": "Dijeni sa zgjat ecja para se të niseni.",
+        "3": "Planifikoni lidhjet nëpër terminale duke marrë parasysh kontrollin e sigurisë dhe të pasaportave.",
+        "4": "Përdoreni në gjuhën tuaj, në çdo aeroport që mbulon AeroNav."
+      }
+    },
+    "accessibility": {
+      "title": "Aksesueshmëria",
+      "items": {
+        "1": "Rrugëzim i aksesueshëm për karrige me rrota dhe pa shkallë",
+        "2": "Tekst i madh, kontrast i lartë dhe lëvizje e reduktuar",
+        "3": "Ndërfaqe e përshtatshme për lexues ekrani dhe tastierë",
+        "4": "Informacioni nuk përcillet kurrë vetëm me ngjyrë"
+      }
+    },
+    "airports": {
+      "title": "Për aeroportet dhe linjat ajrore",
+      "text": "Licenconi AeroNav si aplikacion navigimi me etiketën tuaj, integroni API-n e rrugëzimit në kanalet tuaja ose na lejoni të hartëzojmë terminalet tuaja me të dhëna të licencuara siç duhet.",
+      "items": {
+        "1": "Navigim për pasagjerë me etiketën tuaj (white-label)",
+        "2": "API dhe SDK për navigim",
+        "3": "Shërbime hartëzimi të brendshëm dhe grafi rrugëzimi",
+        "4": "Njoftime për ndryshim porte dhe imbarkim"
+      }
+    },
+    "partners": {
+      "title": "Mundësi partneriteti",
+      "text": "Kërkojmë aeroporte, linja ajrore dhe platforma udhëtimi të interesuara për navigim të brendshëm të verifikuar. Na kontaktoni për të diskutuar projekte pilot dhe partneritete të dhënash.",
+      "cta": "Na kontaktoni"
+    },
+    "faq": {
+      "title": "Pyetjet më të shpeshta",
+      "items": {
+        "1": {
+          "q": "A përdor AeroNav GPS brenda terminalit?",
+          "a": "GPS nuk është i besueshëm brenda ndërtesave. Në këtë version ju zgjidhni pikën e nisjes manualisht (një portë, dyqan ose pikë orientuese). Pozicionimi me sensorë dhe infrastrukturë përgatitet për fazat e mëvonshme dhe do të tregojë gjithmonë saktësinë e tij."
+        },
+        "2": {
+          "q": "Cilat aeroporte ofrohen?",
+          "a": "Çdo aeroport tregon nivelin e tij të mbulimit. Vetëm aeroportet e shënuara „Plotësisht i hartëzuar dhe i verifikuar“ ofrojnë navigim të brendshëm. Të tjerët ofrojnë aktualisht informacion bazë ndërsa hulumtimi i hartëzimit vazhdon."
+        },
+        "3": {
+          "q": "Nga vijnë të dhënat e hartës?",
+          "a": "Nga burime të ripërdorshme ligjërisht si OpenStreetMap (me atribuim), të dhëna të hapura qeveritare dhe plane katesh të autorizuara nga aeroportet — kurrë të kopjuara nga ofrues hartash me të drejta të rezervuara."
+        },
+        "4": {
+          "q": "A më duhet llogari?",
+          "a": "Jo. Navigimi funksionon pa regjistrim. Një llogari opsionale shton vetëm sinkronizimin e të preferuarave dhe preferencave."
+        },
+        "5": {
+          "q": "A janë informacionet e fluturimit në kohë reale?",
+          "a": "Vetëm kur është konfiguruar një ofrues i të dhënave të fluturimeve. Përndryshe AeroNav i shënon qartë informacionet e fluturimit si të dhëna demonstruese të simuluara."
+        }
+      }
+    },
+    "contact": {
+      "title": "Kontakti",
+      "text": "Pyetje, partneritete ose korrigjime të dhënash — do të na pëlqente të dëgjonim nga ju.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "partnerships@example.com (konfigurohet në cilësime)"
+    },
+    "footer": {
+      "tagline": "Navigo më zgjuar. Udhëto më mirë.",
+      "osmAttribution": "Të dhënat hartografike nga kontribuesit e OpenStreetMap përdoren sipas ODbL aty ku tregohet.",
+      "noFakeData": "AeroNav nuk shfaq numra fiktivë klientësh, partneritete ose statistika mbulimi.",
+      "rights": "© {year} Projekti AeroNav"
+    }
+  },
+  "onboarding": {
+    "progress": "Hapi {current} nga {total}",
+    "language": {
+      "title": "Zgjidhni gjuhën tuaj",
+      "text": "Mund ta ndryshoni në çdo kohë — edhe gjatë navigimit."
+    },
+    "navigation": {
+      "title": "Navigim i brendshëm në aeroport",
+      "text": "Harta interaktive me shumë kate dhe udhëzime ecjeje hap pas hapi drejt portave, dyqaneve dhe shërbimeve — pa GPS të brendshëm."
+    },
+    "flights": {
+      "title": "Asistencë për fluturimin dhe imbarkimin",
+      "text": "Lidhni një fluturim për të parë portën tuaj dhe një vlerësim të ndershëm se kur të filloni të ecni. Të dhënat në kohë reale shënohen; po ashtu edhe të dhënat demo."
+    },
+    "permissions": {
+      "title": "Leje opsionale",
+      "text": "AeroNav funksionon pa asnjë leje. Mund t'i jepni më vonë, kur një veçori t'i kërkojë.",
+      "location": "Vendndodhja — vetëm për të sugjeruar aeroportet afër dhe për pozicionim në ambient të hapur",
+      "notifications": "Njoftimet — vetëm për fluturimet që zgjidhni të ndiqni",
+      "notNow": "Jo tani"
+    },
+    "start": {
+      "title": "Ku po shkoni?",
+      "text": "Zgjidhni një aeroport ose skanoni një kartë imbarkimi (skaneri vjen në një fazë të mëvonshme).",
+      "scan": "Skano kartën e imbarkimit",
+      "searchPlaceholder": "Kërko aeroportin"
+    },
+    "finish": "Fillo të përdorësh AeroNav"
+  },
+  "home": {
+    "welcome": {
+      "morning": "Mirëmëngjes",
+      "afternoon": "Mirëdita",
+      "evening": "Mirëmbrëma",
+      "generic": "Mirë se vini në AeroNav"
+    },
+    "subtitle": "Ku po shkoni?",
+    "searchPlaceholder": "Kërkoni aeroportin, qytetin, shtetin, kodin IATA ose ICAO",
+    "scanBoardingPass": "Skano kartën e imbarkimit",
+    "scanComingSoon": "Skaneri planifikohet për Fazën 4. Mund të vendosni një fluturim manualisht te Fluturimet.",
+    "sections": {
+      "currentAirport": "Aeroporti aktual",
+      "nearby": "Aeroportet afër",
+      "recent": "Të shikuara së fundi",
+      "popular": "Aeroportet e njohura",
+      "saved": "Aeroportet e ruajtura",
+      "downloaded": "Hartat e shkarkuara",
+      "shortcuts": "Navigim i shpejtë",
+      "upcomingFlight": "Fluturimi i ardhshëm",
+      "demo": "Aeroporti demonstrues"
+    },
+    "nearbyNeedsLocation": "Lejoni qasjen në vendndodhje për të parë aeroportet afër.",
+    "enableLocation": "Përdor vendndodhjen time",
+    "locationDenied": "Qasja në vendndodhje nuk ofrohet. Mund të kërkoni gjithsesi çdo aeroport.",
+    "noRecent": "Aeroportet që shikoni do të shfaqen këtu.",
+    "noSaved": "Ruani aeroporte për t'i gjetur shpejt.",
+    "noDownloads": "Nuk ka harta të shkarkuara ende.",
+    "shortcuts": {
+      "gates": "Gjej një portë",
+      "toilets": "Tualetet",
+      "restaurants": "Restorantet",
+      "lounges": "Sallat e pritjes",
+      "baggage": "Marrja e bagazheve",
+      "transport": "Transporti"
+    },
+    "noFlight": "Nuk ka fluturim të lidhur. Shtoni një te Fluturimet.",
+    "distanceAway": "{distance} km larg"
+  },
+  "airports": {
+    "title": "Aeroportet",
+    "selectAirport": "Zgjidhni aeroportin",
+    "searchAirport": "Kërko aeroportin",
+    "results": "{count, plural, =0 {Nuk u gjet asnjë aeroport} one {# aeroport} other {# aeroporte}}",
+    "noResults": "Asnjë aeroport nuk përputhet me „{query}“. Provoni një qytet, shtet ose kod IATA.",
+    "fictionalBadge": "Aeroport demo fiktiv",
+    "indoorNavigation": "Navigim i brendshëm",
+    "available": "Ofrohet",
+    "unavailable": "Nuk ofrohet ende",
+    "detail": {
+      "about": "Rreth këtij aeroporti",
+      "terminals": "Terminalet",
+      "timezone": "Zona kohore",
+      "localTime": "Ora lokale",
+      "website": "Faqja zyrtare",
+      "coverage": "Mbulimi",
+      "mapVersion": "Versioni i hartës",
+      "lastVerified": "Verifikuar së fundi",
+      "neverVerified": "Ende i paverifikuar",
+      "sources": "Burimet e të dhënave dhe licencat",
+      "noSources": "Për këtë aeroport nuk janë importuar ende të dhëna harte të brendshme.",
+      "licensingStatus": "Statusi i licencimit",
+      "operatingStatus": "Statusi operativ",
+      "openMap": "Hap hartën e brendshme",
+      "basicInfoNotice": "Ofrohet vetëm informacion bazë për aeroportin. Navigimi i brendshëm për këtë aeroport nuk është publikuar ende — hulumtimi i hartëzimit vazhdon.",
+      "fictionalNotice": "Ky aeroport është fiktiv. Ai demonstron sistemin e navigimit të AeroNav dhe nuk përfaqëson asnjë aeroport real.",
+      "saveAirport": "Ruaj aeroportin",
+      "unsaveAirport": "Hiq nga të ruajturat",
+      "downloadMap": "Shkarko hartën",
+      "deleteMap": "Fshi hartën e shkarkuar",
+      "downloaded": "E shkarkuar ({size})",
+      "offlineReady": "E disponueshme jashtë linje"
+    },
+    "operatingStatus": {
+      "operational": "Operativ",
+      "limited": "Operime të kufizuara",
+      "closed": "I mbyllur",
+      "unverified": "I paverifikuar",
+      "fictional": "Fiktiv"
+    },
+    "licensing": {
+      "cleared": "I miratuar për publikim",
+      "pending": "Shqyrtimi i licencës në pritje",
+      "blocked": "I bllokuar — licenca e pazgjidhur",
+      "not_applicable": "Pa të dhëna harte"
+    }
+  },
+  "coverage": {
+    "fully_mapped_verified": {
+      "label": "Plotësisht i hartëzuar dhe i verifikuar",
+      "description": "Harta e brendshme, grafi i rrugëzimit dhe licencat janë verifikuar. Navigimi ofrohet."
+    },
+    "partially_mapped": {
+      "label": "Pjesërisht i hartëzuar",
+      "description": "Disa zona janë hartëzuar. Itineraret mund të mos ofrohen kudo."
+    },
+    "basic_information": {
+      "label": "Informacion bazë",
+      "description": "Vetëm detaje të aeroportit. Ende pa navigim të brendshëm."
+    },
+    "mapping_in_progress": {
+      "label": "Hartëzimi në proces",
+      "description": "Të dhënat importohen dhe verifikohen. Ende i papublikuar."
+    },
+    "navigation_unavailable": {
+      "label": "Navigimi i brendshëm nuk ofrohet",
+      "description": "Për këtë aeroport nuk ka të dhëna harte të brendshme të ripërdorshme."
+    }
+  },
+  "map": {
+    "title": "Harta",
+    "searchPlaceholder": "Kërkoni porta, dyqane dhe shërbime",
+    "noMapTitle": "Harta e brendshme nuk ofrohet",
+    "noMapText": "Ky aeroport nuk ka ende hartë të brendshme të publikuar. Mund të shikoni informacionin bazë ose të provoni aeroportin demonstrues.",
+    "loadingMap": "Duke ngarkuar hartën e aeroportit…",
+    "controls": {
+      "zoomIn": "Zmadho",
+      "zoomOut": "Zvogëlo",
+      "recenter": "Përqendro hartën",
+      "resetBearing": "Rivendos orientimin",
+      "rotate": "Rrotullo hartën",
+      "layers": "Shtresat e hartës",
+      "floor": "Kati",
+      "terminal": "Terminali",
+      "fullscreen": "Navigim me ekran të plotë",
+      "exitFullscreen": "Dil nga ekrani i plotë",
+      "legend": "Legjenda",
+      "style": "Stili i hartës",
+      "labels": "Etiketat",
+      "showFacilities": "Shfaq shërbimet",
+      "showGates": "Shfaq portat",
+      "showZones": "Shfaq zonat e sigurisë",
+      "colorBlind": "Miqësore për daltonizëm"
+    },
+    "legend": {
+      "title": "Legjenda",
+      "landside": "Zona publike (para kontrollit të sigurisë)",
+      "airside": "Zona e nisjeve (pas kontrollit të sigurisë)",
+      "airside_international": "Zona ndërkombëtare (pas kontrollit të pasaportave)",
+      "arrivals": "Mbërritjet — marrja e bagazheve",
+      "arrivals_international": "Mbërritjet — para kontrollit të pasaportave",
+      "restricted": "Zonë e kufizuar (vetëm për stafin)",
+      "corridor": "Korridor i kalueshëm",
+      "room": "Dyqane dhe shërbime",
+      "checkpoint": "Pikë kontrolli",
+      "vertical": "Ashensor / shkallë lëvizëse / shkallë",
+      "route": "Itinerari juaj",
+      "start": "Pika e nisjes",
+      "destination": "Destinacioni",
+      "wall": "Mur"
+    },
+    "zones": {
+      "landside": "Zona publike",
+      "airside": "Zona e nisjeve",
+      "airside_international": "Zona ndërkombëtare",
+      "arrivals": "Mbërritjet",
+      "arrivals_international": "Mbërritjet ndërkombëtare",
+      "restricted": "E kufizuar",
+      "unknown": "Zonë e panjohur"
+    },
+    "panel": {
+      "from": "Nga",
+      "to": "Për në",
+      "selectStart": "Zgjidhni vendndodhjen tuaj aktuale",
+      "selectDestination": "Zgjidhni një destinacion",
+      "whereAreYou": "Ku ndodheni tani?",
+      "startHint": "Zgjidhni një portë, dyqan ose pikë orientuese afër jush. Në këtë version AeroNav nuk përdor pozicion të brendshëm në kohë reale.",
+      "destinationHint": "Zgjidhni një portë, dyqan ose shërbim.",
+      "walkingDistance": "Distanca e ecjes",
+      "walkingTime": "Koha e ecjes",
+      "estimatedArrival": "Mbërritja e parashikuar",
+      "startNavigation": "Fillo navigimin",
+      "endNavigation": "Përfundo navigimin",
+      "previewRoute": "Pamja e itinerarit",
+      "options": "Opsionet e itinerarit",
+      "profile": "Prioriteti",
+      "fastest": "Më i shpejti",
+      "shortest": "Më i shkurtri",
+      "accessible": "Itinerar i aksesueshëm",
+      "accessibleHint": "Pa shkallë: vetëm ashensorë, pa shkallë apo shkallë lëvizëse",
+      "avoidStairs": "Shmang shkallët",
+      "avoidEscalators": "Shmang shkallët lëvizëse",
+      "elevatorsOnly": "Vetëm ashensorë për ndryshimin e katit",
+      "walkingSpeed": "Shpejtësia e ecjes",
+      "instructions": "Udhëzime hap pas hapi",
+      "passesThrough": "Ky itinerar kalon nëpër",
+      "checkpointNote": "Kohët e përpunimit në pikat e kontrollit nuk përfshihen në kohën e ecjes.",
+      "estimateNote": "Koha e ecjes është një vlerësim bazuar në shpejtësinë tuaj të ecjes dhe distancën e itinerarit.",
+      "zonesNote": "Itinerari përdor: {zones}",
+      "floorsNote": "{count, plural, =0 {Qëndron në një kat} one {# ndryshim kati} other {# ndryshime kati}}",
+      "routeUnavailable": "Nuk u gjet asnjë itinerar i vlefshëm",
+      "routeUnavailableHint": "Destinacioni mund të mos jetë i arritshëm nga pika juaj e nisjes me opsionet e zgjedhura (për shembull, kontroll pasaportash njëkahësh ose mungesë lidhjeje pa shkallë). Provoni opsione të tjera ose një pikë tjetër nisjeje.",
+      "sameStartAndEnd": "Pika e nisjes dhe destinacioni janë i njëjti vend.",
+      "recalculated": "Itinerari u rillogarit",
+      "startKind": {
+        "manual": "Pozicioni u caktua manualisht",
+        "estimated": "Pozicioni i vlerësuar",
+        "detected": "Pozicioni i zbuluar"
+      },
+      "noLivePosition": "Pa pozicion të brendshëm në kohë reale — AeroNav nuk shfaq kurrë një vendndodhje GPS të simuluar.",
+      "confirmStep": "Kam arritur në këtë pikë",
+      "nextStep": "Tjetra",
+      "previousStep": "E mëparshmja",
+      "remaining": "Të mbetura",
+      "stepOf": "Hapi {current} nga {total}",
+      "arrived": "Keni mbërritur",
+      "arrivedText": "Keni arritur te {destination}.",
+      "openInstructions": "Shfaq udhëzimet",
+      "closeInstructions": "Fshih udhëzimet",
+      "setAsStart": "Cakto si pikë nisjeje",
+      "setAsDestination": "Navigo këtu",
+      "distanceFromStart": "{distance} nga pika juaj e nisjes",
+      "unknownAccessibility": "Aksesueshmëri e panjohur"
+    },
+    "search": {
+      "gates": "Portat",
+      "facilities": "Shërbimet dhe dyqanet",
+      "landmarks": "Pikat orientuese",
+      "noResults": "Asgjë nuk përputhet me „{query}“.",
+      "allTerminals": "Të gjitha terminalet",
+      "filters": {
+        "nearest": "Më afër meje",
+        "nearGate": "Afër portës sime",
+        "accessible": "Të aksesueshme",
+        "openNow": "Hapur tani",
+        "beforeSecurity": "Para kontrollit të sigurisë",
+        "afterSecurity": "Pas kontrollit të sigurisë"
+      },
+      "openNowUnknown": "Orari i paverifikuar"
+    },
+    "positioning": {
+      "title": "Pozicionimi",
+      "manual": "Zgjedhje manuale",
+      "manualText": "Zgjidhni në hartë ku ndodheni. Ky është i vetmi modalitet pozicionimi në këtë version.",
+      "gps": "GPS (vetëm në ambient të hapur)",
+      "gpsText": "GPS mund të përdoret jashtë për të zbuluar aeroportin. Nuk përdoret brenda ndërtesave.",
+      "qr": "Kodet QR të vendndodhjes",
+      "qrText": "Skanoni një kod të autorizuar AeroNav për vendndodhjen në aeroport (aty ku ofrohet).",
+      "accuracy": "Saktësia: {value}",
+      "accuracyUnknown": "Saktësi e panjohur"
+    }
+  },
+  "route": {
+    "instructions": {
+      "depart": "Filloni te {place}",
+      "straight": "Vazhdoni drejt për {distance}",
+      "straightTowards": "Vazhdoni drejt për {distance} në drejtim të: {target}",
+      "turnLeft": "Kthehuni majtas",
+      "turnRight": "Kthehuni djathtas",
+      "slightLeft": "Mbani anën e majtë",
+      "slightRight": "Mbani anën e djathtë",
+      "sharpLeft": "Kthehuni fort majtas",
+      "sharpRight": "Kthehuni fort djathtas",
+      "turnLeftAfter": "Kthehuni majtas pas pikës: {landmark}",
+      "turnRightAfter": "Kthehuni djathtas pas pikës: {landmark}",
+      "slightLeftAfter": "Mbani anën e majtë pas pikës: {landmark}",
+      "slightRightAfter": "Mbani anën e djathtë pas pikës: {landmark}",
+      "uTurn": "Kthehuni mbrapsht",
+      "towards": "Ecni në drejtim të: {target}",
+      "takeElevatorUp": "Merrni ashensorin lart deri te {floor}",
+      "takeElevatorDown": "Merrni ashensorin poshtë deri te {floor}",
+      "takeEscalatorUp": "Merrni shkallët lëvizëse lart deri te {floor}",
+      "takeEscalatorDown": "Merrni shkallët lëvizëse poshtë deri te {floor}",
+      "takeStairsUp": "Ngjituni shkallëve deri te {floor}",
+      "takeStairsDown": "Zbrisni shkallëve deri te {floor}",
+      "security": "Kaloni pikën e kontrollit: {name}",
+      "passport": "Kaloni pikën e kontrollit: {name}",
+      "customs": "Dilni përmes pikës: {name}",
+      "movingWalkway": "Përdorni shiritin lëvizës për {distance}",
+      "skybridge": "Kaloni urën lidhëse në drejtim të: {target}",
+      "enter": "Hyni në ndërtesë nga: {name}",
+      "exit": "Dilni nga ndërtesa përmes: {name}",
+      "arriveLeft": "{destination} ndodhet në të majtën tuaj",
+      "arriveRight": "{destination} ndodhet në të djathtën tuaj",
+      "arriveAhead": "{destination} ndodhet drejt përpara jush",
+      "arrive": "Keni mbërritur te {destination}"
+    },
+    "summary": {
+      "title": "Përmbledhja e itinerarit",
+      "distance": "Distanca",
+      "duration": "Koha e ecjes",
+      "checkpoints": "{count, plural, =0 {Pa pika kontrolli} one {# pikë kontrolli} other {# pika kontrolli}}",
+      "floorChange": "Ndryshim kati: {from} → {to}",
+      "estimatedNote": "Të gjitha kohët janë vlerësime. Kohët e përpunimit në pikat e kontrollit nuk përfshihen.",
+      "securityRequired": "Kërkohet kontrolli i sigurisë",
+      "passportRequired": "Kërkohet kontrolli i pasaportave",
+      "oneWay": "Një pjesë e këtij itinerari është njëkahëshe (nuk mund të ktheheni nga e njëjta rrugë)."
+    }
+  },
+  "facilities": {
+    "title": "Shërbimet e aeroportit",
+    "categories": {
+      "all": "Të gjitha",
+      "restaurant": "Restorantet",
+      "cafe": "Kafenetë",
+      "fast_food": "Ushqim i shpejtë",
+      "duty_free": "Blerje pa taksa (duty-free)",
+      "fashion": "Dyqane mode",
+      "electronics": "Dyqane elektronike",
+      "shop": "Dyqanet",
+      "pharmacy": "Farmacitë",
+      "toilets": "Tualetet",
+      "baby_care": "Dhomat për ndërrimin e bebeve",
+      "family": "Shërbime për familjet",
+      "prayer_room": "Dhomat e lutjeve",
+      "smoking_area": "Zonat për duhanpirës",
+      "lounge": "Sallat e pritjes",
+      "charging": "Stacionet e karikimit",
+      "atm": "Bankomatet",
+      "currency_exchange": "Këmbimi valutor",
+      "medical": "Ndihma mjekësore",
+      "information": "Sportelet e informacionit",
+      "taxi": "Shërbimet e taksive",
+      "train": "Shërbimet e trenit",
+      "bus": "Shërbimet e autobusëve",
+      "car_rental": "Makina me qira",
+      "parking": "Parkingu",
+      "check_in": "Sportelet e check-in",
+      "self_check_in": "Check-in vetëshërbyes",
+      "baggage_claim": "Marrja e bagazheve",
+      "baggage_services": "Shërbimet e bagazheve",
+      "gate": "Portat e imbarkimit",
+      "security": "Kontrolli i sigurisë",
+      "passport": "Kontrolli i pasaportave",
+      "customs": "Dogana",
+      "elevator": "Ashensorët",
+      "escalator": "Shkallët lëvizëse",
+      "stairs": "Shkallët",
+      "entrance": "Hyrjet dhe daljet"
+    },
+    "details": {
+      "openingHours": "Orari i punës",
+      "hoursUnknown": "Orari i punës i paverifikuar",
+      "contact": "Kontakti",
+      "website": "Faqja e internetit",
+      "distance": "Distanca",
+      "walkingTime": "Koha e ecjes",
+      "accessibility": "Aksesueshmëria",
+      "wheelchairYes": "I aksesueshëm për karrige me rrota",
+      "wheelchairNo": "Jo i aksesueshëm për karrige me rrota",
+      "wheelchairUnknown": "Aksesueshmëria për karrige me rrota e panjohur",
+      "zone": "Zona",
+      "source": "Burimi i të dhënave",
+      "lastVerified": "Verifikuar së fundi",
+      "notVerified": "Ende i paverifikuar",
+      "sponsoredNote": "Listim i sponsorizuar. Sponsorizimi nuk ndryshon kurrë itinerarin tuaj."
+    },
+    "reachability": {
+      "reachable": "I arritshëm nga pozicioni juaj",
+      "notReachable": "Nuk arrihet nga pozicioni juaj pa kaluar një pikë kontrolli njëkahëshe",
+      "unknown": "Arritshmëri e panjohur"
+    }
+  },
+  "flights": {
+    "title": "Fluturimet",
+    "subtitle": "Asistenti i fluturimit",
+    "intro": "Lidhni një fluturim për të parë portën e tij dhe për të marrë udhëzime imbarkimi. Të dhënat e fluturimit shënohen qartë si në kohë reale ose të simuluara.",
+    "manualEntry": "Vendos fluturimin manualisht",
+    "flightNumber": "Numri i fluturimit",
+    "flightNumberPlaceholder": "p.sh. AN 123",
+    "date": "Data",
+    "search": "Gjej fluturimin",
+    "scanner": {
+      "title": "Skaneri i kartës së imbarkimit",
+      "text": "Skanimi me kamerë dhe ngarkimi i imazhit planifikohen për Fazën 4. Vendosja manuale ofrohet tani."
+    },
+    "demoNotice": "Nuk është konfiguruar asnjë ofrues i të dhënave të fluturimeve. Informacioni i shfaqur është i dhënë demonstruese e simuluar dhe nuk duhet përdorur për vendime udhëtimi.",
+    "liveNotice": "Të dhëna në kohë reale nga {provider}. Kontrolloni gjithmonë ekranet e informacionit të fluturimeve në aeroport.",
+    "fields": {
+      "airline": "Linja ajrore",
+      "flight": "Fluturimi",
+      "from": "Nga",
+      "to": "Për në",
+      "scheduled": "Sipas orarit",
+      "estimated": "I vlerësuar",
+      "actual": "Aktual",
+      "status": "Statusi",
+      "terminal": "Terminali",
+      "gate": "Porta",
+      "boarding": "Imbarkimi",
+      "seat": "Ulësja",
+      "provider": "Ofruesi",
+      "lastUpdated": "Përditësuar së fundi"
+    },
+    "statuses": {
+      "scheduled": "Sipas orarit",
+      "boarding": "Në imbarkim",
+      "delayed": "Me vonesë",
+      "cancelled": "I anuluar",
+      "departed": "U nis",
+      "gate_changed": "Porta ka ndryshuar",
+      "unknown": "I panjohur"
+    },
+    "notFound": "Nuk u gjet asnjë fluturim për „{query}“. Kontrolloni numrin e fluturimit dhe datën.",
+    "unavailable": "Informacioni i fluturimit nuk ofrohet për momentin.",
+    "navigateToGate": "Navigo te porta {gate}",
+    "gateUnknown": "Porta nuk është caktuar ende.",
+    "gateNotOnMap": "Porta {gate} nuk ndodhet në hartën e publikuar të këtij aeroporti.",
+    "linkFlight": "Ndiq këtë fluturim",
+    "unlinkFlight": "Ndalo ndjekjen",
+    "linked": "Fluturimi u lidh",
+    "boardingAssistant": {
+      "title": "Kur duhet të nisem për te porta?",
+      "sufficient": "Kohë e mjaftueshme e vlerësuar",
+      "prepare": "Përgatituni të ecni drejt portës",
+      "goNow": "Nisuni drejt portës tani",
+      "message": "Imbarkimi fillon pas {minutes, plural, one {# minute} other {# minutash}}. Porta juaj është afërsisht {walk, plural, one {# minutë} other {# minuta}} larg. Planifikoni kohë shtesë për vonesa të papritura.",
+      "buffer": "Kohë sigurie: {minutes} min",
+      "needsRoute": "Caktoni vendndodhjen tuaj aktuale në hartë për të vlerësuar ecjen deri te porta.",
+      "disclaimer": "AeroNav nuk mund të garantojë që do ta arrini fluturimin. Oraret e planifikuara, informacioni në kohë reale dhe vlerësimet shfaqen veçmas."
+    },
+    "gateChange": {
+      "title": "Porta ka ndryshuar",
+      "text": "Porta e mëparshme: {previous}. Porta e re: {next}.",
+      "newTime": "Koha e re e ecjes: {time}",
+      "navigate": "Navigo te porta e re"
+    },
+    "connection": {
+      "title": "Asistenti i fluturimeve lidhëse",
+      "text": "Vendosni detajet e mbërritjes dhe nisjes për të vlerësuar itinerarin e transferimit.",
+      "arrivalGate": "Porta e mbërritjes",
+      "departureGate": "Porta e nisjes",
+      "connectionTime": "Koha e lidhjes (minuta)",
+      "estimate": "Vlerëso transferimin",
+      "unknown": "Nuk mund të bëhet një vlerësim i besueshëm i lidhjes, sepse procedura e transferimit ose një portë është e panjohur.",
+      "result": "Transferimi i vlerësuar: {time} ecje, {checkpoints}."
+    }
+  },
+  "favorites": {
+    "title": "Të preferuarat",
+    "airports": "Aeroportet e ruajtura",
+    "places": "Vendet e ruajtura",
+    "trips": "Udhëtimet e ruajtura",
+    "emptyAirports": "Nuk keni ruajtur ende asnjë aeroport.",
+    "emptyPlaces": "Ruani porta dhe shërbime nga harta për t'i gjetur më shpejt.",
+    "savedLocally": "Të preferuarat ruhen në këtë pajisje. Krijoni një llogari opsionale për t'i sinkronizuar."
+  },
+  "settings": {
+    "title": "Cilësimet",
+    "language": "Gjuha",
+    "languageHint": "Ndryshimi i gjuhës nuk ndërpret kurrë një itinerar aktiv.",
+    "appearance": "Pamja",
+    "accessibility": {
+      "title": "Aksesueshmëria",
+      "largeText": "Tekst i madh",
+      "highContrast": "Kontrast i lartë",
+      "reducedMotion": "Redukto lëvizjen",
+      "colorBlind": "Hartë miqësore për daltonizëm",
+      "voice": "Udhëzime me zë",
+      "voiceUnavailable": "Dalja me zë nuk ofrohet në këtë shfletues për gjuhën e zgjedhur.",
+      "screenReaderHint": "Të gjitha kontrollet kanë etiketa tekstuale për lexuesit e ekranit."
+    },
+    "navigation": {
+      "title": "Preferencat e navigimit",
+      "walkingSpeed": "Shpejtësia e ecjes",
+      "speeds": {
+        "slow": "E qetë (1,0 m/s)",
+        "normal": "Normale (1,25 m/s)",
+        "fast": "E shpejtë (1,5 m/s)"
+      },
+      "defaultAccessible": "Prefero itinerare të aksesueshme",
+      "avoidStairs": "Shmang shkallët",
+      "avoidEscalators": "Shmang shkallët lëvizëse",
+      "safetyBuffer": "Kohë sigurie për imbarkimin (minuta)"
+    },
+    "offline": {
+      "title": "Hartat jashtë linje",
+      "text": "Hartat e shkarkuara ju lejojnë të kërkoni, të llogaritni itinerare dhe të lexoni udhëzime pa lidhje interneti.",
+      "download": "Shkarko",
+      "delete": "Fshi",
+      "size": "Madhësia",
+      "version": "Versioni",
+      "downloadedAt": "Shkarkuar",
+      "updateAvailable": "Përditësim i disponueshëm",
+      "none": "Nuk ka harta të shkarkuara.",
+      "outdated": "Kjo paketë harte mund të jetë e vjetëruar.",
+      "storageNote": "Hartat ruhen në këtë shfletues. Fshirja e të dhënave të faqes i heq ato."
+    },
+    "notifications": {
+      "title": "Njoftimet",
+      "text": "Opsionale, vetëm për fluturimet që ndiqni.",
+      "gateChanges": "Ndryshime të portës dhe terminalit",
+      "boarding": "Fillimi i imbarkimit",
+      "delays": "Vonesa dhe anulime",
+      "walkReminder": "Koha e sugjeruar për të shkuar te porta",
+      "permissionNeeded": "Kërkohet leja e shfletuesit për njoftime."
+    },
+    "privacy": {
+      "title": "Privatësia",
+      "analytics": "Ndaj statistika anonime të përdorimit",
+      "analyticsHint": "Vetëm numra të përgjithshëm (për shembull sa shpesh llogariten itineraret). Kurrë identiteti juaj ose vendndodhja e vazhdueshme.",
+      "clearData": "Fshi të dhënat e aplikacionit në këtë pajisje",
+      "clearDataConfirm": "Kjo heq të preferuarat, hartat e shkarkuara dhe preferencat e ruajtura në këtë shfletues.",
+      "policy": "Lexoni politikën e privatësisë"
+    },
+    "account": {
+      "title": "Llogaria",
+      "text": "Opsionale. Krijoni një llogari për të sinkronizuar të preferuarat, udhëtimet dhe preferencat ndërmjet pajisjeve.",
+      "guest": "Po e përdorni AeroNav si vizitor.",
+      "deleteAccount": "Fshi llogarinë"
+    },
+    "about": {
+      "title": "Rreth",
+      "version": "Versioni {version}",
+      "dataSources": "Burimet e të dhënave dhe atribuimi",
+      "osm": "Aty ku përdoren të dhëna OpenStreetMap: © kontribuesit e OpenStreetMap, ODbL.",
+      "help": "Ndihma dhe mbështetja",
+      "privacy": "Politika e privatësisë",
+      "terms": "Kushtet e shërbimit",
+      "admin": "Paneli i administrimit"
+    }
+  },
+  "help": {
+    "title": "Ndihma dhe mbështetja",
+    "intro": "Përgjigje për pyetjet e zakonshme rreth përdorimit të AeroNav.",
+    "topics": {
+      "start": {
+        "title": "Si e caktoj pikën e nisjes?",
+        "text": "Hapni hartën e aeroportit dhe prekni „Zgjidhni vendndodhjen tuaj aktuale“, pastaj zgjidhni portën, dyqanin ose pikën orientuese më afër jush. Mund të prekni edhe një vend në hartë dhe të zgjidhni „Cakto si pikë nisjeje“."
+      },
+      "route": {
+        "title": "Si llogariten itineraret?",
+        "text": "AeroNav përdor një graf rrugëzimi me korridore të kalueshme, dyer, ashensorë, shkallë lëvizëse, shkallë dhe pika kontrolli. Algoritmi A* gjen rrugën më të shpejtë ose më të shkurtër të vlefshme. Itineraret nuk kalojnë kurrë nëpër mure, zona të mbyllura ose kufij sigurie."
+      },
+      "accessible": {
+        "title": "Si funksionojnë itineraret e aksesueshme?",
+        "text": "Itineraret e aksesueshme përdorin vetëm lidhje pa shkallë (ashensorë, rampa, korridore në nivel). Aty ku informacioni për aksesueshmërinë është i panjohur, AeroNav e thotë këtë në vend që të supozojë."
+      },
+      "language": {
+        "title": "A mund të ndryshoj gjuhën gjatë navigimit?",
+        "text": "Po. Përdorni përzgjedhësin e gjuhës në çdo kohë. Itinerari, pika e nisjes dhe informacioni i fluturimit ruhen."
+      },
+      "offline": {
+        "title": "A funksionon jashtë linje?",
+        "text": "Shkarkoni një hartë aeroporti te Cilësimet → Hartat jashtë linje. Kërkimi, rrugëzimi dhe udhëzimet funksionojnë pastaj pa lidhje interneti. Informacioni i fluturimeve në kohë reale shënohet si i padisponueshëm kur jeni jashtë linje."
+      },
+      "flights": {
+        "title": "A është informacioni i fluturimit në kohë reale?",
+        "text": "Vetëm kur operatori ka konfiguruar një ofrues të të dhënave të fluturimeve. Përndryshe të dhënat e fluturimit shënohen si të dhëna demonstruese të simuluara."
+      },
+      "report": {
+        "title": "Gjeta një gabim në hartë",
+        "text": "Përdorni „Raporto një problem“ te çdo portë ose shërbim. Raportet shqyrtohen nga një moderator para se harta të përditësohet; asgjë nuk publikohet automatikisht."
+      }
+    },
+    "contact": "Kontakto mbështetjen",
+    "reportProblem": "Raporto një problem në hartë"
+  },
+  "community": {
+    "title": "Raporto një problem",
+    "intro": "Ndihmoni që harta të mbetet e saktë. Raportet shqyrtohen para publikimit.",
+    "types": {
+      "wrong_gate_location": "Vendndodhje e pasaktë e portës",
+      "outdated_floor_plan": "Plan kati i vjetëruar",
+      "closed_facility": "Dyqan ose shërbim i mbyllur",
+      "new_facility": "Shërbim i ri",
+      "wrong_directions": "Udhëzime të pasakta",
+      "closed_corridor": "Korridor i mbyllur",
+      "accessibility_issue": "Problem aksesueshmërie",
+      "wrong_hours": "Orar i pasaktë",
+      "other": "Tjetër"
+    },
+    "describe": "Përshkruani problemin",
+    "submit": "Dërgo raportin",
+    "submitted": "Faleminderit. Raporti juaj hyri në radhën e moderimit.",
+    "failed": "Raporti nuk mund të dërgohej. Provoni përsëri më vonë."
+  },
+  "legal": {
+    "privacy": {
+      "title": "Politika e privatësisë",
+      "updated": "Përditësuar së fundi: {date}",
+      "sections": {
+        "1": {
+          "title": "Çfarë përpunon AeroNav",
+          "text": "AeroNav është projektuar të funksionojë pa të dhëna personale. Navigimi, kërkimi i aeroporteve dhe hartat jashtë linje funksionojnë pa llogari. Preferencat, të preferuarat dhe hartat e shkarkuara ruhen në pajisjen tuaj."
+        },
+        "2": {
+          "title": "Vendndodhja",
+          "text": "Qasja në vendndodhje është opsionale dhe përdoret vetëm kur e lejoni, për të sugjeruar aeroportet afër dhe për pozicionim në ambient të hapur. AeroNav nuk ju ndjek kurrë vazhdimisht dhe nuk shfaq kurrë një pozicion të simuluar në kohë reale."
+        },
+        "3": {
+          "title": "Të dhënat e fluturimit dhe kartës së imbarkimit",
+          "text": "Kartat e imbarkimit përpunohen lokalisht në pajisjen tuaj. Emrat e pasagjerëve dhe referencat e rezervimit nuk ruhen, përveçse kur ruani shprehimisht një udhëtim në një llogari opsionale."
+        },
+        "4": {
+          "title": "Llogaria opsionale",
+          "text": "Nëse krijoni një llogari, ruajmë adresën tuaj të emailit, fjalëkalimin e koduar (hash) dhe preferencat që zgjidhni të sinkronizoni. Mund ta fshini llogarinë dhe të gjitha të dhënat e lidhura në çdo kohë."
+        },
+        "5": {
+          "title": "Analitika",
+          "text": "Nëse aktivizohet, AeroNav mbledh metrika të përgjithshme që ruajnë privatësinë (për shembull numrin e llogaritjeve të itinerareve për aeroport). Nuk mblidhen dhe nuk shiten të dhëna të identifikueshme për lëvizjet e pasagjerëve."
+        },
+        "6": {
+          "title": "Të drejtat tuaja",
+          "text": "Mund të qaseni, të korrigjoni dhe të fshini të dhënat tuaja. Kontaktoni operatorin duke përdorur detajet në seksionin e ndihmës."
+        }
+      }
+    },
+    "terms": {
+      "title": "Kushtet e shërbimit",
+      "updated": "Përditësuar së fundi: {date}",
+      "sections": {
+        "1": {
+          "title": "Shërbimi",
+          "text": "AeroNav ofron informacion navigimi në aeroporte bazuar në të dhëna hartografike të verifikuara. Mbulimi ndryshon ndërmjet aeroporteve dhe shfaqet në mënyrë transparente."
+        },
+        "2": {
+          "title": "Pa garanci për rezultatet e udhëtimit",
+          "text": "Kohët e ecjes, vlerësimet e imbarkimit dhe informacioni i fluturimit janë vlerësime ose të dhëna të palëve të treta. AeroNav nuk garanton që do të arrini te porta ose fluturimi në kohë. Ndiqni gjithmonë sinjalistikën dhe njoftimet zyrtare të aeroportit."
+        },
+        "3": {
+          "title": "Informacioni i fluturimit",
+          "text": "Informacioni i fluturimeve në kohë reale ofrohet nga ofrues të palëve të treta aty ku është konfiguruar. Të dhënat demonstruese të simuluara shënohen gjithmonë dhe nuk duhen përdorur për vendime udhëtimi."
+        },
+        "4": {
+          "title": "Të dhënat hartografike dhe atribuimi",
+          "text": "Të dhënat hartografike vijnë nga burime të licencuara dhe të hapura. Aty ku përdoren të dhëna OpenStreetMap, ato janë © kontribuesit e OpenStreetMap dhe licencohen sipas ODbL. Aeroporti demonstrues është fiktiv."
+        },
+        "5": {
+          "title": "Përdorimi i pranueshëm",
+          "text": "Nuk lejohet përpjekja për të hyrë në zona të kufizuara të aeroportit ose keqpërdorimi i shërbimit. Korrigjimet e komunitetit duhet të jenë të vërteta dhe mund të moderohen."
+        },
+        "6": {
+          "title": "Ndryshimet",
+          "text": "Këto kushte mund të ndryshojnë me zhvillimin e shërbimit. Ndryshimet thelbësore do të njoftohen në aplikacion."
+        }
+      }
+    }
+  },
+  "errors": {
+    "generic": "Ndodhi një gabim. Provoni përsëri.",
+    "network": "Lidhja me internetin u humb. Hartat e shkarkuara dhe rrugëzimi vazhdojnë të funksionojnë jashtë linje.",
+    "mapUnavailable": "Harta e aeroportit nuk ofrohet.",
+    "mapUnavailableHint": "Provoni aeroportin demonstrues ose kthehuni më vonë.",
+    "gateNotFound": "Porta nuk u gjet.",
+    "gateNotFoundHint": "Kontrolloni kodin e portës në kartën e imbarkimit ose në ekranet e aeroportit.",
+    "noRoute": "Nuk ofrohet asnjë itinerar i vlefshëm.",
+    "noRouteHint": "Provoni opsione të tjera itinerari ose një pikë tjetër nisjeje.",
+    "locationDenied": "Leja për vendndodhjen u refuzua.",
+    "locationDeniedHint": "Mund të zgjidhni pikën e nisjes manualisht në hartë.",
+    "positionUnknown": "Pozicioni i brendshëm i panjohur.",
+    "positionUnknownHint": "Zgjidhni manualisht portën, dyqanin ose pikën orientuese ku ndodheni.",
+    "flightUnavailable": "Informacioni i fluturimit nuk ofrohet.",
+    "flightUnavailableHint": "Kontrolloni ekranet e informacionit të fluturimeve në aeroport.",
+    "boardingPassUnreadable": "Karta e imbarkimit nuk mund të lexohej.",
+    "boardingPassUnreadableHint": "Provoni përsëri me ndriçim më të mirë ose vendosni fluturimin manualisht.",
+    "packageExpired": "Kjo paketë harte jashtë linje është e vjetëruar.",
+    "packageExpiredHint": "Lidhuni me internetin për të shkarkuar versionin më të ri.",
+    "elevatorUnavailable": "Një ashensor në këtë itinerar është raportuar si i padisponueshëm.",
+    "elevatorUnavailableHint": "Po llogaritet një itinerar alternativ.",
+    "securityUnknown": "Kërkesat e sigurisë për këtë lidhje janë të panjohura.",
+    "securityUnknownHint": "Ndiqni sinjalistikën e aeroportit. AeroNav nuk supozon që zonat janë të lidhura.",
+    "invalidGeometry": "Gjeometria e importuar është e pavlefshme.",
+    "invalidGeometryHint": "Kontrolloni raportin e validimit për detaje.",
+    "offlineFlights": "Informacioni i fluturimeve në kohë reale nuk ofrohet jashtë linje dhe mund të jetë i vjetëruar.",
+    "notFound": "Faqja nuk u gjet.",
+    "unauthorized": "Nuk keni leje për të parë këtë faqe."
+  },
+  "pwa": {
+    "install": "Instalo AeroNav",
+    "installHint": "Shtoni AeroNav në ekranin kryesor për qasje të shpejtë dhe përdorim jashtë linje.",
+    "offlineReady": "AeroNav është gati të funksionojë jashtë linje.",
+    "updateAvailable": "Një version i ri është i disponueshëm.",
+    "reload": "Ringarko"
+  },
+  "a11y": {
+    "mainNavigation": "Navigimi kryesor",
+    "languageSelector": "Përzgjedhësi i gjuhës",
+    "mapRegion": "Harta interaktive e aeroportit",
+    "floorSelector": "Përzgjedhësi i katit",
+    "routePanel": "Paneli i itinerarit",
+    "expandPanel": "Zgjero panelin",
+    "collapsePanel": "Mbyll panelin",
+    "currentFloor": "Kati aktual: {floor}",
+    "selectedTerminal": "Terminali i zgjedhur: {terminal}",
+    "loading": "Duke u ngarkuar",
+    "closeDialog": "Mbyll dialogun",
+    "menu": "Menyja",
+    "stepList": "Hapat e itinerarit"
+  },
+  "admin": {
+    "title": "Administrimi i AeroNav",
+    "subtitle": "Platforma globale e hartëzimit të aeroporteve",
+    "demoModeBanner": "Modaliteti demo: kjo pamje funksionon pa server. Ndryshimet ruhen vetëm në këtë shfletues.",
+    "nav": {
+      "overview": "Përmbledhje",
+      "airports": "Aeroportet",
+      "editor": "Redaktori i hartës",
+      "imports": "Importet e të dhënave",
+      "sources": "Burimet dhe licencat",
+      "validation": "Validimi",
+      "versions": "Versionet e hartës",
+      "research": "Hulumtimi i hartëzimit",
+      "community": "Raportet e komunitetit",
+      "flights": "Integrimet e fluturimeve",
+      "analytics": "Analitika",
+      "partners": "Partnerët",
+      "users": "Përdoruesit dhe rolet",
+      "backToApp": "Kthehu te aplikacioni për pasagjerë"
+    },
+    "overview": {
+      "title": "Përmbledhje",
+      "airports": "Aeroporte në regjistër",
+      "mapped": "Harta të brendshme të publikuara",
+      "pendingLicences": "Licenca në pritje të shqyrtimit",
+      "openReports": "Raporte të hapura të komunitetit",
+      "demoDataNote": "Shifrat e shënuara „demo“ vijnë nga të dhëna demonstruese, jo nga përdorimi real.",
+      "demoAirportHint": "E vetmja hartë e brendshme e publikuar është aeroporti fiktiv demonstrues. Aeroportet reale shfaqen me informacion bazë derisa një hartë e licencuar të importohet, validohet dhe publikohet.",
+      "noActivity": "Ende nuk ka aktivitet të regjistruar.",
+      "quickActions": "Veprime të shpejta",
+      "recentAudit": "Aktiviteti i fundit"
+    },
+    "roles": {
+      "super_admin": "Super administrator",
+      "gis_admin": "Administrator GIS",
+      "data_reviewer": "Shqyrtues i të dhënave",
+      "airport_partner": "Partner aeroporti",
+      "commercial_partner": "Partner komercial",
+      "passenger": "Pasagjer"
+    },
+    "airports": {
+      "title": "Menaxhimi i aeroporteve",
+      "create": "Krijo aeroport",
+      "edit": "Ndrysho aeroportin",
+      "fields": {
+        "iata": "Kodi IATA",
+        "icao": "Kodi ICAO",
+        "name": "Emri zyrtar",
+        "localName": "Emri lokal",
+        "city": "Qyteti",
+        "country": "Shteti",
+        "countryCode": "Kodi i shtetit",
+        "latitude": "Gjerësia gjeografike",
+        "longitude": "Gjatësia gjeografike",
+        "timezone": "Zona kohore",
+        "website": "Faqja e internetit",
+        "mappingStatus": "Statusi i hartëzimit",
+        "fictional": "Aeroport fiktiv"
+      },
+      "saved": "Aeroporti u ruajt.",
+      "terminals": "Terminalet",
+      "floors": "Katet",
+      "gates": "Portat",
+      "facilities": "Shërbimet",
+      "addTerminal": "Shto terminal",
+      "addFloor": "Shto kat",
+      "addGate": "Shto portë",
+      "addFacility": "Shto shërbim",
+      "noMapData": "Për këtë aeroport nuk ekziston ende një paketë harte. Importoni gjeometri ose vizatojeni në redaktorin e hartës.",
+      "intro": "Regjistri i aeroporteve të njohura nga AeroNav. Navigimi i brendshëm ofrohet vetëm aty ku është publikuar një paketë harte.",
+      "noAirports": "Asnjë aeroport nuk përputhet.",
+      "navigationOn": "Navigimi i disponueshëm",
+      "mapPackage": "Paketa e hartës",
+      "fictionalNotice": "Aeroportet fiktive etiketohen gjithmonë si të tilla dhe nuk publikohen kurrë nën emrin e një aeroporti real.",
+      "terminalCode": "Kodi i terminalit",
+      "gatesHint": "Portat krijohen në redaktuesin e hartës: zgjidh një nyje rrugëzimi dhe shto një kod porte.",
+      "facilitiesHint": "Shërbimet krijohen në redaktuesin e hartës: zgjidh një nyje rrugëzimi dhe shto një shërbim."
+    },
+    "editor": {
+      "title": "Redaktori i hartës së brendshme",
+      "tools": {
+        "select": "Zgjidh",
+        "move": "Lëviz",
+        "polygon": "Vizato poligon",
+        "line": "Vizato vijë",
+        "point": "Shto pikë",
+        "editGeometry": "Ndrysho gjeometrinë",
+        "snap": "Lidh me gjeometrinë",
+        "measure": "Mat distancën",
+        "undo": "Zhbëj",
+        "redo": "Ribëj",
+        "delete": "Fshi",
+        "addNode": "Shto nyje rrugëzimi",
+        "connectNodes": "Lidh nyjet",
+        "splitCorridor": "Ndaj korridorin",
+        "merge": "Bashko gjeometrinë",
+        "duplicateFloor": "Dyfisho katin",
+        "validate": "Valido hartën"
+      },
+      "layers": {
+        "nodes": "Nyjet e rrugëzimit",
+        "edges": "Lidhjet e rrugëzimit",
+        "walls": "Muret",
+        "corridors": "Korridoret",
+        "zones": "Zonat e sigurisë",
+        "rooms": "Dhomat",
+        "gates": "Portat",
+        "facilities": "Shërbimet",
+        "title": "Shtresat"
+      },
+      "nodeProperties": "Vetitë e nyjes",
+      "edgeProperties": "Vetitë e lidhjes",
+      "featureProperties": "Vetitë e elementit",
+      "nodeType": "Lloji i nyjes",
+      "edgeType": "Lloji i lidhjes",
+      "direction": "Drejtimi",
+      "both": "Të dyja drejtimet",
+      "oneway": "Njëkahësh",
+      "accessible": "I aksesueshëm për karrige me rrota",
+      "statusOpen": "Hapur",
+      "statusClosed": "Mbyllur",
+      "zone": "Zona e sigurisë",
+      "distance": "Distanca (m)",
+      "duration": "Kohëzgjatja (s)",
+      "testRoute": "Testo itinerarin",
+      "selectTwoNodes": "Zgjidhni dy nyje për t'i lidhur.",
+      "connected": "Nyjet u lidhën.",
+      "nothingSelected": "Asgjë e zgjedhur.",
+      "unsaved": "Ndryshime të paruajtura",
+      "saveDraft": "Ruaj draftin",
+      "intro": "Zgjidh një aeroport për të redaktuar draftin e paketës së hartës.",
+      "autoConnect": "Lidh automatikisht nyjet e reja",
+      "autoConnectHint": "Çdo nyje e re lidhet me nyjen e zgjedhur më parë në të njëjtin kat.",
+      "clickToDelete": "Kliko një nyje ose lidhje për ta fshirë.",
+      "clickToMove": "Zgjidh një nyje, pastaj kliko në hartë për ta zhvendosur aty.",
+      "clickToPlace": "Kliko në hartë për të vendosur një nyje rrugëzimi.",
+      "clickToSplit": "Kliko një lidhje për ta ndarë në mes.",
+      "connectHint": "Kliko një nyje të dytë për ta lidhur.",
+      "coordinates": "Koordinatat",
+      "defaults": "Elementet e reja",
+      "drawHint": "Kliko për të shtuar kulme. Përfundo me butonin ose Enter; Escape anulon.",
+      "duplicateTo": "Kopjo konturin në katin",
+      "edgeDeleted": "Lidhja u fshi.",
+      "edgeExists": "Këto nyje janë tashmë të lidhura.",
+      "featureKind": "Lloji i formës",
+      "features": "Format në këtë kat",
+      "finishShape": "Përfundo formën",
+      "floorDuplicated": "Konturi i katit u kopjua.",
+      "floorLevel": "Niveli",
+      "floorName": "Emri i katit (anglisht)",
+      "measureHint": "Kliko dy pika për të matur distancën.",
+      "name": "Emri",
+      "newFloorAdded": "Kati u shtua.",
+      "noFeatures": "Ende nuk ka forma të vizatuara në këtë kat.",
+      "noRouteFound": "Nuk ekziston rrugë midis nyjeve të zgjedhura.",
+      "nodeDeleted": "Nyja u fshi.",
+      "nodeReferenced": "Kjo nyje i përket një porte ose shërbimi. Hiq fillimisht atë referencë.",
+      "saved": "Drafti u ruajt.",
+      "selectionHint": "Kliko një nyje, lidhje, portë ose shërbim në hartë për ta redaktuar.",
+      "shapeAdded": "Forma u shtua.",
+      "summary": "Përmbledhja e draftit",
+      "testRouteHint": "Zgjidh dy nyje (zgjidh një, pastaj kliko një tjetër) dhe nis rrugën testuese.",
+      "vertices": "{count, plural, one {# kulm} other {# kulme}}",
+      "wheelchair": "Qasje për karrige me rrota",
+      "nodeTypes": {
+        "corridor": "Pikë korridori",
+        "junction": "Kryqëzim",
+        "entrance": "Hyrje",
+        "gate": "Portë",
+        "facility": "Shërbim",
+        "elevator": "Ashensor",
+        "escalator": "Shkallë lëvizëse",
+        "stairs": "Shkallë",
+        "checkpoint": "Pikë kontrolli",
+        "landmark": "Pikë orientimi"
+      },
+      "edgeTypes": {
+        "corridor": "Korridor",
+        "door": "Derë",
+        "elevator": "Ashensor",
+        "escalator": "Shkallë lëvizëse",
+        "stairs": "Shkallë",
+        "moving_walkway": "Korridor lëvizës",
+        "skybridge": "Urë lidhëse",
+        "shuttle": "Autobus lidhës",
+        "security_checkpoint": "Kontroll sigurie",
+        "passport_control": "Kontroll pasaportash",
+        "customs": "Dogana"
+      },
+      "featureKinds": {
+        "building": "Konturi i ndërtesës",
+        "exterior": "Zonë e jashtme",
+        "restricted": "Zonë e kufizuar",
+        "corridor": "Korridor",
+        "checkpoint_area": "Zona e pikës së kontrollit",
+        "room": "Dhomë / dyqan",
+        "wall": "Mur",
+        "void": "Boshllëk (jo i kalueshëm)"
+      }
+    },
+    "imports": {
+      "title": "Importet e të dhënave",
+      "upload": "Ngarko skedar",
+      "formats": "Mbështeten: GeoJSON (tani); OSM XML/PBF, IMDF, IndoorGML, SVG, CAD/PDF (planifikuar).",
+      "source": "Burimi",
+      "selectSource": "Zgjidhni burimin e regjistruar nga vjen ky skedar",
+      "licenceRequired": "Para importimit kërkohet një burim me licencë të zgjidhur.",
+      "preview": "Pamja e importit",
+      "features": "{count, plural, one {# element} other {# elemente}}",
+      "run": "Nis importin",
+      "success": "Importi përfundoi.",
+      "failed": "Importi dështoi.",
+      "history": "Historiku i importeve",
+      "mapping": "Përshtatja e vetive",
+      "floorField": "Vetia e katit",
+      "kindField": "Vetia e llojit të elementit",
+      "chooseFile": "Zgjidh një skedar GeoJSON",
+      "floorsCreated": "Katet e krijuara",
+      "imported": "Të importuara",
+      "invalidFile": "Skedari nuk është një GeoJSON FeatureCollection i vlefshëm.",
+      "lines": "Linja",
+      "mode": "Mënyra e importit",
+      "modeMerge": "Bashko në draft",
+      "modeReplace": "Zëvendëso gjeometrinë e draftit",
+      "noImports": "Ende nuk ka importe.",
+      "otherGeometry": "Gjeometri tjetër",
+      "points": "Pika",
+      "pointsAsNodes": "Pikat bëhen nyje rrugëzimi; poligonet dhe linjat bëhen forma të hartës. Katet që mungojnë krijohen nga vetia e katit.",
+      "polygons": "Poligone",
+      "properties": "Vetitë e gjetura",
+      "skipped": "{count} të anashkaluara",
+      "skippedLabel": "Të anashkaluara",
+      "terminal": "ID e terminalit (opsionale)",
+      "warnings": "Paralajmërime",
+      "status": {
+        "completed": "Përfunduar",
+        "failed": "Dështoi"
+      }
+    },
+    "sources": {
+      "title": "Burimet dhe licencat",
+      "addSource": "Regjistro burim",
+      "fields": {
+        "name": "Emri i burimit",
+        "url": "URL e burimit",
+        "license": "Licenca",
+        "commercialUse": "Lejohet përdorimi komercial",
+        "redistribution": "Lejohet rishpërndarja",
+        "modification": "Lejohet modifikimi",
+        "attribution": "Kërkesat për atribuim",
+        "acquiredAt": "Data e marrjes",
+        "verifiedAt": "Verifikimi i fundit",
+        "coverage": "Mbulimi gjeografik",
+        "completeness": "Plotësia e të dhënave",
+        "accuracy": "Saktësia e të dhënave",
+        "approval": "Miratimi administrativ"
+      },
+      "approval": {
+        "pending": "Në pritje",
+        "approved": "Miratuar",
+        "rejected": "Refuzuar"
+      },
+      "blocksPublication": "Licencë e pazgjidhur — bllokon publikimin",
+      "osmNote": "Të dhënat OpenStreetMap kërkojnë atribuim (© kontribuesit e OpenStreetMap) dhe përputhje me ODbL për bazat e të dhënave të derivuara.",
+      "noScraping": "Hartat e brendshme me të drejta të rezervuara (p.sh. Google Maps, Apple Maps) nuk duhen importuar.",
+      "intro": "Çdo grup të dhënash duhet të regjistrohet me licencën e tij para se të importohet. Publikimi bllokohet për sa kohë një burim nuk është miratuar.",
+      "edit": "Redakto burimin",
+      "noSources": "Asnjë burim i regjistruar.",
+      "approve": "Mirato",
+      "reject": "Refuzo",
+      "saved": "Burimi u ruajt.",
+      "attributionRequired": "Kërkohet atribuim",
+      "approvedBy": "Miratuar nga {name}"
+    },
+    "validation": {
+      "title": "Validimi i hartës",
+      "run": "Nis validimin",
+      "passed": "Validimi kaloi",
+      "failed": "Validimi dështoi",
+      "errors": "{count, plural, =0 {Pa gabime} one {# gabim} other {# gabime}}",
+      "warnings": "{count, plural, =0 {Pa paralajmërime} one {# paralajmërim} other {# paralajmërime}}",
+      "rules": {
+        "disconnected_nodes": "Nyje navigimi të palidhura",
+        "invalid_polygon": "Poligone të pavlefshme",
+        "overlapping_geometry": "Gjeometri e mbivendosur",
+        "duplicate_gates": "Porta të dyfishuara",
+        "edge_crosses_wall": "Itinerare që kalojnë nëpër mure",
+        "edge_crosses_prohibited": "Itinerare që kalojnë nëpër zona të ndaluara",
+        "missing_floor_connection": "Lidhje katesh që mungojnë",
+        "inaccessible_elevator": "Ashensorë të paaksesueshëm",
+        "wrong_floor": "Caktime të pasakta të katit",
+        "missing_source": "Informacion i burimit që mungon",
+        "missing_license": "Informacion i licencimit që mungon",
+        "unverified_dataset": "Grupe të dhënash të paverifikuara",
+        "zone_transition_without_checkpoint": "Ndryshime zone pa pikë kontrolli",
+        "gate_without_node": "Porta pa nyje rrugëzimi",
+        "unreachable_gate": "Porta të paarritshme"
+      },
+      "requiredBeforePublish": "Validimi duhet të kalojë para se të publikohet një version i hartës.",
+      "issues": "Problemet",
+      "licenceBlocked": "E bllokuar nga licencimi",
+      "noIssues": "Nuk u gjet asnjë problem.",
+      "noReport": "Zgjidh një aeroport dhe nis validimin për të parë raportin.",
+      "refs": "Të prekura: {refs}",
+      "unapprovedSources": "Burime të pamiratuara: {ids}",
+      "breakdown": {
+        "licence": "Licencimi",
+        "floorGeometry": "Gjeometria e kateve",
+        "gateCoverage": "Mbulimi i portave",
+        "routingConnectivity": "Lidhshmëria e rrugëzimit",
+        "facilityCoverage": "Mbulimi i shërbimeve",
+        "accessibility": "Të dhënat e qasshmërisë",
+        "freshness": "Freskia e verifikimit"
+      }
+    },
+    "versions": {
+      "title": "Versionet e hartës",
+      "current": "Versioni i publikuar",
+      "draft": "Draft",
+      "published": "I publikuar",
+      "rolled_back": "I rikthyer",
+      "archived": "I arkivuar",
+      "publish": "Publiko versionin",
+      "rollbackTo": "Rikthehu te ky version",
+      "publishedAt": "Publikuar",
+      "changelog": "Lista e ndryshimeve",
+      "readiness": "Pikët e gatishmërisë së hartëzimit",
+      "readinessHint": "Gatishmëri e brendshme 0–100. Nuk është masë e saktësisë së verifikuar të navigimit. Një licencë e pazgjidhur bllokon publikimin pavarësisht nga pikët.",
+      "blockedByLicence": "Publikimi u bllokua: një burim të dhënash ka licencë të pazgjidhur.",
+      "blockedByValidation": "Publikimi u bllokua: validimi nuk ka kaluar.",
+      "published_success": "Versioni u publikua.",
+      "rolled_back_success": "Versioni u rikthye.",
+      "intro": "Publikimi e bën një draft të validuar të dukshëm për pasagjerët. Rikthimi rikthen një version të publikuar më parë.",
+      "version": "Numri i versionit",
+      "noVersions": "Ende nuk ka versione.",
+      "noDraftToPublish": "Asnjë draft nuk mundi të validohet për këtë aeroport.",
+      "confirmRollback": "Të rikthehet te versioni {version}? Harta e publikuar aktualisht do të arkivohet."
+    },
+    "research": {
+      "title": "Hulumtimi i hartëzimit të aeroporteve",
+      "intro": "Identifikoni aeroportet që mund të hartëzohen ligjërisht dhe me efikasitet. Asnjë shifër këtu nuk është e trilluar: vlerat e panjohura shfaqen si të panjohura.",
+      "columns": {
+        "airport": "Aeroporti",
+        "country": "Shteti",
+        "iata": "IATA",
+        "publicMap": "Hartë publike",
+        "osmIndoor": "Mbulimi i brendshëm OSM",
+        "gates": "Porta të hartëzuara",
+        "facilities": "Shërbime të hartëzuara",
+        "floorPlans": "Plane katesh",
+        "licensing": "Licencimi",
+        "routing": "Gatishmëria e rrugëzimit",
+        "freshness": "Freskia e të dhënave",
+        "effort": "Përpjekja e vlerësuar",
+        "publication": "Publikimi",
+        "score": "Pikët e gatishmërisë",
+        "priority": "Prioriteti"
+      },
+      "filters": {
+        "country": "Shteti",
+        "size": "Madhësia e aeroportit",
+        "data": "Disponueshmëria e të dhënave",
+        "licensing": "Statusi i licencimit",
+        "readiness": "Gatishmëria e hartëzimit",
+        "demand": "Kërkesa e pasagjerëve",
+        "priority": "Prioriteti i zhvillimit"
+      },
+      "unknown": "E panjohur",
+      "notResearched": "Ende i pahulumtuar",
+      "effort": {
+        "low": "E ulët",
+        "medium": "Mesatare",
+        "high": "E lartë",
+        "unknown": "E panjohur"
+      },
+      "edit": "Redakto kërkimin",
+      "saved": "Kërkimi u ruajt.",
+      "data": {
+        "public": "Hartë publike e disponueshme",
+        "osm": "Të dhëna OSM të brendshme",
+        "none": "Pa të dhëna të njohura"
+      },
+      "size": {
+        "small": "I vogël",
+        "medium": "Mesatar",
+        "large": "I madh",
+        "hub": "Qendër (hub)"
+      },
+      "osm": {
+        "none": "Asnjë",
+        "partial": "E pjesshme",
+        "good": "E mirë"
+      },
+      "floorPlans": {
+        "available": "Të disponueshme",
+        "unavailable": "Të padisponueshme"
+      },
+      "licensing": {
+        "open": "Licencë e hapur",
+        "restricted": "E kufizuar",
+        "unknown": "E panjohur"
+      },
+      "routing": {
+        "none": "Asnjë",
+        "partial": "E pjesshme",
+        "ready": "Gati"
+      },
+      "priority": {
+        "high": "E lartë",
+        "medium": "Mesatare",
+        "low": "E ulët"
+      }
+    },
+    "community": {
+      "title": "Raportet e komunitetit",
+      "queue": "Radha e moderimit",
+      "approve": "Mirato",
+      "reject": "Refuzo",
+      "needsInfo": "Kërko më shumë informacion",
+      "empty": "Nuk ka raporte të hapura.",
+      "all": "Të gjitha raportet",
+      "moderated": "Raporti u përditësua.",
+      "neverAutoPublish": "Raportet e komunitetit nuk publikohen kurrë automatikisht. Miratimi i një raporti vetëm planifikon një përditësim të verifikuar të hartës.",
+      "notes": "Shënimet e moderatorit",
+      "status": {
+        "queued": "Në radhë",
+        "in_review": "Në shqyrtim",
+        "approved": "Miratuar",
+        "rejected": "Refuzuar",
+        "needs_info": "Kërkon informacion"
+      },
+      "targets": {
+        "gate": "Portë",
+        "facility": "Shërbim",
+        "route": "Rrugë",
+        "other": "Tjetër"
+      }
+    },
+    "flights": {
+      "title": "Integrimet e fluturimeve",
+      "provider": "Ofruesi",
+      "configured": "I konfiguruar",
+      "notConfigured": "I pakonfiguruar — përdoren të dhëna të simuluara",
+      "note": "Vlerësoni disponueshmërinë, koston, licencimin, kufijtë e kërkesave dhe mbulimin e portave para se të aktivizoni një ofrues.",
+      "criteria": "Kriteret e vlerësimit",
+      "criteriaList": {
+        "availability": "Disponueshmëria dhe besueshmëria e API-së",
+        "cost": "Modeli i kostos dhe niveli falas (këtu nuk supozohen shifra)",
+        "licensing": "Kushtet e licencimit për shfaqjen dhe ruajtjen e të dhënave",
+        "rateLimits": "Kufijtë e kërkesave dhe frekuenca e përditësimit",
+        "coverage": "Mbulimi i aeroporteve dhe linjave ajrore",
+        "gateData": "Cilësia e të dhënave për porta dhe terminale",
+        "privacy": "Privatësia: asnjë e dhënë pasagjeri nuk del nga pajisja"
+      },
+      "neverLive": "Fluturimet demonstruese etiketohen gjithmonë si të simuluara dhe nuk paraqiten kurrë si të dhëna reale të aviacionit.",
+      "noKeys": "Çelësat e API-së konfigurohen vetëm në server. Shfletuesi nuk merr kurrë kredencialet e ofruesit.",
+      "notConfiguredShort": "I pakonfiguruar",
+      "serverManaged": "Disponueshmëria varet nga konfigurimi i serverit (FLIGHT_PROVIDER dhe çelësi i API-së).",
+      "serverManagedShort": "Menaxhohet nga serveri",
+      "simulatedNote": "Fluturime demonstruese deterministike vetëm për aeroportin fiktiv. Nuk kthen të dhëna për aeroportet reale.",
+      "providers": {
+        "simulated": "Ofrues i simuluar",
+        "aerodatabox": "AeroDataBox"
+      }
+    },
+    "analytics": {
+      "title": "Analitika e biznesit",
+      "demoLabel": "Të dhëna demonstruese",
+      "searches": "Kërkime aeroportesh",
+      "routes": "Llogaritje itineraresh",
+      "languages": "Shpërndarja e gjuhëve",
+      "downloads": "Shkarkime jashtë linje",
+      "categories": "Kategoritë më të kërkuara",
+      "noData": "Ende pa të dhëna reale të përdorimit.",
+      "localOnly": "Numëruesit ruhen vetëm në këtë sesion të shfletuesit dhe rivendosen me ringarkim. Asgjë nuk dërgohet askund.",
+      "privacyNote": "Analitika është e agreguar dhe anonime. Nuk ruhen pozicione, rrugë apo të dhëna personale."
+    },
+    "partners": {
+      "title": "Menaxhimi i partneriteteve",
+      "airportPartners": "Partnerët aeroportualë",
+      "commercialPartners": "Partnerët komercialë",
+      "sponsoredListings": "Listimet e sponsorizuara",
+      "sponsoredRule": "Përmbajtja e sponsorizuar shënohet gjithmonë dhe nuk ndryshon kurrë rrugëzimin.",
+      "empty": "Nuk ka partnerë të regjistruar.",
+      "add": "Shto partner",
+      "fields": {
+        "name": "Emri",
+        "contact": "Kontakti",
+        "type": "Lloji i partnerit"
+      },
+      "saved": "Partneri u ruajt.",
+      "sponsoredExplainer": "Listimet e sponsorizuara mund të theksojnë një dyqan ose shërbim në rezultatet e kërkimit. Ato shënohen gjithmonë si të sponsorizuara, nuk ndryshojnë kurrë rezultatet e rrugëzimit dhe nuk shfaqen në këtë demonstrim.",
+      "status": {
+        "prospect": "Potencial",
+        "active": "Aktiv",
+        "inactive": "Joaktiv"
+      }
+    },
+    "users": {
+      "title": "Përdoruesit dhe rolet",
+      "email": "Email",
+      "role": "Roli",
+      "created": "Krijuar",
+      "invite": "Fto përdorues",
+      "intro": "Rolet kontrollojnë çfarë mund të ndryshojë çdo llogari. Vetëm superadministratorët menaxhojnë përdoruesit dhe rikthejnë versionet.",
+      "inviteHint": "Në modalitetin demo ftesat ruhen vetëm në këtë shfletues.",
+      "invited": "Përdoruesi u ftua.",
+      "roleUpdated": "Roli u përditësua.",
+      "you": "Ju",
+      "cannotChangeOwnRole": "Nuk mund të ndryshoni rolin tuaj."
+    },
+    "auth": {
+      "title": "Hyrja e administratorit",
+      "email": "Email",
+      "password": "Fjalëkalimi",
+      "login": "Hyni",
+      "invalid": "Email ose fjalëkalim i pavlefshëm.",
+      "demoHint": "Kredencialet demo gjenden në README të projektit.",
+      "demoCredentials": "Hyrja në modalitetin demo: {email} / {password}",
+      "useDemo": "Përdor kredencialet demo"
+    },
+    "common": {
+      "action": "Veprimi",
+      "actions": "Veprime",
+      "airport": "Aeroporti",
+      "auditLog": "Regjistri i auditimit",
+      "createDraft": "Krijo draft",
+      "date": "Data",
+      "draftCreated": "Drafti u krijua.",
+      "file": "Skedari",
+      "filterAll": "Të gjitha",
+      "id": "ID",
+      "none": "Asnjë",
+      "notes": "Shënime",
+      "openEditor": "Hap redaktuesin e hartës",
+      "openValidation": "Hap validimin",
+      "openVersions": "Hap versionet e hartës",
+      "results": "{count, plural, =0 {Asnjë rezultat} one {# rezultat} other {# rezultate}}",
+      "selectAirport": "Zgjidh një aeroport",
+      "selectFloor": "Zgjidh një kat",
+      "target": "Objektivi"
+    },
+    "licensing": {
+      "cleared": "E sqaruar",
+      "pending": "Në pritje",
+      "blocked": "E bllokuar",
+      "not_applicable": "Nuk aplikohet"
+    }
+  }
+}

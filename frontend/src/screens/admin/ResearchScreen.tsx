@@ -1,0 +1,179 @@
+'use client';
+
+import { Pencil } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useTranslations } from 'use-intl';
+import { CoverageBadge } from '@/components/layout/Badges';
+import { Badge, Button, Select, Sheet, Input } from '@/components/ui';
+import { useAdmin, useAdminQuery } from '@/lib/admin/context';
+import type { ResearchRow } from '@/lib/admin/types';
+import { AdminShell } from './AdminShell';
+import { DataTable, ErrorNotice, Field, Loading, PageHeader, textareaClass, useAction } from './shared';
+
+const SIZES = ['small', 'medium', 'large', 'hub'] as const;
+const YES_NO = ['yes', 'no'] as const;
+const OSM = ['none', 'partial', 'good'] as const;
+const PLANS = ['available', 'unavailable'] as const;
+const LICENSING = ['open', 'restricted', 'unknown'] as const;
+const ROUTING = ['none', 'partial', 'ready'] as const;
+const EFFORT = ['low', 'medium', 'high'] as const;
+const PRIORITY = ['high', 'medium', 'low'] as const;
+
+type Translate = (key: string, values?: Record<string, string | number>) => string;
+
+function Unknown({ t }: { t: Translate }) {
+  return <span className="text-muted">{t('admin.research.unknown')}</span>;
+}
+
+function isResearched(r: ResearchRow): boolean {
+  return [r.size, r.publicMap, r.osmIndoor, r.mappedGates, r.mappedFacilities, r.floorPlans, r.licensing, r.routingReadiness, r.freshness, r.effort, r.priority].some((v) => v !== null && v !== undefined);
+}
+
+function EnumSelect<T extends string>({ label, value, onChange, values, labelFor, t }: { label: string; value: T | null; onChange: (v: T | null) => void; values: readonly T[]; labelFor: (v: T) => string; t: Translate }) {
+  return <Select label={label} value={value ?? ''} onChange={(e) => onChange((e.target.value || null) as T | null)} options={[{ value: '', label: t('admin.research.unknown') }, ...values.map((v) => ({ value: v, label: labelFor(v) }))]} />;
+}
+
+export function ResearchScreen() {
+  const t = useTranslations();
+  const { provider } = useAdmin();
+  const { run, busy } = useAction();
+  const research = useAdminQuery('research', (p) => p.listResearch());
+  const [filters, setFilters] = useState({ country: '', size: '', data: '', licensing: '', readiness: '', priority: '' });
+  const [editing, setEditing] = useState<ResearchRow | null>(null);
+
+  const rows = research.data ?? [];
+  const countries = useMemo(() => [...new Set(rows.map((r) => r.country))].sort(), [rows]);
+  const filtered = useMemo(
+    () =>
+      rows.filter((r) => {
+        if (filters.country && r.country !== filters.country) return false;
+        if (filters.size && r.size !== filters.size) return false;
+        if (filters.data === 'public' && r.publicMap !== 'yes') return false;
+        if (filters.data === 'osm' && !(r.osmIndoor === 'partial' || r.osmIndoor === 'good')) return false;
+        if (filters.data === 'none' && !(r.publicMap === 'no' && (r.osmIndoor === 'none' || r.osmIndoor === null))) return false;
+        if (filters.data === 'unknown' && !(r.publicMap === null && r.osmIndoor === null)) return false;
+        if (filters.licensing && r.licensing !== filters.licensing) return false;
+        if (filters.readiness && r.routingReadiness !== filters.readiness) return false;
+        if (filters.priority && r.priority !== filters.priority) return false;
+        return true;
+      }),
+    [rows, filters],
+  );
+
+  const save = async () => {
+    if (!editing) return;
+    const saved = await run(() => provider.saveResearch(editing), t('admin.research.saved'));
+    if (saved) {
+      setEditing(null);
+      research.refresh();
+    }
+  };
+  const set = <K extends keyof ResearchRow>(k: K, v: ResearchRow[K]) => editing && setEditing({ ...editing, [k]: v });
+  const f = (k: keyof typeof filters) => (v: string) => setFilters((s) => ({ ...s, [k]: v }));
+  const all = { value: '', label: t('admin.common.filterAll') };
+
+  return (
+    <AdminShell title={t('admin.research.title')}>
+      <PageHeader title={t('admin.research.title')} subtitle={t('admin.research.intro')} />
+      <div className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <Select label={t('admin.research.filters.country')} value={filters.country} onChange={(e) => f('country')(e.target.value)} options={[all, ...countries.map((c) => ({ value: c, label: c }))]} />
+        <Select label={t('admin.research.filters.size')} value={filters.size} onChange={(e) => f('size')(e.target.value)} options={[all, ...SIZES.map((s) => ({ value: s, label: t(`admin.research.size.${s}`) }))]} />
+        <Select
+          label={t('admin.research.filters.data')}
+          value={filters.data}
+          onChange={(e) => f('data')(e.target.value)}
+          options={[all, { value: 'public', label: t('admin.research.data.public') }, { value: 'osm', label: t('admin.research.data.osm') }, { value: 'none', label: t('admin.research.data.none') }, { value: 'unknown', label: t('admin.research.unknown') }]}
+        />
+        <Select label={t('admin.research.filters.licensing')} value={filters.licensing} onChange={(e) => f('licensing')(e.target.value)} options={[all, ...LICENSING.map((s) => ({ value: s, label: t(`admin.research.licensing.${s}`) }))]} />
+        <Select label={t('admin.research.filters.readiness')} value={filters.readiness} onChange={(e) => f('readiness')(e.target.value)} options={[all, ...ROUTING.map((s) => ({ value: s, label: t(`admin.research.routing.${s}`) }))]} />
+        <Select label={t('admin.research.filters.priority')} value={filters.priority} onChange={(e) => f('priority')(e.target.value)} options={[all, ...PRIORITY.map((s) => ({ value: s, label: t(`admin.research.priority.${s}`) }))]} />
+      </div>
+      <p className="mb-2 text-xs text-muted">{t('admin.common.results', { count: filtered.length })}</p>
+      <ErrorNotice error={research.error} />
+      {research.loading && !research.data ? (
+        <Loading />
+      ) : (
+        <DataTable
+          dense
+          rows={filtered}
+          rowKey={(r) => r.airportId}
+          empty={t('admin.common.results', { count: 0 })}
+          columns={[
+            {
+              key: 'airport',
+              label: t('admin.research.columns.airport'),
+              render: (r) => (
+                <div className="flex flex-col">
+                  <span className="font-medium">{r.name}</span>
+                  <span className="text-xs text-muted">
+                    <span className="font-mono">{r.iata}</span> · {r.country}
+                  </span>
+                  {!isResearched(r) && <Badge tone="neutral" className="mt-1 w-fit">{t('admin.research.notResearched')}</Badge>}
+                </div>
+              ),
+            },
+            { key: 'size', label: t('admin.research.filters.size'), render: (r) => (r.size ? t(`admin.research.size.${r.size}`) : <Unknown t={t} />) },
+            { key: 'publicMap', label: t('admin.research.columns.publicMap'), render: (r) => (r.publicMap ? t(`common.labels.${r.publicMap}`) : <Unknown t={t} />) },
+            { key: 'osm', label: t('admin.research.columns.osmIndoor'), render: (r) => (r.osmIndoor ? t(`admin.research.osm.${r.osmIndoor}`) : <Unknown t={t} />) },
+            { key: 'gates', label: t('admin.research.columns.gates'), render: (r) => (r.mappedGates ?? <Unknown t={t} />) },
+            { key: 'facilities', label: t('admin.research.columns.facilities'), render: (r) => (r.mappedFacilities ?? <Unknown t={t} />) },
+            { key: 'plans', label: t('admin.research.columns.floorPlans'), render: (r) => (r.floorPlans ? t(`admin.research.floorPlans.${r.floorPlans}`) : <Unknown t={t} />) },
+            { key: 'licensing', label: t('admin.research.columns.licensing'), render: (r) => (r.licensing ? <Badge tone={r.licensing === 'open' ? 'success' : r.licensing === 'restricted' ? 'danger' : 'neutral'}>{t(`admin.research.licensing.${r.licensing}`)}</Badge> : <Unknown t={t} />) },
+            { key: 'routing', label: t('admin.research.columns.routing'), render: (r) => (r.routingReadiness ? t(`admin.research.routing.${r.routingReadiness}`) : <Unknown t={t} />) },
+            { key: 'freshness', label: t('admin.research.columns.freshness'), render: (r) => r.freshness ?? <Unknown t={t} /> },
+            { key: 'effort', label: t('admin.research.columns.effort'), render: (r) => t(`admin.research.effort.${r.effort ?? 'unknown'}`) },
+            { key: 'publication', label: t('admin.research.columns.publication'), render: (r) => <CoverageBadge status={r.publicationStatus} short /> },
+            { key: 'score', label: t('admin.research.columns.score'), render: (r) => <span className="tabular-nums">{r.readinessScore ?? '—'}</span> },
+            { key: 'priority', label: t('admin.research.columns.priority'), render: (r) => (r.priority ? <Badge tone={r.priority === 'high' ? 'brand' : r.priority === 'medium' ? 'info' : 'neutral'}>{t(`admin.research.priority.${r.priority}`)}</Badge> : <Unknown t={t} />) },
+            {
+              key: 'actions',
+              label: t('admin.common.actions'),
+              className: 'text-right',
+              render: (r) => (
+                <Button size="sm" variant="ghost" icon={<Pencil className="size-4" aria-hidden />} onClick={() => setEditing(r)} aria-label={t('admin.research.edit')}>
+                  {t('common.actions.edit')}
+                </Button>
+              ),
+            },
+          ]}
+        />
+      )}
+      <Sheet open={!!editing} onClose={() => setEditing(null)} title={editing ? `${t('admin.research.edit')} · ${editing.iata}` : ''} side="right">
+        {editing && (
+          <form
+            className="flex flex-col gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void save();
+            }}
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              <EnumSelect t={t} label={t('admin.research.filters.size')} value={editing.size as (typeof SIZES)[number] | null} onChange={(v) => set('size', v)} values={SIZES} labelFor={(v) => t(`admin.research.size.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.publicMap')} value={editing.publicMap} onChange={(v) => set('publicMap', v)} values={YES_NO} labelFor={(v) => t(`common.labels.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.osmIndoor')} value={editing.osmIndoor} onChange={(v) => set('osmIndoor', v)} values={OSM} labelFor={(v) => t(`admin.research.osm.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.floorPlans')} value={editing.floorPlans} onChange={(v) => set('floorPlans', v)} values={PLANS} labelFor={(v) => t(`admin.research.floorPlans.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.licensing')} value={editing.licensing} onChange={(v) => set('licensing', v)} values={LICENSING} labelFor={(v) => t(`admin.research.licensing.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.routing')} value={editing.routingReadiness} onChange={(v) => set('routingReadiness', v)} values={ROUTING} labelFor={(v) => t(`admin.research.routing.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.effort')} value={editing.effort} onChange={(v) => set('effort', v)} values={EFFORT} labelFor={(v) => t(`admin.research.effort.${v}`)} />
+              <EnumSelect t={t} label={t('admin.research.columns.priority')} value={editing.priority} onChange={(v) => set('priority', v)} values={PRIORITY} labelFor={(v) => t(`admin.research.priority.${v}`)} />
+              <Input label={t('admin.research.columns.gates')} type="number" min={0} value={editing.mappedGates ?? ''} onChange={(e) => set('mappedGates', e.target.value === '' ? null : Number.parseInt(e.target.value, 10))} />
+              <Input label={t('admin.research.columns.facilities')} type="number" min={0} value={editing.mappedFacilities ?? ''} onChange={(e) => set('mappedFacilities', e.target.value === '' ? null : Number.parseInt(e.target.value, 10))} />
+              <Input label={t('admin.research.columns.freshness')} value={editing.freshness ?? ''} onChange={(e) => set('freshness', e.target.value || null)} className="sm:col-span-2" />
+            </div>
+            <Field label={t('admin.common.notes')}>
+              <textarea className={textareaClass} value={editing.notes ?? ''} onChange={(e) => set('notes', e.target.value || null)} />
+            </Field>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="ghost" onClick={() => setEditing(null)}>
+                {t('common.actions.cancel')}
+              </Button>
+              <Button type="submit" loading={busy}>
+                {t('common.actions.save')}
+              </Button>
+            </div>
+          </form>
+        )}
+      </Sheet>
+    </AdminShell>
+  );
+}
