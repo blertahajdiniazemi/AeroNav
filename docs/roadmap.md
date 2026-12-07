@@ -20,8 +20,13 @@ readiness score, versioning and rollback · FastAPI + PostGIS backend · Docker 
 * Publication through the existing validation and licensing workflow; status `fully_mapped_verified`.
 * Already prepared: registry records with verified basic data, research dashboard, import pipeline,
   OpenStreetMap indoor converter (`backend/scripts/osm_indoor_import.py`, ODbL attribution and source
-  registration built in), editor, licence gating, `partially_mapped` status for staged roll-out,
-  staff accounts with invitation and password change, automated WCAG 2.1 A/AA checks in the e2e suite.
+  registration built in), coverage survey script (`survey_osm_indoor.py`, result shown in the research
+  dashboard), candidates import in the editor, routing graph generator from corridor polygons
+  (`POST /admin/maps/generate-graph`, rebuilds the demo airport's graph with zero validation errors),
+  editor, licence gating, `partially_mapped` status for staged roll-out, staff accounts with invitation
+  and password change, automated WCAG 2.1 A/AA checks in the e2e suite.
+* Still open: running the coverage survey against Overpass and committing the result; the first import
+  of a real airport's OpenStreetMap extract as an unpublished draft; on-site verification.
 
 ## Phase 3 – Regional airport expansion
 

@@ -1177,6 +1177,33 @@
         "room": "Room / shop",
         "wall": "Wall",
         "void": "Void (not walkable)"
+      },
+      "automation": {
+        "title": "Candidates & graph generation",
+        "intro": "Load the *.candidates.geojson file written by the OpenStreetMap converter to place gates, facilities, entrances and lifts, escalators and stairs as nodes. The generator then derives corridor centrelines from the corridor polygons and connects everything.",
+        "candidatesFile": "Candidates file",
+        "candidatesLoaded": "{count} candidates",
+        "candidatesInvalid": "This is not a candidates file from the OpenStreetMap converter (no features with a candidate property).",
+        "kinds": "{gates} gates · {facilities} facilities · {entrances} entrances · {connectors} connectors",
+        "placeCandidates": "Place as nodes",
+        "placed": "Placed {gates} gates, {facilities} facilities, {entrances} entrances and {connectors} connectors. They are not connected yet: generate the graph or connect them by hand.",
+        "skipped": "{count} candidates skipped (no floor, no gate code, unknown category or already present).",
+        "generateGraph": "Generate routing graph",
+        "generateHint": "Derives centrelines from the corridor polygons of every floor, attaches gates, facilities, entrances and connectors without crossing walls, and creates checkpoint edges where the security zone changes inside a checkpoint area. Previously generated elements are replaced; hand-made nodes and edges are kept and connected.",
+        "backendOnly": "Available when the dashboard is connected to the AeroNav backend.",
+        "needsCorridors": "Draw or import corridor or building polygons first.",
+        "generated": "Routing graph generated. Review the report, then validate.",
+        "report": "Generation report",
+        "showReport": "Show report",
+        "replaced": "Replaced nodes / edges",
+        "checkpoints": "Checkpoints",
+        "warnings": "Warnings",
+        "bridgedGaps": "Bridged gaps",
+        "bridgedGapsHint": "Connections across unmapped floor space between corridor polygons. Confirm them on site or map the hall as a corridor.",
+        "review": "Zone changes to review",
+        "reviewHint": "Edges that change the security zone outside a checkpoint area. Draw the checkpoint area, correct the zones, or delete the edge.",
+        "unattached": "Not attached",
+        "unattachedHint": "Elements that could not be connected without crossing a wall, or that are too far from a corridor. Place and connect them by hand."
       }
     },
     "imports": {
@@ -1390,6 +1417,12 @@
         "high": "High",
         "medium": "Medium",
         "low": "Low"
+      },
+      "survey": {
+        "summary": "OpenStreetMap: {features} indoor features on {levels} level(s), {gates} gates with a code",
+        "suggested": "suggested: {value}",
+        "detail": "OpenStreetMap survey ({date}, {radius} m around the airport): {features} indoor features, {levels} level(s), {gates} gates with a code, {candidates} point candidates.",
+        "hint": "Counts from OpenStreetMap (ODbL). The coverage value is a suggestion; confirm it after looking at the data."
       }
     },
     "community": {

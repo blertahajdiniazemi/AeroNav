@@ -3,7 +3,7 @@
  * Kept free of fetch so they can be unit-tested; the API provider composes them.
  */
 import type { AirportRecord } from '@/lib/map-package/types';
-import type { AdminSource, AnalyticsSummary, AuditEntry, CommunityReport, Partner, ReportStatus, ResearchRow } from './types';
+import type { AdminSource, AnalyticsSummary, AuditEntry, CommunityReport, OsmSurveySummary, Partner, ReportStatus, ResearchRow } from './types';
 
 /* ------------------------------------------------------------- wire shapes */
 
@@ -41,6 +41,7 @@ export interface ApiResearchRow {
   readinessScore: number | null;
   developmentPriority: number | null;
   notes: string | null;
+  osmSurvey?: OsmSurveySummary | null;
 }
 
 export interface ApiResearchUpdate {
@@ -158,6 +159,7 @@ export function researchFromApi(row: ApiResearchRow, airport?: { size?: string |
     readinessScore: row.readinessScore ?? null,
     priority: priorityFromApi(row.developmentPriority),
     notes: row.notes ?? null,
+    osmSurvey: row.osmSurvey ?? null,
   };
 }
 
@@ -272,4 +274,19 @@ export function sourceToApi(source: AdminSource): Record<string, unknown> {
 export function airportToApi(record: AirportRecord): Record<string, unknown> {
   const coordinates = record.coordinates ?? null;
   return { ...record, id: record.id || undefined, longitude: coordinates ? coordinates[0] : null, latitude: coordinates ? coordinates[1] : null };
+}
+
+/** Maps a survey file entry to the dashboard's summary; the suggested value is kept only when it is one of the known levels. */
+export function osmSurveyFromEntry(entry: { fetchedAt?: string; radiusM?: number; features?: number; levels?: string[]; gatesWithCode?: number; candidates?: number; suggestedOsmIndoorCoverage?: string } | null | undefined): OsmSurveySummary | null {
+  if (!entry) return null;
+  const suggested = entry.suggestedOsmIndoorCoverage;
+  return {
+    fetchedAt: entry.fetchedAt ?? null,
+    radiusM: entry.radiusM ?? null,
+    features: entry.features ?? null,
+    levels: entry.levels ?? [],
+    gatesWithCode: entry.gatesWithCode ?? null,
+    candidates: entry.candidates ?? null,
+    suggestedCoverage: suggested === 'none' || suggested === 'partial' || suggested === 'good' ? suggested : null,
+  };
 }

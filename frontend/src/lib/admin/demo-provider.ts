@@ -1,8 +1,9 @@
 import { analytics } from '@/lib/analytics';
-import { registryAirports, registryExtras } from '@/lib/data/registry';
+import { osmCoverageSurvey, registryAirports, registryExtras } from '@/lib/data/registry';
 import { demoPackage } from '@/lib/data/static-provider';
 import type { AirportRecord, MapPackage } from '@/lib/map-package/types';
 import { readinessScore, validatePackage } from '@/lib/routing/validation';
+import { osmSurveyFromEntry } from './api-mapping';
 import { clonePackage, emptyPackage, importFeatures, newId } from './draft';
 import {
   AdminError,
@@ -40,6 +41,7 @@ interface State {
 
 function researchFor(a: AirportRecord): ResearchRow {
   const extra = registryExtras[a.iata];
+  const survey = a.fictional ? null : osmSurveyFromEntry(osmCoverageSurvey[a.iata]);
   const verifiedAt = extra?.verification?.verifiedAt ?? a.lastVerifiedAt;
   const fresh = verifiedAt ? Date.now() - Date.parse(verifiedAt) < 365 * 24 * 3600 * 1000 : false;
   return {
@@ -50,7 +52,8 @@ function researchFor(a: AirportRecord): ResearchRow {
     countryCode: a.countryCode,
     size: a.size ?? null,
     publicMap: null,
-    osmIndoor: null,
+    osmIndoor: survey?.suggestedCoverage ?? null,
+    osmSurvey: survey,
     mappedGates: a.navigationAvailable ? null : null,
     mappedFacilities: null,
     floorPlans: null,
@@ -192,6 +195,10 @@ export function createDemoAdminProvider(): AdminProvider {
     async createDraft(airportId) {
       requireAuth(['super_admin', 'gis_admin']);
       return draftOf(airportId);
+    },
+    async generateGraph() {
+      requireAuth(['super_admin', 'gis_admin']);
+      throw new AdminError('notAvailable', 'Graph generation runs on the backend and is not available in demo mode', 501);
     },
     async saveDraft(airportId, pkg) {
       requireAuth(['super_admin', 'gis_admin']);

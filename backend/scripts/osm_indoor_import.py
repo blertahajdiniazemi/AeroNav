@@ -3,7 +3,7 @@
 Examples (run from the repository root or backend/):
 
   python backend/scripts/osm_indoor_import.py --input overpass.json --out tia-indoor.geojson
-  python backend/scripts/osm_indoor_import.py --fetch --iata TIA --radius-m 900 --out tia-indoor.geojson
+  python backend/scripts/osm_indoor_import.py --fetch --iata TIA --out tia-indoor.geojson
   python backend/scripts/osm_indoor_import.py --fetch --bbox 41.410,19.710,41.420,19.725 --out out.geojson
 
 The output is imported through the admin dashboard (Data imports) or POST /api/v1/admin/maps/import with
@@ -14,46 +14,32 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
-from app.gis.osm_indoor import OSM_SOURCE_REGISTRATION, convert_overpass, overpass_query  # noqa: E402
-
-REPO_DIR = BACKEND_DIR.parent
-DEFAULT_ENDPOINT = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "AeroNav-osm-indoor-import/0.1 (+https://www.openstreetmap.org/copyright)"
-
-
-def bbox_for_iata(iata: str, radius_m: float) -> tuple[float, float, float, float]:
-    registry = json.loads((REPO_DIR / "data" / "airports" / "airports.json").read_text(encoding="utf-8"))
-    airports = registry["airports"] if isinstance(registry, dict) else registry
-    for airport in airports:
-        if str(airport.get("iata", "")).upper() != iata.upper():
-            continue
-        coords = airport.get("coordinates")
-        if coords and len(coords) == 2:
-            lon, lat = float(coords[0]), float(coords[1])
-        elif airport.get("latitude") is not None and airport.get("longitude") is not None:
-            lon, lat = float(airport["longitude"]), float(airport["latitude"])
-        else:
-            raise SystemExit(f"{iata}: the registry record has no coordinates; pass --bbox instead")
-        dlat = radius_m / 111_320.0
-        dlon = radius_m / (111_320.0 * max(math.cos(math.radians(lat)), 0.01))
-        return (lat - dlat, lon - dlon, lat + dlat, lon + dlon)
-    raise SystemExit(f"{iata}: not in data/airports/airports.json")
+from app.gis.osm_indoor import (  # noqa: E402
+    DEFAULT_ENDPOINT,
+    OSM_SOURCE_REGISTRATION,
+    RADIUS_BY_SIZE_M,
+    airport_coordinates,
+    bbox_around,
+    convert_overpass,
+    fetch_overpass,
+    overpass_query,
+    registry_airport,
+)
 
 
-def fetch(query: str, endpoint: str) -> dict:
-    body = urllib.parse.urlencode({"data": query}).encode()
-    request = urllib.request.Request(endpoint, data=body, headers={"User-Agent": USER_AGENT, "Content-Type": "application/x-www-form-urlencoded"})
-    with urllib.request.urlopen(request, timeout=240) as response:  # noqa: S310 - fixed https endpoint chosen by the operator
-        return json.loads(response.read().decode("utf-8"))
+def bbox_for_iata(iata: str, radius_m: float | None) -> tuple[float, float, float, float]:
+    try:
+        airport = registry_airport(iata)
+    except KeyError:
+        raise SystemExit(f"{iata}: not in data/airports/airports.json") from None
+    lat, lon = airport_coordinates(airport)
+    return bbox_around(lat, lon, radius_m or RADIUS_BY_SIZE_M.get(str(airport.get("size")), 1200.0))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -62,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fetch", action="store_true", help="download the data from the Overpass API (needs --bbox or --iata)")
     parser.add_argument("--bbox", help="south,west,north,east in degrees")
     parser.add_argument("--iata", help="registry airport whose coordinates define the bounding box")
-    parser.add_argument("--radius-m", type=float, default=900.0, help="half size of the bounding box around the airport coordinates (default 900 m)")
+    parser.add_argument("--radius-m", type=float, default=None, help="half size of the bounding box around the airport coordinates (default by airport size: 800–3000 m)")
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
     parser.add_argument("--out", type=Path, required=True, help="GeoJSON file for the admin import")
     parser.add_argument("--candidates", type=Path, help="GeoJSON file with gate / facility / entrance candidates (default: <out>.candidates.geojson)")
@@ -84,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
             print(query)
             return 0
         print(f"Fetching OpenStreetMap indoor data for bbox {bbox} from {args.endpoint} …", file=sys.stderr)
-        data = fetch(query, args.endpoint)
+        data = fetch_overpass(query, args.endpoint)
         raw_path = args.out.with_suffix(".overpass.json")
         raw_path.write_text(json.dumps(data), encoding="utf-8")
         print(f"Raw Overpass answer kept for provenance: {raw_path}", file=sys.stderr)

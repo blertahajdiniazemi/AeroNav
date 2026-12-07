@@ -58,6 +58,8 @@ export interface ResearchRow {
   readinessScore: number | null;
   priority: 'high' | 'medium' | 'low' | null;
   notes: string | null;
+  /** Survey counts from OpenStreetMap; null when the airport was not surveyed (or is fictional). */
+  osmSurvey?: OsmSurveySummary | null;
 }
 
 export type ReportStatus = 'queued' | 'in_review' | 'approved' | 'rejected' | 'needs_info';
@@ -143,6 +145,47 @@ export class AdminError extends Error {
   }
 }
 
+/** Report of the server-side routing graph generator (POST /admin/maps/generate-graph). */
+export interface GenerateGraphReport {
+  nodesCreated: number;
+  edgesCreated: number;
+  nodesRemoved: number;
+  edgesRemoved: number;
+  checkpointsCreated: number;
+  gatesCreated: number;
+  facilitiesCreated: number;
+  floors: Record<string, Record<string, unknown>>;
+  attached: Record<string, number>;
+  unattached: { kind: string; id?: string | null; floorId?: string; reason?: string }[];
+  zoneChangesForReview: string[];
+  bridgedGaps: string[];
+  warnings: string[];
+}
+
+export interface GenerateGraphOptions {
+  floorIds?: string[];
+  candidates?: GeoJSON.FeatureCollection | null;
+  replaceGenerated?: boolean;
+  sourceRef?: string | null;
+}
+
+export interface GenerateGraphResult {
+  draftVersionId: string;
+  report: GenerateGraphReport;
+  draft: MapPackage;
+}
+
+/** Counts from the OpenStreetMap indoor coverage survey (data/airports/osm-indoor-coverage.json). */
+export interface OsmSurveySummary {
+  fetchedAt: string | null;
+  radiusM: number | null;
+  features: number | null;
+  levels: string[];
+  gatesWithCode: number | null;
+  candidates: number | null;
+  suggestedCoverage: 'none' | 'partial' | 'good' | null;
+}
+
 export interface AdminProvider {
   readonly mode: 'demo' | 'api';
   login(email: string, password: string): Promise<AdminUser>;
@@ -158,6 +201,8 @@ export interface AdminProvider {
   getDraft(airportId: string): Promise<MapPackage | null>;
   saveDraft(airportId: string, pkg: MapPackage): Promise<MapPackage>;
   createDraft(airportId: string): Promise<MapPackage>;
+  /** Derives a routing graph from the draft's corridor polygons on the server; rejects with `notAvailable` in demo mode. */
+  generateGraph(airportId: string, options: GenerateGraphOptions): Promise<GenerateGraphResult>;
 
   listSources(): Promise<AdminSource[]>;
   saveSource(source: AdminSource): Promise<AdminSource>;

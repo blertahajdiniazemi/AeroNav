@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { Check, CirclePlus, Copy, Hexagon, Layers, Link2, MousePointer2, Move, PenLine, Redo2, Route, Ruler, Save, Scissors, ShieldCheck, Trash2, Undo2, X } from 'lucide-react';
+import { Check, CirclePlus, Copy, FileUp, Hexagon, Layers, Link2, MousePointer2, Move, PenLine, Redo2, Route, Ruler, Save, Scissors, ShieldCheck, Sparkles, Trash2, Undo2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'use-intl';
 import { useResolvedTheme } from '@/components/layout/ThemeManager';
@@ -12,11 +12,12 @@ import type { EditorOverlay, PlaceProperties } from '@/components/map/style';
 import type { AirportMapApi } from '@/components/map/useAirportMap';
 import { Badge, Button, Card, Input, Select, Sheet, Switch, useToast } from '@/components/ui';
 import { useAdmin, useAdminQuery } from '@/lib/admin/context';
+import { placeCandidates, summarizeCandidates, type CandidatesSummary } from '@/lib/admin/candidates';
 import { addEdge, addFeature, addFloor, addNode, deleteEdge, deleteFeatureAt, deleteNode, duplicateFloorGeometry, moveNode, newId, splitEdge, updateEdge, updateNode } from '@/lib/admin/draft';
-import type { AdminValidationReport } from '@/lib/admin/types';
+import type { AdminValidationReport, GenerateGraphReport } from '@/lib/admin/types';
 import { haversine, pointInPolygon } from '@/lib/geo';
 import { formatMetres, formatMinutes } from '@/lib/i18n/format';
-import { CHECKPOINT_EDGE_TYPES, lt, type EdgeType, type Facility, type FacilityCategory, type FeatureKind, type Gate, type Locale, type LonLat, type MapPackage, type NavEdge, type NavNode, type NodeType, type SecurityZone, type ZoneKind } from '@/lib/map-package/types';
+import { CHECKPOINT_EDGE_TYPES, lt, type EdgeType, type Facility, type FacilityCategory, type FeatureKind, type Gate, type Locale, type LocalizedText, type LonLat, type MapPackage, type NavEdge, type NavNode, type NodeType, type SecurityZone, type ZoneKind } from '@/lib/map-package/types';
 import { AppLink, useAppRouter } from '@/lib/navigation/router';
 import { routes } from '@/lib/navigation/routes';
 import { computeRoute } from '@/lib/routing';
@@ -138,6 +139,10 @@ function Editor({ airportId }: { airportId: string }) {
   const [gateCode, setGateCode] = useState('');
   const [facilityCategory, setFacilityCategory] = useState<FacilityCategory>('toilets');
   const [facilityName, setFacilityName] = useState('');
+  const [candidates, setCandidates] = useState<{ name: string; collection: GeoJSON.FeatureCollection; summary: CandidatesSummary } | null>(null);
+  const [candidatesError, setCandidatesError] = useState<string | null>(null);
+  const [genReport, setGenReport] = useState<GenerateGraphReport | null>(null);
+  const [genReportOpen, setGenReportOpen] = useState(false);
 
   /* load draft */
   useEffect(() => {
@@ -380,6 +385,78 @@ function Editor({ airportId }: { airportId: string }) {
   const createDraft = async () => {
     const d = await run(() => provider.createDraft(airportId), t('admin.common.draftCreated'));
     if (d) draftQuery.refresh();
+  };
+
+  /* candidates from the OpenStreetMap converter and server-side graph generation */
+  const onCandidatesFile = (file: File | undefined) => {
+    setCandidatesError(null);
+    if (!file) {
+      setCandidates(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as GeoJSON.FeatureCollection;
+        const summary = summarizeCandidates(parsed);
+        if (!summary) {
+          setCandidates(null);
+          setCandidatesError(t('admin.editor.automation.candidatesInvalid'));
+          return;
+        }
+        setCandidates({ name: file.name, collection: parsed, summary });
+      } catch {
+        setCandidates(null);
+        setCandidatesError(t('admin.editor.automation.candidatesInvalid'));
+      }
+    };
+    reader.readAsText(file);
+  };
+  const placeFromCandidates = () => {
+    if (!pkg || !candidates) return;
+    const categoryName = (category: FacilityCategory): LocalizedText => {
+      const label = t(`facilities.categories.${category}`);
+      return { en: label, [locale]: label };
+    };
+    const r = placeCandidates(pkg, candidates.collection, { source: pkg.version.sources[0]?.id ?? 'manual', categoryName });
+    commit(r.pkg);
+    toast(t('admin.editor.automation.placed', { gates: r.gates, facilities: r.facilities, entrances: r.entrances, connectors: r.connectors }), 'success');
+    const skippedCount = Object.values(r.skipped).reduce((sum, n) => sum + (n ?? 0), 0);
+    if (skippedCount > 0) toast(t('admin.editor.automation.skipped', { count: skippedCount }), 'warning');
+    if (r.nodeIds.length > 0) {
+      const last = r.pkg.nodes.find((n) => n.id === r.nodeIds[r.nodeIds.length - 1]);
+      if (last) {
+        setFloorId(last.floorId);
+        selectNode(last.id);
+      }
+    }
+  };
+  const hasWalkableGeometry = !!pkg && pkg.features.features.some((f) => f.properties.kind === 'corridor' || f.properties.kind === 'building');
+  const generateGraph = async () => {
+    if (!pkg) return;
+    if (dirty) {
+      const saved = await save();
+      if (!saved) return;
+    }
+    const r = await run(() => provider.generateGraph(airportId, { candidates: candidates?.collection ?? null, sourceRef: pkg.version.sources[0]?.id ?? null }), t('admin.editor.automation.generated'));
+    if (r) {
+      history.reset(r.draft);
+      savedRef.current = r.draft;
+      clearSelection();
+      setTestRoute(null);
+      setGenReport(r.report);
+      setGenReportOpen(true);
+    }
+  };
+  const showEdge = (edgeId: string) => {
+    const edge = pkg?.edges.find((e) => e.id === edgeId);
+    const node = edge ? pkg?.nodes.find((n) => n.id === edge.from) : undefined;
+    if (!edge || !node) return;
+    setFloorId(node.floorId);
+    setSelectedNodeIds([]);
+    setSelectedEdgeId(edge.id);
+    apiRef.current?.flyToNode(node.id, 19);
+    setGenReportOpen(false);
   };
 
   /* test route */
@@ -698,6 +775,35 @@ function Editor({ airportId }: { airportId: string }) {
             {testError && <p className="mt-2 text-sm text-danger">{testError}</p>}
           </Section>
 
+          {/* Candidates and graph generation */}
+          <Section title={t('admin.editor.automation.title')} action={<Sparkles className="size-4 text-muted" aria-hidden />}>
+            <p className="mb-2 text-xs text-muted">{t('admin.editor.automation.intro')}</p>
+            <Field label={t('admin.editor.automation.candidatesFile')} hint={candidates ? `${candidates.name} · ${t('admin.editor.automation.candidatesLoaded', { count: candidates.summary.total })}` : undefined}>
+              <input type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={(e) => onCandidatesFile(e.target.files?.[0])} className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-ink" />
+            </Field>
+            {candidatesError && <p className="mt-1 text-sm text-danger">{candidatesError}</p>}
+            {candidates && (
+              <p className="mt-1 text-xs text-muted">
+                {t('admin.editor.automation.kinds', { gates: candidates.summary.byKind.gate, facilities: candidates.summary.byKind.facility, entrances: candidates.summary.byKind.entrance, connectors: candidates.summary.byKind.connector })}
+                {candidates.summary.attribution ? ` · ${candidates.summary.attribution}` : ''}
+              </p>
+            )}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={placeFromCandidates} disabled={!candidates} icon={<FileUp className="size-3.5" aria-hidden />}>
+                {t('admin.editor.automation.placeCandidates')}
+              </Button>
+              <Button size="sm" onClick={generateGraph} loading={busy} disabled={provider.mode !== 'api' || !hasWalkableGeometry} icon={<Sparkles className="size-3.5" aria-hidden />}>
+                {t('admin.editor.automation.generateGraph')}
+              </Button>
+              {genReport && (
+                <Button size="sm" variant="ghost" onClick={() => setGenReportOpen(true)}>
+                  {t('admin.editor.automation.showReport')}
+                </Button>
+              )}
+            </div>
+            <p className="mt-2 text-xs text-muted">{provider.mode !== 'api' ? t('admin.editor.automation.backendOnly') : !hasWalkableGeometry ? t('admin.editor.automation.needsCorridors') : t('admin.editor.automation.generateHint')}</p>
+          </Section>
+
           {/* Layers */}
           <Section title={t('admin.editor.layers.title')} action={<Layers className="size-4 text-muted" aria-hidden />}>
             <div className="grid grid-cols-2 gap-x-3 gap-y-1">
@@ -834,6 +940,77 @@ function Editor({ airportId }: { airportId: string }) {
             <AppLink href={routes.admin.validation(airportId)} className="text-sm text-brand-ink hover:underline">
               {t('admin.common.openValidation')} →
             </AppLink>
+          </div>
+        )}
+      </Sheet>
+
+      <Sheet open={genReportOpen} onClose={() => setGenReportOpen(false)} title={t('admin.editor.automation.report')} side="right">
+        {genReport && (
+          <div className="flex flex-col gap-4 text-sm">
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-1">
+              <dt className="text-muted">{t('admin.editor.layers.nodes')}</dt>
+              <dd className="tabular-nums">{genReport.nodesCreated}</dd>
+              <dt className="text-muted">{t('admin.editor.layers.edges')}</dt>
+              <dd className="tabular-nums">{genReport.edgesCreated}</dd>
+              <dt className="text-muted">{t('admin.editor.automation.replaced')}</dt>
+              <dd className="tabular-nums">{genReport.nodesRemoved} / {genReport.edgesRemoved}</dd>
+              <dt className="text-muted">{t('admin.editor.automation.checkpoints')}</dt>
+              <dd className="tabular-nums">{genReport.checkpointsCreated}</dd>
+              <dt className="text-muted">{t('admin.airports.gates')}</dt>
+              <dd className="tabular-nums">{genReport.attached.gate ?? 0} + {genReport.gatesCreated}</dd>
+              <dt className="text-muted">{t('admin.airports.facilities')}</dt>
+              <dd className="tabular-nums">{genReport.attached.facility ?? 0} + {genReport.facilitiesCreated}</dd>
+            </dl>
+            {genReport.warnings.length > 0 && (
+              <div>
+                <h4 className="mb-1 font-medium">{t('admin.editor.automation.warnings')}</h4>
+                <ul className="flex flex-col gap-1">
+                  {genReport.warnings.map((w, idx) => (
+                    <li key={idx} className="rounded-xl bg-warning/10 p-2">{w}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {genReport.bridgedGaps.length > 0 && (
+              <div>
+                <h4 className="mb-1 font-medium">{t('admin.editor.automation.bridgedGaps')} ({genReport.bridgedGaps.length})</h4>
+                <p className="mb-1 text-xs text-muted">{t('admin.editor.automation.bridgedGapsHint')}</p>
+                <div className="flex flex-wrap gap-1">
+                  {genReport.bridgedGaps.slice(0, 40).map((id) => (
+                    <button key={id} type="button" className="rounded-lg bg-card-2 px-2 py-0.5 font-mono text-[11px] text-brand-ink hover:underline" onClick={() => showEdge(id)}>
+                      {id}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {genReport.zoneChangesForReview.length > 0 && (
+              <div>
+                <h4 className="mb-1 font-medium">{t('admin.editor.automation.review')} ({genReport.zoneChangesForReview.length})</h4>
+                <p className="mb-1 text-xs text-muted">{t('admin.editor.automation.reviewHint')}</p>
+                <div className="flex flex-wrap gap-1">
+                  {genReport.zoneChangesForReview.slice(0, 40).map((id) => (
+                    <button key={id} type="button" className="rounded-lg bg-card-2 px-2 py-0.5 font-mono text-[11px] text-brand-ink hover:underline" onClick={() => showEdge(id)}>
+                      {id}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {genReport.unattached.length > 0 && (
+              <div>
+                <h4 className="mb-1 font-medium">{t('admin.editor.automation.unattached')} ({genReport.unattached.length})</h4>
+                <p className="mb-1 text-xs text-muted">{t('admin.editor.automation.unattachedHint')}</p>
+                <ul className="max-h-48 overflow-y-auto font-mono text-[11px]">
+                  {genReport.unattached.slice(0, 60).map((u, idx) => (
+                    <li key={idx}>
+                      {u.kind} {u.id ?? ''} {u.floorId ?? ''}
+                      {u.reason ? <span className="text-muted"> · {u.reason}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </Sheet>

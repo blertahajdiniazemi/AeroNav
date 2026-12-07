@@ -67,3 +67,28 @@ test('administrators can replace their password and sign in with the new one', a
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByText('Airports in registry')).toBeVisible();
 });
+
+test('map editor places converter candidates as unconnected nodes and explains that generation needs the backend', async ({ page }) => {
+  await login(page);
+  await nav(page, 'Map editor');
+  await page.getByLabel('Airport', { exact: true }).selectOption({ index: 1 });
+  await expect(page.locator('.maplibregl-canvas').first()).toBeVisible();
+  await page.waitForTimeout(1500);
+  const summary = page.locator('dl').filter({ hasText: 'Nodes' }).last();
+  const nodesBefore = Number((await summary.locator('dd').first().textContent()) ?? '0');
+  await page.getByLabel('Candidates file').setInputFiles('e2e/fixtures/demo.candidates.geojson');
+  await expect(page.getByText('5 candidates')).toBeVisible();
+  await expect(page.getByText('2 gates · 1 facilities · 1 entrances · 1 connectors')).toBeVisible();
+  const generate = page.getByRole('button', { name: 'Generate routing graph' });
+  await expect(generate).toBeDisabled();
+  await expect(page.getByText('Available when the dashboard is connected to the AeroNav backend.')).toBeVisible();
+  await page.getByRole('button', { name: 'Place as nodes' }).click();
+  await expect(page.getByText('Placed 1 gates, 1 facilities, 1 entrances and 1 connectors.', { exact: false })).toBeVisible();
+  await expect(page.getByText('1 candidates skipped', { exact: false })).toBeVisible();
+  await expect(page.getByText('Unsaved changes')).toBeVisible();
+  // gate Z9 + pharmacy + entrance + two stairs nodes (one per level)
+  await expect(summary.locator('dd').first()).toHaveText(String(nodesBefore + 5));
+  await expect(page.getByText('Node properties')).toBeVisible();
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.getByText('Draft saved.')).toBeVisible();
+});

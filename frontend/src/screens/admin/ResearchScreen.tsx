@@ -114,7 +114,21 @@ export function ResearchScreen() {
             },
             { key: 'size', label: t('admin.research.filters.size'), render: (r) => (r.size ? t(`admin.research.size.${r.size}`) : <Unknown t={t} />) },
             { key: 'publicMap', label: t('admin.research.columns.publicMap'), render: (r) => (r.publicMap ? t(`common.labels.${r.publicMap}`) : <Unknown t={t} />) },
-            { key: 'osm', label: t('admin.research.columns.osmIndoor'), render: (r) => (r.osmIndoor ? t(`admin.research.osm.${r.osmIndoor}`) : <Unknown t={t} />) },
+            {
+              key: 'osm',
+              label: t('admin.research.columns.osmIndoor'),
+              render: (r) => (
+                <div className="min-w-40">
+                  {r.osmIndoor ? t(`admin.research.osm.${r.osmIndoor}`) : <Unknown t={t} />}
+                  {r.osmSurvey && (
+                    <p className="text-xs text-muted">
+                      {t('admin.research.survey.summary', { features: r.osmSurvey.features ?? 0, levels: r.osmSurvey.levels.length, gates: r.osmSurvey.gatesWithCode ?? 0 })}
+                      {!r.osmIndoor && r.osmSurvey.suggestedCoverage ? ` · ${t('admin.research.survey.suggested', { value: t(`admin.research.osm.${r.osmSurvey.suggestedCoverage}`) })}` : ''}
+                    </p>
+                  )}
+                </div>
+              ),
+            },
             { key: 'gates', label: t('admin.research.columns.gates'), render: (r) => (r.mappedGates ?? <Unknown t={t} />) },
             { key: 'facilities', label: t('admin.research.columns.facilities'), render: (r) => (r.mappedFacilities ?? <Unknown t={t} />) },
             { key: 'plans', label: t('admin.research.columns.floorPlans'), render: (r) => (r.floorPlans ? t(`admin.research.floorPlans.${r.floorPlans}`) : <Unknown t={t} />) },
@@ -147,6 +161,12 @@ export function ResearchScreen() {
               void save();
             }}
           >
+            {editing.osmSurvey && (
+              <p className="rounded-xl bg-card-2 p-2 text-xs text-muted">
+                {t('admin.research.survey.detail', { date: editing.osmSurvey.fetchedAt ? editing.osmSurvey.fetchedAt.slice(0, 10) : t('admin.research.unknown'), radius: editing.osmSurvey.radiusM ?? 0, features: editing.osmSurvey.features ?? 0, levels: editing.osmSurvey.levels.length, gates: editing.osmSurvey.gatesWithCode ?? 0, candidates: editing.osmSurvey.candidates ?? 0 })}{' '}
+                {t('admin.research.survey.hint')}
+              </p>
+            )}
             <div className="grid gap-3 sm:grid-cols-2">
               <EnumSelect t={t} label={t('admin.research.filters.size')} value={editing.size as (typeof SIZES)[number] | null} onChange={(v) => set('size', v)} values={SIZES} labelFor={(v) => t(`admin.research.size.${v}`)} />
               <EnumSelect t={t} label={t('admin.research.columns.publicMap')} value={editing.publicMap} onChange={(v) => set('publicMap', v)} values={YES_NO} labelFor={(v) => t(`common.labels.${v}`)} />

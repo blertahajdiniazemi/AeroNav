@@ -19,7 +19,7 @@ import {
   type ApiResearchRow,
   type ApiSource,
 } from './api-mapping';
-import { AdminError, type AdminProvider, type AdminUser, type CommunityReport, type ImportRecord } from './types';
+import { AdminError, type AdminProvider, type AdminUser, type CommunityReport, type GenerateGraphResult, type ImportRecord } from './types';
 
 const TOKEN_KEY = 'aeronav.admin.token';
 
@@ -75,6 +75,7 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
     getDraft: (id) => call<MapPackage>(`${airportPath(id)}/draft`).catch((e: AdminError) => (e.status === 404 ? null : Promise.reject(e))),
     createDraft: (id) => call<MapPackage>(`${airportPath(id)}/draft`),
     saveDraft: (id, pkg) => send<MapPackage>(`${airportPath(id)}/draft`, 'PUT', pkg),
+    generateGraph: (id, options) => send<GenerateGraphResult>('/admin/maps/generate-graph', 'POST', { airportId: id, floorIds: options.floorIds ?? null, candidates: options.candidates ?? null, replaceGenerated: options.replaceGenerated ?? true, sourceRef: options.sourceRef ?? null }),
     listSources: async () => (await call<ApiSource[]>('/admin/sources')).map(sourceFromApi),
     async saveSource(source) {
       const body = sourceToApi(source);

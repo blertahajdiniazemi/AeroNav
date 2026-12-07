@@ -57,14 +57,21 @@ python backend/scripts/osm_indoor_import.py --input overpass.json --out tia-indo
 python backend/scripts/osm_indoor_import.py --fetch --iata TIA --out tia-indoor.geojson
 ```
 
+A coverage survey of all registry airports (counts only, no geometry) is written by
+`backend/scripts/survey_osm_indoor.py` to `data/airports/osm-indoor-coverage.json`; the seed and the
+research dashboard read it as a *suggestion* for the field "OSM indoor coverage" (a reviewer's own
+value is never overwritten). The committed file is empty until the survey has been run from a machine
+that can reach `overpass-api.de` (one query per airport, 5 s apart).
+
 It maps `indoor=level` → `building`, `indoor=corridor|area` → `corridor`, `indoor=room` → `room`
 (`room=security_check`, passport or customs rooms → `checkpoint_area`), `indoor=wall` / `barrier=wall`
 → `wall`, resolves `level=*` values such as `0;1` or `-1-2` to one feature per level (`floorId`
 `L<level>`; half levels are skipped with a warning), keeps multipolygon holes and the `name`,
 `name:en|sq|de`, `wheelchair` and facility `category` tags. Points are **not** placed automatically:
 gates (`aeroway=gate` with `ref`), entrances and facility candidates (amenity/shop/room tags mapped to
-the AeroNav facility categories) are written to a `*.candidates.geojson` sidecar for the GIS
-administrator to place in the map editor. The output carries the ODbL attribution, the summary
+the AeroNav facility categories) and vertical connectors (`highway=elevator`, `highway=steps`,
+`conveying=*` escalators with their `level` list) are written to a `*.candidates.geojson` sidecar that
+the map editor loads (section 5). The output carries the ODbL attribution, the summary
 suggests a value for the research field "OSM indoor coverage", and the script prints the source
 registration (`OpenStreetMap contributors`, `ODbL-1.0`, attribution required) that a data reviewer
 must approve before the import is allowed. Fetched raw answers are kept next to the output for
@@ -81,6 +88,35 @@ yet are created from the level number). Each import is recorded with its source 
 check can follow it.
 
 ## 5. Build the routing graph in the map editor
+
+### 5a. Semi-automatic: candidates and the graph generator
+
+With corridor polygons (or at least building and room polygons) in the draft, most of the graph can
+be derived. In the editor's **Candidates & graph generation** panel:
+
+1. **Load the candidates file** (`*.candidates.geojson` from the converter). *Place as nodes* creates
+   gates (status `unknown`, never `open`), facilities (source = the draft's first source), entrances
+   and lift/escalator/stairs nodes on every level they serve, with the vertical edges between the
+   levels (escalators with a `direction` tag become one-way). Nothing is connected to corridors yet;
+   candidates without a floor, gate code or known category are skipped and counted.
+2. **Generate routing graph** (backend only) saves the draft and calls
+   `POST /api/v1/admin/maps/generate-graph`. Per floor the server computes the centreline of the
+   walkable area (corridor and checkpoint-area polygons, or the building footprint minus rooms),
+   bridges gaps between separate corridor polygons through wall openings without ever crossing a wall,
+   a room, a restricted area, the building outline (except at an entrance) or a zone boundary outside a
+   checkpoint area, attaches gates, facilities, entrances, connectors and your hand-made nodes without
+   crossing walls (rooms are entered through door gaps), assigns zones from the zone polygons and turns
+   every zone change inside a checkpoint area into a one-way checkpoint edge with a checkpoint record
+   named after the area. Deboarding flows (airside → arrivals) become one-way doors; any other zone
+   change is listed for review. Generated elements carry `auto_`/`autoe_`/`autocp_` ids and are
+   replaced on the next run; hand-made nodes and edges are kept and connected.
+3. **Read the report**: bridged gaps (confirm on site), zone changes to review, unattached elements,
+   warnings. Click an id to jump to it. Then validate (section 6).
+
+The generator is a drafting aid, not a survey: walk the generated routes before publishing, and draw
+checkpoint areas and zones first, otherwise security and passport control cannot be derived.
+
+### 5b. By hand
 
 **Map editor** → airport. Work floor by floor:
 

@@ -9,6 +9,9 @@ Honest list of what the current system does not do, or does only partially.
 * Registry data for real airports was compiled from Wikipedia/Wikidata, OurAirports, `airportsdata`
   and operator websites on 2026-12-07; 13 records are `partially_verified` because the operator site
   could not be fetched (see `data/airports/SOURCES.md`). Passenger statistics are secondary-source values.
+* The OpenStreetMap coverage survey (`data/airports/osm-indoor-coverage.json`) has not been run yet:
+  the development environment could not reach `overpass-api.de`. Until it is run from a machine with
+  access, the research dashboard shows "unknown" for OSM indoor coverage and no survey counts.
 * Translations were produced during development and need review by native Albanian and German
   speakers before a public launch.
 
@@ -41,10 +44,16 @@ Honest list of what the current system does not do, or does only partially.
 
 * **Demo mode** (no backend) keeps everything in memory: changes are lost on reload.
 * The map editor is single-user; concurrent edits of the same draft are last-write-wins.
-* GeoJSON import handles polygons and walls; points (gates, entrances, OSM POI nodes) are not placed
-  automatically. The OpenStreetMap converter writes them to a candidates file for the editor, but the
-  editor does not load that file yet, so candidates are placed by hand. IMDF/CityGML/CAD imports are
-  not supported, and the converter skips half levels (`level=0.5`).
+* GeoJSON import handles polygons and walls; points come from the converter's candidates file, which the
+  editor places as unconnected nodes (gates with status `unknown`). The graph generator connects them
+  only when the backend is available (demo mode cannot generate). IMDF/CityGML/CAD imports are not
+  supported, and the converter skips half levels (`level=0.5`).
+* The graph generator derives corridor centrelines, so wide halls get a single centreline and gates on
+  both sides connect to it with straight spurs. It bridges gaps between corridor polygons across
+  unmapped floor space (reported as "bridged gaps"), never across walls, rooms, the building outline or
+  a zone boundary outside a checkpoint area. Moving walkways, shuttles and skybridges between separate
+  buildings cannot be derived and are added by hand; facility names generated from a category carry the
+  editor's current language only (the backend fills all three languages).
 * Analytics: in demo mode the counters are session-local and labelled as demonstration data. Against the
   backend only anonymous route computations are counted; searches, offline downloads and category
   popularity are shown as "not tracked by the server" rather than as zero.

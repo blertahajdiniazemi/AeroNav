@@ -1,0 +1,10 @@
+{
+  "schema": "aeronav.osm-indoor-coverage/1",
+  "generatedAt": null,
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "method": "One Overpass query per airport (indoor=*, aeroway=gate/terminal, door, entrance, level+amenity/shop/tourism, elevators, steps) for a square bounding box around the registry coordinates; converted with backend/app/gis/osm_indoor.py. Counts only; no geometry is stored here. The coverage value is a suggestion that a data reviewer confirms in the research dashboard.",
+  "coverageRule": "none = no indoor polygons; good = at least 25 indoor polygons on at least 2 levels; otherwise partial",
+  "status": "not yet surveyed: run `python backend/scripts/survey_osm_indoor.py` from a machine that can reach overpass-api.de and commit the result",
+  "airports": {},
+  "failures": {}
+}

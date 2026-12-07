@@ -158,6 +158,33 @@ await step('admin editor loads draft', async () => {
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `${out}/11-admin-editor.png` });
 });
+await step('admin generates the routing graph from the demo corridors and the draft is restored afterwards', async () => {
+  const before = await api('GET', '/admin/airports/demo/draft');
+  try {
+    const generate = page.getByRole('button', { name: 'Generate routing graph' });
+    await generate.waitFor({ timeout: 10000 });
+    if (await generate.isDisabled()) throw new Error('generate button disabled although the backend is connected');
+    await generate.click();
+    await page.getByText('Routing graph generated.').waitFor({ timeout: 60000 });
+    const report = dialog().filter({ hasText: 'Generation report' });
+    await report.waitFor({ timeout: 10000 });
+    const text = await report.textContent();
+    if (!/Nodes\s*\d+/.test(text) || !/Checkpoints\s*[1-9]/.test(text)) throw new Error(`unexpected report: ${text.slice(0, 200)}`);
+    await page.screenshot({ path: `${out}/11b-admin-generate-graph.png` });
+    await page.keyboard.press('Escape');
+    const after = await api('GET', '/admin/airports/demo/draft');
+    const generated = after.nodes.filter((n) => n.id.startsWith('auto_')).length;
+    if (generated < 100) throw new Error(`only ${generated} generated nodes`);
+    if (!after.nodes.some((n) => n.id === before.nodes[0].id)) throw new Error('hand-made nodes were dropped');
+    const validation = await api('POST', '/admin/maps/validate', { airportId: 'demo' });
+    const rules = validation.errors.map((e) => e.rule);
+    if (rules.includes('edge_crosses_wall') || rules.includes('zone_transition_without_checkpoint')) throw new Error(`validation errors: ${rules.join(', ')}`);
+    const audit = await api('GET', '/admin/audit?action=map.generate_graph&limit=1');
+    if (!audit.length || audit[0].details.nodesCreated !== generated) throw new Error('audit entry missing or inconsistent');
+  } finally {
+    await api('PUT', '/admin/airports/demo/draft', before);
+  }
+});
 await step('admin imports/research/community/users render', async () => {
   for (const l of ['Data imports', 'Mapping research', 'Community reports', 'Users & roles', 'Flight integrations', 'Analytics', 'Partners']) { await nav(l); await page.waitForTimeout(800); }
   await page.screenshot({ path: `${out}/12-admin-users.png` });

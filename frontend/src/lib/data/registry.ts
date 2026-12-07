@@ -1,5 +1,6 @@
 import type { AirportRecord, AirportSize, OperatingStatus } from '@/lib/map-package/types';
 import registry from '../../../../data/airports/airports.json';
+import coverageFile from '../../../../data/airports/osm-indoor-coverage.json';
 import aliasFile from '../../../../data/airports/search-aliases.json';
 
 /** Shape of `data/airports/airports.json` (research registry seed). */
@@ -72,3 +73,17 @@ export function toAirportRecord(r: RegistryAirport): AirportRecord {
 export const registryAirports: AirportRecord[] = (registry as { airports: RegistryAirport[] }).airports.map(toAirportRecord);
 export const registryExtras: Record<string, RegistryAirport> = Object.fromEntries((registry as { airports: RegistryAirport[] }).airports.map((a) => [a.iata, a]));
 export const searchAliases: Record<string, string[]> = (aliasFile as { aliases: Record<string, string[]> }).aliases;
+
+/** One entry of `data/airports/osm-indoor-coverage.json` (backend/scripts/survey_osm_indoor.py): counts only, no geometry. */
+export interface OsmCoverageEntry {
+  iata: string;
+  fetchedAt?: string;
+  radiusM?: number;
+  features?: number;
+  levels?: string[];
+  gatesWithCode?: number;
+  candidates?: number;
+  suggestedOsmIndoorCoverage?: string;
+}
+const coverage = coverageFile as { schema?: string; airports?: Record<string, OsmCoverageEntry> };
+export const osmCoverageSurvey: Record<string, OsmCoverageEntry> = coverage.schema === 'aeronav.osm-indoor-coverage/1' ? (coverage.airports ?? {}) : {};

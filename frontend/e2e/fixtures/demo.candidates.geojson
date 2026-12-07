@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "attribution": "Fictional test data for the AeroNav demo airport (not OpenStreetMap)",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate": "gate",
+        "code": "Z9",
+        "levels": [
+          1
+        ],
+        "osmId": "fixture/1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.00053899,
+          0.0010129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate": "facility",
+        "category": "pharmacy",
+        "levels": [
+          0
+        ],
+        "name": "Demo pharmacy",
+        "name:sq": "Farmacia demo",
+        "name:de": "Demo-Apotheke",
+        "wheelchair": "yes",
+        "osmId": "fixture/2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.00035932,
+          0.00027131
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate": "entrance",
+        "levels": [
+          0
+        ],
+        "name": "Fixture entrance",
+        "osmId": "fixture/3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.00053899,
+          0.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate": "connector",
+        "connectorType": "stairs",
+        "levels": [
+          0,
+          1
+        ],
+        "osmId": "fixture/4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.00035932,
+          0.00036175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate": "gate",
+        "levels": [
+          1
+        ],
+        "osmId": "fixture/5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.00062882,
+          0.0010129
+        ]
+      }
+    }
+  ]
+}

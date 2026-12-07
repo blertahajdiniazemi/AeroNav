@@ -6,16 +6,19 @@ from sqlalchemy import select
 
 from app.api.admin.common import iso, parse_date
 from app.api.deps import DbSession, airport_or_404, request_id_of, require_role
+from app.config import get_settings
 from app.core.audit import record_audit
 from app.models import Airport, AirportResearch, User
 from app.schemas.admin import ResearchUpdate
+from app.services.research_survey import load_osm_coverage_survey, survey_summary
 
 router = APIRouter(prefix="/admin/research", tags=["admin: research"], dependencies=[Depends(require_role("data_reviewer"))])
 Reviewer = Depends(require_role("data_reviewer"))
 
 
-def research_to_dict(row: AirportResearch | None, airport: Airport) -> dict:
+def research_to_dict(row: AirportResearch | None, airport: Airport, survey: dict[str, dict] | None = None) -> dict:
     base = {
+        "osmSurvey": survey_summary((survey or {}).get(airport.iata.upper())) if not airport.fictional else None,
         "airportId": airport.id, "iata": airport.iata, "name": airport.name, "country": airport.country, "countryCode": airport.country_code,
         "mappingStatus": airport.mapping_status, "navigationAvailable": airport.navigation_available, "fictional": airport.fictional,
         "publicMapAvailable": None, "osmIndoorCoverage": None, "mappedGates": None, "mappedFacilities": None, "floorPlansAvailable": None,
@@ -36,7 +39,8 @@ def research_to_dict(row: AirportResearch | None, airport: Airport) -> dict:
 @router.get("")
 def list_research(db: DbSession) -> list[dict]:
     rows = {r.airport_id: r for r in db.scalars(select(AirportResearch)).all()}
-    return [research_to_dict(rows.get(a.id), a) for a in db.scalars(select(Airport).order_by(Airport.name)).all()]
+    survey = load_osm_coverage_survey(get_settings().data_dir)
+    return [research_to_dict(rows.get(a.id), a, survey) for a in db.scalars(select(Airport).order_by(Airport.name)).all()]
 
 
 @router.put("/{ident}")

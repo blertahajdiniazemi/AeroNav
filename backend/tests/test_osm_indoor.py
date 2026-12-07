@@ -6,7 +6,7 @@ import json
 import pytest
 
 from app.gis.geojson_import import import_geojson
-from app.gis.osm_indoor import OSM_ATTRIBUTION, convert_overpass, facility_category, kind_for, overpass_query, parse_levels
+from app.gis.osm_indoor import OSM_ATTRIBUTION, bbox_around, connector_type, convert_overpass, facility_category, kind_for, overpass_query, parse_levels
 
 
 def _square(x: float, y: float, size: float = 0.0004) -> list[dict[str, float]]:
@@ -131,3 +131,61 @@ def test_overpass_query_covers_indoor_tags_and_gates():
     query = overpass_query(41.41, 19.71, 41.42, 19.72)
     assert query.startswith("[out:json]") and 'nwr["indoor"](41.410000,19.710000,41.420000,19.720000);' in query
     assert '"aeroway"="gate"' in query and query.rstrip().endswith("out body geom;")
+
+
+def test_connector_candidates_for_elevators_stairs_and_escalators():
+    assert connector_type({"highway": "elevator"}) == ("elevator", None)
+    assert connector_type({"highway": "steps"}) == ("stairs", None)
+    assert connector_type({"highway": "steps", "conveying": "forward", "incline": "up"}) == ("escalator", "up")
+    assert connector_type({"highway": "steps", "conveying": "backward", "incline": "up"}) == ("escalator", "down")
+    assert connector_type({"highway": "steps", "conveying": "reversible"}) == ("escalator", None)
+    assert connector_type({"indoor": "room", "room": "stairs"}) == ("stairs", None)
+    assert connector_type({"amenity": "toilets"}) is None
+    data = {"elements": [
+        {"type": "node", "id": 1, "lon": 0.1, "lat": 0.1, "tags": {"highway": "elevator", "level": "0;1;2", "wheelchair": "yes"}},
+        {"type": "way", "id": 2, "tags": {"highway": "steps", "level": "0;1", "conveying": "forward", "incline": "up"}, "geometry": [{"lon": 0.1, "lat": 0.1}, {"lon": 0.1001, "lat": 0.1}]},
+        {"type": "node", "id": 3, "lon": 0.2, "lat": 0.2, "tags": {"highway": "elevator"}},
+    ]}
+    result = convert_overpass(data)
+    connectors = {c["properties"]["osmId"]: c["properties"] for c in result.candidates if c["properties"]["candidate"] == "connector"}
+    assert connectors["node/1"]["connectorType"] == "elevator" and connectors["node/1"]["levels"] == [0, 1, 2]
+    assert connectors["way/2"]["connectorType"] == "escalator" and connectors["way/2"]["direction"] == "up" and connectors["way/2"]["levels"] == [0, 1]
+    assert "levels" not in connectors["node/3"] and any("node/3" in w for w in result.warnings)
+    assert result.summary["candidates"] == {"connector": 3}
+
+
+def test_bbox_around_is_a_square_in_metres():
+    south, west, north, east = bbox_around(41.4147, 19.7206, 1000)
+    assert 0.0180 < north - south < 0.0182 and 0.0239 < east - west < 0.0241  # 2 km tall; wider in degrees at 41° N
+
+
+def test_survey_runs_offline_with_an_injected_fetcher(overpass, tmp_path):
+    import sys
+
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
+    from survey_osm_indoor import run_survey
+
+    airports = [
+        {"iata": "AAA", "size": "small", "latitude": 0.1, "longitude": 0.1},
+        {"iata": "BBB", "size": "hub", "latitude": 0.2, "longitude": 0.2},
+        {"iata": "CCC", "size": "medium"},
+    ]
+    calls: list[str] = []
+
+    def fetcher(query: str) -> dict:
+        calls.append(query)
+        if "0.173" in query:  # BBB's bounding box (0.2 ± 3000 m) → simulate an Overpass outage
+            raise OSError("boom")
+        return overpass
+
+    waits: list[float] = []
+    doc = run_survey(airports, fetcher, work_dir=tmp_path / "work", pause_s=5, sleep=waits.append)
+    assert doc["schema"] == "aeronav.osm-indoor-coverage/1" and "OpenStreetMap contributors" in doc["attribution"]
+    assert set(doc["airports"]) == {"AAA"} and set(doc["failures"]) == {"BBB", "CCC"}
+    entry = doc["airports"]["AAA"]
+    assert entry["radiusM"] == 800 and entry["features"] == 8 and entry["levels"] == ["L0", "L1"] and entry["gateCodes"] == ["A1"] and entry["suggestedOsmIndoorCoverage"] == "partial"
+    assert waits == [5] and len(calls) == 2  # one pause between the two queries; CCC has no coordinates and is skipped
+    assert (tmp_path / "work" / "AAA.geojson").exists() and (tmp_path / "work" / "AAA.candidates.geojson").exists() and (tmp_path / "work" / "AAA.overpass.json").exists()
+    # a later run keeps earlier results and clears a failure once the airport succeeds
+    doc2 = run_survey([airports[1]], lambda q: overpass, existing=doc)
+    assert set(doc2["airports"]) == {"AAA", "BBB"} and set(doc2["failures"]) == {"CCC"}

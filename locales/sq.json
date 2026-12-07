@@ -1177,6 +1177,33 @@
         "room": "Dhomë / dyqan",
         "wall": "Mur",
         "void": "Boshllëk (jo i kalueshëm)"
+      },
+      "automation": {
+        "title": "Kandidatët dhe gjenerimi i grafit",
+        "intro": "Ngarko skedarin *.candidates.geojson që shkruan konvertuesi i OpenStreetMap për të vendosur portat, shërbimet, hyrjet dhe ashensorët, shkallët lëvizëse e shkallët si nyje. Gjeneruesi nxjerr më pas vijat qendrore nga poligonet e korridoreve dhe lidh gjithçka.",
+        "candidatesFile": "Skedari i kandidatëve",
+        "candidatesLoaded": "{count} kandidatë",
+        "candidatesInvalid": "Ky nuk është skedar kandidatësh nga konvertuesi i OpenStreetMap (asnjë element me veti candidate).",
+        "kinds": "{gates} porta · {facilities} shërbime · {entrances} hyrje · {connectors} lidhje vertikale",
+        "placeCandidates": "Vendos si nyje",
+        "placed": "U vendosën {gates} porta, {facilities} shërbime, {entrances} hyrje dhe {connectors} lidhje vertikale. Ende nuk janë të lidhura: gjenero grafin ose lidhi me dorë.",
+        "skipped": "{count} kandidatë u kapërcyen (pa kat, pa kod porte, kategori e panjohur ose tashmë ekzistojnë).",
+        "generateGraph": "Gjenero grafin e rrugëzimit",
+        "generateHint": "Nxjerr vijat qendrore nga poligonet e korridoreve të çdo kati, lidh portat, shërbimet, hyrjet dhe lidhjet vertikale pa kaluar mure dhe krijon skaje kontrolli aty ku zona e sigurisë ndryshon brenda një zone kontrolli. Elementet e gjeneruara më parë zëvendësohen; nyjet dhe skajet e bëra me dorë ruhen dhe lidhen.",
+        "backendOnly": "E disponueshme kur paneli është i lidhur me backend-in e AeroNav.",
+        "needsCorridors": "Vizato ose importo fillimisht poligone korridoresh ose ndërtese.",
+        "generated": "Grafi i rrugëzimit u gjenerua. Shqyrto raportin, pastaj valido.",
+        "report": "Raporti i gjenerimit",
+        "showReport": "Shfaq raportin",
+        "replaced": "Nyje / skaje të zëvendësuara",
+        "checkpoints": "Pika kontrolli",
+        "warnings": "Paralajmërime",
+        "bridgedGaps": "Hapësira të kapërcyera",
+        "bridgedGapsHint": "Lidhje përmes hapësirës së pahartuar midis poligoneve të korridoreve. Konfirmoji në terren ose hartëzo sallën si korridor.",
+        "review": "Ndryshime zonash për shqyrtim",
+        "reviewHint": "Skaje që ndryshojnë zonën e sigurisë jashtë një zone kontrolli. Vizato zonën e kontrollit, korrigjo zonat ose fshi skajin.",
+        "unattached": "Të palidhura",
+        "unattachedHint": "Elemente që s'mund të lidheshin pa kaluar një mur ose që janë shumë larg një korridori. Vendosi dhe lidhi me dorë."
       }
     },
     "imports": {
@@ -1390,6 +1417,12 @@
         "high": "E lartë",
         "medium": "Mesatare",
         "low": "E ulët"
+      },
+      "survey": {
+        "summary": "OpenStreetMap: {features} elemente të brendshme në {levels} nivel(e), {gates} porta me kod",
+        "suggested": "sugjerim: {value}",
+        "detail": "Anketim OpenStreetMap ({date}, {radius} m rreth aeroportit): {features} elemente të brendshme, {levels} nivel(e), {gates} porta me kod, {candidates} kandidatë pikësorë.",
+        "hint": "Numra nga OpenStreetMap (ODbL). Vlera e mbulimit është sugjerim; konfirmoje pasi të shikosh të dhënat."
       }
     },
     "community": {

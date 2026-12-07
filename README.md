@@ -125,6 +125,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev
 | `python3 data/demo/build_demo_airport.py` | Regenerate the fictional demo airport |
 | `python backend/scripts/generate_routing_fixtures.py` | Regenerate cross-engine routing fixtures |
 | `python backend/scripts/osm_indoor_import.py --input overpass.json --out x.geojson` | Convert OpenStreetMap indoor data (Overpass JSON) to the import format; `--fetch --iata TIA` downloads the extract (ODbL, source must be registered and approved first) |
+| `python backend/scripts/survey_osm_indoor.py [--iata TIA PRN]` | Survey OpenStreetMap indoor coverage for the registry airports into `data/airports/osm-indoor-coverage.json` (needs access to overpass-api.de; one query per airport, 5 s apart) |
 | `python backend/scripts/export_schema.py` | Export the map package JSON Schema |
 
 ## Documentation

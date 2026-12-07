@@ -13,8 +13,9 @@ from app.api.deps import DbSession, airport_or_404, request_id_of, require_role
 from app.core.audit import record_audit
 from app.core.errors import InvalidGeometryError, InvalidRequestError, LicenceBlockedError, NotFoundError
 from app.gis.geojson_import import ImportResult, import_geojson
+from app.gis.graph_from_corridors import GenerationOptions, GenerationReport, generate_graph
 from app.models import DataImport, User
-from app.schemas.admin import PublishRequest, RollbackRequest, ValidateRequest
+from app.schemas.admin import GenerateGraphRequest, PublishRequest, RollbackRequest, ValidateRequest
 from app.services.versions import get_draft, list_versions, mutate_draft, publish_draft, rollback_to_version, validate_version, version_to_dict
 
 router = APIRouter(prefix="/admin/maps", tags=["admin: maps"])
@@ -93,6 +94,29 @@ def list_imports(db: DbSession, airportId: str | None = Query(None, alias="airpo
         airport = airport_or_404(db, airportId)
         stmt = stmt.where(DataImport.airport_id == airport.id)
     return [import_to_dict(i) for i in db.scalars(stmt).all()]
+
+
+@router.post("/generate-graph", dependencies=[GisAdmin], summary="Derive a routing graph from the draft's corridor polygons")
+def generate_graph_endpoint(body: GenerateGraphRequest, db: DbSession, request: Request, user: User = GisAdmin) -> dict:
+    """Replaces previously generated (``auto_``) elements, keeps manual work, attaches gates, facilities and candidates.
+
+    The result is a draft that still has to pass validation and human review; nothing is published here.
+    """
+    airport = airport_or_404(db, body.airport_id)
+    if body.candidates is not None and (not isinstance(body.candidates.get("features"), list) or len(body.candidates["features"]) > 20000):
+        raise InvalidRequestError("candidates must be a GeoJSON FeatureCollection with at most 20000 features.")
+    options = GenerationOptions(floor_ids=body.floor_ids, replace_generated=body.replace_generated, source_ref=body.source_ref or "osm", max_edge_m=body.max_edge_m, min_spur_m=body.min_spur_m)
+
+    def mutate(package: dict) -> GenerationReport:
+        report = generate_graph(package, options, body.candidates)
+        if report.nodes_created == 0:
+            raise InvalidGeometryError("No routing graph could be generated: the draft has no corridor or building polygons on the requested floors.", details={"warnings": report.warnings[:50]})
+        return report
+
+    draft, report = mutate_draft(db, airport, user.id, mutate)
+    record_audit(db, user_id=user.id, action="map.generate_graph", target_type="map_version", target_id=str(draft.id), details={"airportId": airport.id, "nodesCreated": report.nodes_created, "edgesCreated": report.edges_created, "floors": body.floor_ids, "candidates": len((body.candidates or {}).get("features", []))}, request_id=request_id_of(request))
+    db.commit()
+    return {"draftVersionId": str(draft.id), "report": report.to_dict(), "draft": draft.package}
 
 
 @router.post("/validate", dependencies=[GisAdmin], summary="Validate the draft and compute the readiness score")

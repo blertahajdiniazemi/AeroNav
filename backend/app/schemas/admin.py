@@ -171,6 +171,18 @@ class PublishRequest(CamelModel):
     changelog: str | None = Field(default=None, max_length=4000)
 
 
+class GenerateGraphRequest(CamelModel):
+    """Semi-automatic routing graph from the draft's corridor polygons (see app.gis.graph_from_corridors)."""
+
+    airport_id: str
+    floor_ids: list[str] | None = None
+    candidates: dict[str, Any] | None = Field(default=None, description="Optional GeoJSON FeatureCollection of gate/facility/entrance/connector candidates (OSM converter output)")
+    replace_generated: bool = True
+    source_ref: str | None = Field(default=None, max_length=80, description="Source reference recorded on facilities created from candidates")
+    max_edge_m: float = Field(default=25.0, ge=5, le=100)
+    min_spur_m: float = Field(default=3.0, ge=0.5, le=20)
+
+
 class RollbackRequest(CamelModel):
     airport_id: str
     version_id: str

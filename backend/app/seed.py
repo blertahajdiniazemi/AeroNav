@@ -26,6 +26,7 @@ from app.models import Airport, AirportResearch, DataLicense, MapSource, MapVers
 from app.models.base import LICENSING_STATUSES, MAPPING_STATUSES, OPERATING_STATUSES
 from app.schemas.map_package import MapPackage
 from app.services.packages import ensure_facility_categories
+from app.services.research_survey import load_osm_coverage_survey
 from app.services.versions import get_draft, publish_draft, validate_version
 
 log = logging.getLogger("aeronav.seed")
@@ -215,7 +216,7 @@ def seed_registry(db: Session, data_dir: Path) -> int:
     return created
 
 
-def seed_research_rows(db: Session) -> int:
+def seed_research_rows(db: Session, data_dir: Path | None = None) -> int:
     have = set(db.scalars(select(AirportResearch.airport_id)).all())
     created = 0
     for airport in db.scalars(select(Airport)).all():
@@ -223,7 +224,33 @@ def seed_research_rows(db: Session) -> int:
             db.add(AirportResearch(airport_id=airport.id))  # every field NULL = unknown
             created += 1
     db.flush()
+    if data_dir is not None:
+        apply_osm_coverage_survey(db, data_dir)
     return created
+
+
+def apply_osm_coverage_survey(db: Session, data_dir: Path) -> int:
+    """Fill the research field "OSM indoor coverage" from the survey where nobody has set it yet.
+
+    The survey value is a suggestion derived from OpenStreetMap counts; a reviewer's own value is never overwritten.
+    Fictional airports are skipped: they have no OpenStreetMap data by definition.
+    """
+    survey = load_osm_coverage_survey(data_dir)
+    if not survey:
+        return 0
+    updated = 0
+    for airport in db.scalars(select(Airport)).all():
+        entry = survey.get(airport.iata.upper())
+        if entry is None or airport.fictional:
+            continue
+        research = db.get(AirportResearch, airport.id)
+        suggested = entry.get("suggestedOsmIndoorCoverage")
+        if research is None or research.osm_indoor_coverage not in (None, "unknown") or suggested not in ("none", "partial", "good"):
+            continue
+        research.osm_indoor_coverage = str(suggested)
+        updated += 1
+    db.flush()
+    return updated
 
 
 def seed(db: Session, data_dir: Path | None = None) -> dict[str, object]:
@@ -237,7 +264,7 @@ def seed(db: Session, data_dir: Path | None = None) -> dict[str, object]:
     demo = seed_demo_airport(db, data_dir, admin)
     db.commit()
     registry_created = seed_registry(db, data_dir)
-    research_created = seed_research_rows(db)
+    research_created = seed_research_rows(db, data_dir)
     db.commit()
     summary = {"admin": admin.email, "demoAirport": demo.iata if demo else None, "registryCreated": registry_created, "researchRowsCreated": research_created, "airports": db.scalar(select(Airport.id).limit(1)) is not None}
     return summary

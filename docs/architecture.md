@@ -133,8 +133,18 @@ See `backend/README.md` for the module layout. Key decisions:
 * **GIS imports.** `app/gis/geojson_import.py` takes any WGS84 GeoJSON with a floor and a kind
   property, repairs geometry and creates missing floors. `app/gis/osm_indoor.py` (CLI
   `scripts/osm_indoor_import.py`) converts OpenStreetMap Simple Indoor Tagging into that format,
-  separates point candidates (gates, entrances, facilities) for the editor and carries the ODbL
-  attribution; the OpenStreetMap source still has to be registered and approved before import.
+  separates point candidates (gates, entrances, facilities, vertical connectors) for the editor and
+  carries the ODbL attribution; the OpenStreetMap source still has to be registered and approved before
+  import. `scripts/survey_osm_indoor.py` runs one Overpass query per registry airport and writes the
+  coverage counts to `data/airports/osm-indoor-coverage.json` (read by the seed and the research API).
+* **Graph generation.** `app/gis/graph_from_corridors.py` (`POST /admin/maps/generate-graph`) derives
+  a routing graph from the draft's polygons: Voronoi skeleton of the walkable area per floor, pruned
+  and simplified; gaps between corridor polygons bridged through wall openings under hard constraints
+  (no wall, room, restricted area or building outline crossed, no zone change outside a checkpoint
+  area); gates, facilities, entrances, connectors and hand-made nodes attached without crossing walls;
+  zones from the zone polygons; one-way checkpoint edges and checkpoint records where a zone changes
+  inside a checkpoint area. Generated ids are prefixed (`auto_`, `autoe_`, `autocp_`) so a re-run
+  replaces them while hand-made work is kept; the report lists everything that needs a human look.
 * **Security.** argon2 password hashes, HS256 JWTs, roles `super_admin`, `gis_admin`,
   `data_reviewer`, `airport_partner`, `commercial_partner`, `passenger`; every admin write is
   audit-logged; per-IP token-bucket rate limiting (in memory or Redis).

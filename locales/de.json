@@ -1177,6 +1177,33 @@
         "room": "Raum / Geschäft",
         "wall": "Wand",
         "void": "Leerfläche (nicht begehbar)"
+      },
+      "automation": {
+        "title": "Kandidaten & Graph-Erzeugung",
+        "intro": "Laden Sie die vom OpenStreetMap-Konverter geschriebene Datei *.candidates.geojson, um Gates, Einrichtungen, Eingänge sowie Aufzüge, Rolltreppen und Treppen als Knoten zu setzen. Der Generator leitet dann Mittellinien aus den Gang-Polygonen ab und verbindet alles.",
+        "candidatesFile": "Kandidatendatei",
+        "candidatesLoaded": "{count} Kandidaten",
+        "candidatesInvalid": "Dies ist keine Kandidatendatei des OpenStreetMap-Konverters (keine Features mit der Eigenschaft candidate).",
+        "kinds": "{gates} Gates · {facilities} Einrichtungen · {entrances} Eingänge · {connectors} Verbindungen",
+        "placeCandidates": "Als Knoten setzen",
+        "placed": "{gates} Gates, {facilities} Einrichtungen, {entrances} Eingänge und {connectors} vertikale Verbindungen gesetzt. Sie sind noch nicht verbunden: Graph erzeugen oder von Hand verbinden.",
+        "skipped": "{count} Kandidaten übersprungen (keine Etage, kein Gate-Code, unbekannte Kategorie oder bereits vorhanden).",
+        "generateGraph": "Routing-Graph erzeugen",
+        "generateHint": "Leitet Mittellinien aus den Gang-Polygonen jeder Etage ab, bindet Gates, Einrichtungen, Eingänge und Verbindungen an, ohne Wände zu kreuzen, und erzeugt Kontroll-Kanten, wo sich die Sicherheitszone innerhalb eines Kontrollbereichs ändert. Zuvor erzeugte Elemente werden ersetzt; von Hand gesetzte Knoten und Kanten bleiben erhalten und werden angebunden.",
+        "backendOnly": "Verfügbar, wenn das Dashboard mit dem AeroNav-Backend verbunden ist.",
+        "needsCorridors": "Zeichnen oder importieren Sie zuerst Gang- oder Gebäude-Polygone.",
+        "generated": "Routing-Graph erzeugt. Prüfen Sie den Bericht und validieren Sie dann.",
+        "report": "Erzeugungsbericht",
+        "showReport": "Bericht anzeigen",
+        "replaced": "Ersetzte Knoten / Kanten",
+        "checkpoints": "Kontrollstellen",
+        "warnings": "Warnungen",
+        "bridgedGaps": "Überbrückte Lücken",
+        "bridgedGapsHint": "Verbindungen über nicht kartierte Fläche zwischen Gang-Polygonen. Vor Ort bestätigen oder die Halle als Gang kartieren.",
+        "review": "Zu prüfende Zonenwechsel",
+        "reviewHint": "Kanten, die die Sicherheitszone außerhalb eines Kontrollbereichs wechseln. Kontrollbereich zeichnen, Zonen korrigieren oder Kante löschen.",
+        "unattached": "Nicht angebunden",
+        "unattachedHint": "Elemente, die nicht ohne Wanddurchbruch verbunden werden konnten oder zu weit von einem Gang entfernt sind. Von Hand setzen und verbinden."
       }
     },
     "imports": {
@@ -1390,6 +1417,12 @@
         "high": "Hoch",
         "medium": "Mittel",
         "low": "Niedrig"
+      },
+      "survey": {
+        "summary": "OpenStreetMap: {features} Indoor-Features auf {levels} Ebene(n), {gates} Gates mit Code",
+        "suggested": "Vorschlag: {value}",
+        "detail": "OpenStreetMap-Erhebung ({date}, {radius} m um den Flughafen): {features} Indoor-Features, {levels} Ebene(n), {gates} Gates mit Code, {candidates} Punkt-Kandidaten.",
+        "hint": "Zahlen aus OpenStreetMap (ODbL). Der Abdeckungswert ist ein Vorschlag; bestätigen Sie ihn nach Sichtung der Daten."
       }
     },
     "community": {

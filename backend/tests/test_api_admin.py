@@ -283,3 +283,55 @@ def test_password_change_requires_the_current_password(client, admin_headers):
     assert client.post(f"{API}/auth/login", json={"email": "changer@example.test", "password": "second-password-456"}).status_code == 200
     audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "auth.password_change"}).json()
     assert any(entry["targetId"] == register.json()["user"]["id"] and entry["userEmail"] == "changer@example.test" for entry in audit)
+
+
+def test_generate_graph_from_corridors(client, admin_headers, test_airport):
+    # TST starts with a hand-made graph; drawing a corridor through the building lets the generator add a skeleton
+    draft = client.get(f"{API}/admin/airports/TST/draft", headers=admin_headers).json()
+    draft["features"]["features"].append({"type": "Feature", "properties": {"kind": "corridor", "floorId": "L0", "terminalId": "T"}, "geometry": {"type": "Polygon", "coordinates": [[[0.0999, 0.09997], [0.1007, 0.09997], [0.1007, 0.10003], [0.0999, 0.10003], [0.0999, 0.09997]]]}})
+    assert client.put(f"{API}/admin/airports/TST/draft", headers=admin_headers, json=draft).status_code == 200
+    candidates = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"candidate": "facility", "category": "cafe", "levels": [0], "name": "Corner café", "osmId": "node/1"}, "geometry": {"type": "Point", "coordinates": [0.1004, 0.10002]}},
+        {"type": "Feature", "properties": {"candidate": "gate", "code": "T9", "levels": [0], "osmId": "node/2"}, "geometry": {"type": "Point", "coordinates": [0.1002, 0.09998]}},
+        {"type": "Feature", "properties": {"candidate": "gate", "levels": [0], "osmId": "node/3"}, "geometry": {"type": "Point", "coordinates": [0.1002, 0.09999]}},
+    ]}
+    response = client.post(f"{API}/admin/maps/generate-graph", headers=admin_headers, json={"airportId": "TST", "candidates": candidates, "sourceRef": "src_test"})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    report = body["report"]
+    assert report["nodesCreated"] > 0 and report["edgesCreated"] > 0
+    assert report["gatesCreated"] == 1 and report["facilitiesCreated"] == 1
+    assert any(u["reason"] == "gate without ref" for u in report["unattached"])
+    draft = body["draft"]
+    assert draft["version"]["status"] == "draft" and body["draftVersionId"]
+    assert {g["code"] for g in draft["gates"]} == {"T1", "T9"}
+    new_gate = next(g for g in draft["gates"] if g["code"] == "T9")
+    assert new_gate["status"] == "unknown" and new_gate["nodeId"].startswith("auto_")
+    assert draft["facilities"][0]["source"] == "src_test" and draft["facilities"][0]["nodeId"].startswith("auto_")
+    # the hand-made nodes survive and the whole graph is connected to the original entrance
+    assert {"n_T_entrance", "n_T_corridor", "n_gate_T1"} <= {n["id"] for n in draft["nodes"]}
+    validation = client.post(f"{API}/admin/maps/validate", headers=admin_headers, json={"airportId": "TST"}).json()
+    rules = {i["rule"] for i in validation["errors"]}
+    assert not rules & {"edge_crosses_wall", "gate_without_node", "disconnected_nodes", "unreachable_gate"}, validation["errors"]
+    route = client.post(f"{API}/navigation/route", json={"iata": "TST", "from": {"nodeId": "n_T_entrance"}, "to": {"gateCode": "T9"}})
+    # the draft is not published: the public route endpoint still serves the published version without T9
+    assert route.status_code in (404, 409, 422)
+    # running it again replaces the generated graph instead of stacking a second one
+    again = client.post(f"{API}/admin/maps/generate-graph", headers=admin_headers, json={"airportId": "TST", "candidates": candidates})
+    assert again.status_code == 200
+    assert again.json()["report"]["nodesRemoved"] == report["nodesCreated"]
+    assert len([g for g in again.json()["draft"]["gates"] if g["code"] == "T9"]) == 1
+    audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "map.generate_graph"}).json()
+    assert audit and audit[0]["details"]["nodesCreated"] == again.json()["report"]["nodesCreated"]
+    # a package without any geometry on the requested floor is refused
+    nothing = client.post(f"{API}/admin/maps/generate-graph", headers=admin_headers, json={"airportId": "TST", "floorIds": ["L9"]})
+    assert nothing.status_code == 422 and nothing.json()["error"]["code"] == "invalidGeometry"
+    # cleanup: restore the original hand-made package for the tests that follow
+    original = client.get(f"{API}/admin/airports/TST/draft", headers=admin_headers).json()
+    original["nodes"] = [n for n in original["nodes"] if not n["id"].startswith("auto_")]
+    original["edges"] = [e for e in original["edges"] if not e["id"].startswith("autoe_")]
+    original["gates"] = [g for g in original["gates"] if g["code"] == "T1"]
+    original["facilities"] = []
+    original["checkpoints"] = []
+    original["features"]["features"] = [f for f in original["features"]["features"] if f["properties"]["kind"] != "corridor"]
+    assert client.put(f"{API}/admin/airports/TST/draft", headers=admin_headers, json=original).status_code == 200
