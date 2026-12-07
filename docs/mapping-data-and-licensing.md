@@ -54,6 +54,13 @@ If OSM data is used in a published package:
   offered under ODbL as well (share-alike). Keep the derivation reproducible (import records).
 * Do not apply technological restrictions that prevent reuse of the derived database.
 * Produced works (rendered maps, routes) only need the attribution notice.
+* Use the converter `backend/scripts/osm_indoor_import.py` (see `adding-an-airport.md`) instead of
+  hand-made extracts: it stamps the attribution on every output, keeps the raw Overpass answer for
+  provenance and prints the source record to register. Register one OpenStreetMap source per airport
+  extract (`licenseId` `ODbL-1.0`, `attributionRequired`), get it approved by a data reviewer, and
+  only then import; publication stays blocked while the source is pending.
+* Respect the Overpass API usage policy (one query per airport, no bulk harvesting) and the OSM
+  Foundation's guidance on derivative databases; the converter never scrapes other map providers.
 
 ## Readiness ≠ verification
 

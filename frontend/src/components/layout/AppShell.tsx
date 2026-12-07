@@ -44,7 +44,7 @@ export function AppShell({ children, title, back, actions, fullBleed, className 
             const active = tab.active(router.pathname);
             return (
               <li key={tab.key}>
-                <AppLink href={tab.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition', active ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-card-2 hover:text-fg')}>
+                <AppLink href={tab.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition', active ? 'bg-brand/10 text-brand-ink' : 'text-muted hover:bg-card-2 hover:text-fg')}>
                   <tab.icon className="size-5" aria-hidden />
                   {t(`nav.tabs.${tab.key}`)}
                 </AppLink>
@@ -97,7 +97,7 @@ export function AppShell({ children, title, back, actions, fullBleed, className 
               const active = tab.active(router.pathname);
               return (
                 <li key={tab.key}>
-                  <AppLink href={tab.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium', active ? 'text-brand' : 'text-muted')}>
+                  <AppLink href={tab.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium', active ? 'text-brand-ink' : 'text-muted')}>
                     <tab.icon className="size-5" aria-hidden />
                     {t(`nav.tabs.${tab.key}`)}
                   </AppLink>

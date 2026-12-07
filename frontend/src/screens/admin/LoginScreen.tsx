@@ -47,7 +47,7 @@ export function LoginScreen() {
       <main id="main" className="flex flex-1 items-center justify-center px-4 py-10">
         <Card className="w-full max-w-md p-6">
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand-ink">
               <LockKeyhole className="size-5" aria-hidden />
             </span>
             <div>

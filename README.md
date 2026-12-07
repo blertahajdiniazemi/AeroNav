@@ -24,7 +24,7 @@ structures (a versioned map package, a routing graph, a licensing registry).
 | Backend (FastAPI, PostgreSQL 16 + PostGIS 3.4, SQLAlchemy 2, Alembic, Shapely, optional Redis) | 34-table schema with migrations, airport registry API, published map packages, Python routing engine (parity-tested against the TypeScript engine), validation + readiness score, publish/rollback with licence enforcement, auth (argon2 + JWT), RBAC, audit log, rate limiting, GeoJSON import, research/community/analytics/partner endpoints, simulated flight provider + AeroDataBox skeleton, IATA boarding-pass parser that never returns passenger names |
 | Shared data | `aeronav.map-package/1` format (TypeScript + Pydantic + JSON Schema), fictional demo airport generator (2 terminals, 3 floors, 32 gates, 77 facilities, 7 checkpoints, 256 nodes, 273 edges), 33-airport registry with documented sources, cross-engine routing fixtures |
 | i18n | `locales/en.json`, `locales/sq.json`, `locales/de.json` (1 184 keys each, parity enforced by tests and CI); no user-facing string is hard-coded |
-| Quality | 29 vitest tests (routing, instructions, i18n parity, admin API mapping), 80 pytest tests (API, routing, validation, BCBP, rate limiting, i18n), 8 Playwright end-to-end tests (passenger flows incl. language switch during navigation, admin flows), a scripted smoke test of the production app against the backend (`npm run smoke:api`), TypeScript strict type-check, ruff |
+| Quality | 29 vitest tests (routing, instructions, i18n parity, admin API mapping), 86 pytest tests (API, routing, validation, BCBP, rate limiting, i18n, OpenStreetMap conversion), 14 Playwright end-to-end tests (passenger flows incl. language switch during navigation, admin flows, axe-core WCAG 2.1 A/AA scans in light and dark theme), a scripted smoke test of the production app against the backend (`npm run smoke:api`), TypeScript strict type-check, ruff |
 | Operations | Dockerfiles for frontend and backend, `docker-compose.yml` (db, redis, backend, frontend), `.env.example`, GitHub Actions CI, standalone static preview build (`frontend/embed`) |
 
 ## Quick start
@@ -124,6 +124,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev
 | `ruff check .` | Backend lint |
 | `python3 data/demo/build_demo_airport.py` | Regenerate the fictional demo airport |
 | `python backend/scripts/generate_routing_fixtures.py` | Regenerate cross-engine routing fixtures |
+| `python backend/scripts/osm_indoor_import.py --input overpass.json --out x.geojson` | Convert OpenStreetMap indoor data (Overpass JSON) to the import format; `--fetch --iata TIA` downloads the extract (ODbL, source must be registered and approved first) |
 | `python backend/scripts/export_schema.py` | Export the map package JSON Schema |
 
 ## Documentation

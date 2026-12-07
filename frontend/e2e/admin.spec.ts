@@ -1,12 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-
-async function login(page: Page) {
-  await page.goto('/');
-  await page.locator('a[href="#admin"]').first().click();
-  await page.getByRole('button', { name: 'Use demo credentials' }).click();
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByText('Airports in registry')).toBeVisible();
-}
+import { loginDemoAdmin as login } from './helpers';
 
 const nav = (page: Page, label: string) => page.locator('nav a:visible', { hasText: label }).first().click();
 
@@ -50,4 +43,27 @@ test('map editor loads the draft and adds routing nodes', async ({ page }) => {
   await expect(page.getByText('Node properties')).toBeVisible();
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
+});
+
+test('administrators can replace their password and sign in with the new one', async ({ page }) => {
+  await login(page);
+  await page.getByRole('button', { name: 'Change password' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Current password').fill('wrong-password');
+  await dialog.getByLabel('New password', { exact: true }).fill('demo-password-2026');
+  await dialog.getByLabel('Repeat new password').fill('demo-password-2026');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog.getByText('The current password is incorrect.')).toBeVisible();
+  await dialog.getByLabel('Current password').fill('aeronav-demo');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Password changed.')).toBeVisible();
+  await page.getByRole('button', { name: 'Log out' }).click();
+  await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
+  // The demo credentials button still fills the original password, which no longer works in this session.
+  await page.getByRole('button', { name: 'Use demo credentials' }).click();
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByText('Invalid e-mail or password.')).toBeVisible();
+  await page.getByLabel('Password', { exact: true }).fill('demo-password-2026');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByText('Airports in registry')).toBeVisible();
 });

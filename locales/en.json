@@ -976,7 +976,8 @@
     "loading": "Loading",
     "closeDialog": "Close dialog",
     "menu": "Menu",
-    "stepList": "Route steps"
+    "stepList": "Route steps",
+    "dataTable": "Data table (scrolls horizontally)"
   },
   "admin": {
     "title": "AeroNav administration",
@@ -1529,6 +1530,17 @@
       "pending": "Pending",
       "blocked": "Blocked",
       "not_applicable": "Not applicable"
+    },
+    "account": {
+      "account": "Account",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat new password",
+      "passwordRules": "At least 10 characters.",
+      "passwordMismatch": "The passwords do not match.",
+      "passwordChanged": "Password changed.",
+      "currentPasswordIncorrect": "The current password is incorrect."
     }
   }
 }

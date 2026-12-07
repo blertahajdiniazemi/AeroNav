@@ -267,3 +267,19 @@ def test_user_invitation_returns_a_one_time_temporary_password(client, admin_hea
     assert client.post(f"{API}/admin/users", headers=admin_headers, json={"email": "x@example.org", "role": "king"}).status_code == 422
     audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "user.invite"}).json()
     assert audit and audit[0]["userEmail"] == "admin@aeronav.local" and audit[0]["targetId"] == body["id"]
+
+
+def test_password_change_requires_the_current_password(client, admin_headers):
+    register = client.post(f"{API}/auth/register", json={"email": "changer@example.test", "password": "first-password-123", "preferredLocale": "en"})
+    assert register.status_code == 201, register.text
+    headers = {"Authorization": f"Bearer {register.json()['accessToken']}"}
+    wrong = client.put(f"{API}/auth/me/password", headers=headers, json={"currentPassword": "not-the-password", "newPassword": "second-password-456"})
+    assert wrong.status_code == 400 and wrong.json()["error"]["code"] == "invalidPassword"
+    assert client.put(f"{API}/auth/me/password", headers=headers, json={"currentPassword": "first-password-123", "newPassword": "short"}).status_code == 422
+    assert client.put(f"{API}/auth/me/password", json={"currentPassword": "first-password-123", "newPassword": "second-password-456"}).status_code == 401
+    changed = client.put(f"{API}/auth/me/password", headers=headers, json={"currentPassword": "first-password-123", "newPassword": "second-password-456"})
+    assert changed.status_code == 204, changed.text
+    assert client.post(f"{API}/auth/login", json={"email": "changer@example.test", "password": "first-password-123"}).status_code == 401
+    assert client.post(f"{API}/auth/login", json={"email": "changer@example.test", "password": "second-password-456"}).status_code == 200
+    audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "auth.password_change"}).json()
+    assert any(entry["targetId"] == register.json()["user"]["id"] and entry["userEmail"] == "changer@example.test" for entry in audit)

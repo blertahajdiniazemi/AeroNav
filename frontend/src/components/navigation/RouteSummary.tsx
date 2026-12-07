@@ -18,7 +18,7 @@ export function RouteSummary({ route, pkg, locale, compact }: { route: RouteResu
         <div>
           <div className="text-xs text-muted">{t('map.panel.walkingTime')}</div>
           <div className="flex items-center gap-1.5 text-2xl font-bold leading-none">
-            <Timer className="size-5 text-brand" aria-hidden />
+            <Timer className="size-5 text-brand-ink" aria-hidden />
             {formatMinutes(t, route.durationS)}
           </div>
         </div>

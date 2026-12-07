@@ -126,7 +126,7 @@ export function ImportsScreen() {
               )}
             </div>
             <Field label={t('admin.imports.chooseFile')} hint={preview ? preview.name : undefined}>
-              <input type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={(e) => onFile(e.target.files?.[0])} className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand" />
+              <input type="file" accept=".geojson,.json,application/geo+json,application/json" onChange={(e) => onFile(e.target.files?.[0])} className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-ink" />
             </Field>
             <Select label={t('admin.imports.mode')} value={mode} onChange={(e) => setMode(e.target.value as 'merge' | 'replace')} options={[{ value: 'merge', label: t('admin.imports.modeMerge') }, { value: 'replace', label: t('admin.imports.modeReplace') }]} />
             {fileError && <p className="text-sm text-danger sm:col-span-2">{fileError}</p>}
@@ -198,7 +198,7 @@ export function ImportsScreen() {
                   </ul>
                 </details>
               )}
-              <AppLink href={routes.admin.editor(airportId)} className="mt-2 inline-block text-xs font-medium text-brand underline">
+              <AppLink href={routes.admin.editor(airportId)} className="mt-2 inline-block text-xs font-medium text-brand-ink underline">
                 {t('admin.common.openEditor')} →
               </AppLink>
             </div>

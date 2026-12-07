@@ -49,7 +49,7 @@ export function OnboardingScreen() {
             <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-brand' : 'bg-line'}`} />
           ))}
         </div>
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+        <span className="flex size-14 items-center justify-center rounded-2xl bg-brand/10 text-brand-ink">
           <Icon className="size-7" aria-hidden />
         </span>
         <h1 className="text-3xl font-bold tracking-tight">{t(titles[step])}</h1>
@@ -68,7 +68,7 @@ export function OnboardingScreen() {
                   prefs.set('preferredLocale', l);
                   router.setLocale(l);
                 }}
-                className={`flex h-12 items-center justify-between rounded-xl border px-4 text-left font-medium ${router.locale === l ? 'border-brand bg-brand/10 text-brand' : 'border-line bg-card'}`}
+                className={`flex h-12 items-center justify-between rounded-xl border px-4 text-left font-medium ${router.locale === l ? 'border-brand bg-brand/10 text-brand-ink' : 'border-line bg-card'}`}
               >
                 {t(`common.languages.${l}`)}
                 <span className="text-xs uppercase text-muted">{l}</span>

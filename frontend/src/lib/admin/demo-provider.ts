@@ -24,6 +24,7 @@ export const DEMO_ADMIN_PASSWORD = 'aeronav-demo';
 
 interface State {
   user: AdminUser | null;
+  password: string;
   users: AdminUser[];
   airports: AirportRecord[];
   drafts: Map<string, MapPackage>;
@@ -94,6 +95,7 @@ function initial(): State {
   const dmoVersion: MapVersionRow = { ...pkg.version, airportId: pkg.airport.id, createdAt: pkg.version.publishedAt ?? now, readinessScore: score.total };
   return {
     user: null,
+    password: DEMO_ADMIN_PASSWORD,
     users: [admin, { id: 'u_demo_gis', email: 'gis@aeronav.demo', role: 'gis_admin', createdAt: now }, { id: 'u_demo_reviewer', email: 'reviewer@aeronav.demo', role: 'data_reviewer', createdAt: now }],
     airports,
     drafts: new Map(),
@@ -148,7 +150,7 @@ export function createDemoAdminProvider(): AdminProvider {
     mode: 'demo',
     async login(email, password) {
       const user = s.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-      if (!user || password !== DEMO_ADMIN_PASSWORD) throw new AdminError('unauthorized', 'Invalid credentials', 401);
+      if (!user || password !== s.password) throw new AdminError('unauthorized', 'Invalid credentials', 401);
       s.user = user;
       log('auth.login', user.email);
       return user;
@@ -159,6 +161,13 @@ export function createDemoAdminProvider(): AdminProvider {
     },
     async me() {
       return s.user;
+    },
+    async changePassword(currentPassword, newPassword) {
+      requireAuth();
+      if (currentPassword !== s.password) throw new AdminError('invalidPassword', 'The current password is incorrect.', 400);
+      if (newPassword.length < 10) throw new AdminError('invalidRequest', 'The new password is too short.', 422);
+      s.password = newPassword;
+      log('auth.password_change', s.user!.email);
     },
     async listAirports() {
       return s.airports;

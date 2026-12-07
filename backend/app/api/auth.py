@@ -8,10 +8,10 @@ from sqlalchemy import select
 
 from app.api.deps import CurrentUser, DbSession, request_id_of
 from app.core.audit import record_audit
-from app.core.errors import ConflictError, InvalidRequestError, UnauthorizedError
+from app.core.errors import AppError, ConflictError, InvalidRequestError, UnauthorizedError
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models import Airport, FavoriteAirport, Role, User, UserPreference
-from app.schemas.auth import LoginRequest, PreferencesModel, RegisterRequest, TokenResponse, UserOut
+from app.schemas.auth import LoginRequest, PasswordChangeRequest, PreferencesModel, RegisterRequest, TokenResponse, UserOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -62,6 +62,17 @@ def me(user: CurrentUser) -> UserOut:
 def delete_me(user: CurrentUser, db: DbSession, request: Request) -> Response:
     record_audit(db, user_id=None, action="auth.delete_account", target_type="user", target_id=str(user.id), request_id=request_id_of(request))
     db.delete(user)
+    db.commit()
+    return Response(status_code=204)
+
+
+@router.put("/me/password", status_code=204, summary="Change the password of the signed-in account")
+def change_password(body: PasswordChangeRequest, user: CurrentUser, db: DbSession, request: Request) -> Response:
+    """Lets invited staff replace their one-time temporary password. The current password is always required."""
+    if not verify_password(body.current_password, user.password_hash):
+        raise AppError("The current password is incorrect.", status_code=400, code="invalidPassword")
+    user.password_hash = hash_password(body.new_password)
+    record_audit(db, user_id=user.id, action="auth.password_change", target_type="user", target_id=str(user.id), request_id=request_id_of(request))
     db.commit()
     return Response(status_code=204)
 

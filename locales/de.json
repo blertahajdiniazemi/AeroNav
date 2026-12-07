@@ -976,7 +976,8 @@
     "loading": "Wird geladen",
     "closeDialog": "Dialog schließen",
     "menu": "Menü",
-    "stepList": "Routenschritte"
+    "stepList": "Routenschritte",
+    "dataTable": "Datentabelle (horizontal scrollbar)"
   },
   "admin": {
     "title": "AeroNav-Verwaltung",
@@ -1529,6 +1530,17 @@
       "pending": "Ausstehend",
       "blocked": "Blockiert",
       "not_applicable": "Nicht zutreffend"
+    },
+    "account": {
+      "account": "Konto",
+      "changePassword": "Passwort ändern",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "passwordRules": "Mindestens 10 Zeichen.",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+      "passwordChanged": "Passwort geändert.",
+      "currentPasswordIncorrect": "Das aktuelle Passwort ist falsch."
     }
   }
 }

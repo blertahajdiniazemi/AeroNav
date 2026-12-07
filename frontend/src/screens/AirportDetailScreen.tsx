@@ -157,7 +157,7 @@ export function AirportDetailScreen({ iata }: { iata: string }) {
                 {
                   label: t('airports.detail.website'),
                   value: airport.website ? (
-                    <a href={airport.website} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-brand">
+                    <a href={airport.website} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-brand-ink">
                       {airport.website.replace(/^https?:\/\//, '')} <ExternalLink className="size-3.5" aria-hidden />
                     </a>
                   ) : null,
@@ -199,7 +199,7 @@ export function AirportDetailScreen({ iata }: { iata: string }) {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-medium">
                       {s.url ? (
-                        <a href={s.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 hover:text-brand">
+                        <a href={s.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 hover:text-brand-ink">
                           {s.name} <ExternalLink className="size-3.5" aria-hidden />
                         </a>
                       ) : (

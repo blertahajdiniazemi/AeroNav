@@ -94,7 +94,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         variant === 'solid' && 'bg-card text-fg shadow-float hover:bg-card-2',
         variant === 'ghost' && 'bg-transparent text-fg hover:bg-card-2',
         variant === 'outline' && 'border border-line bg-card text-fg hover:bg-card-2',
-        active && 'ring-2 ring-brand text-brand',
+        active && 'ring-2 ring-brand text-brand-ink',
         className,
       )}
       {...rest}
@@ -132,7 +132,7 @@ export type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'inf
 
 const toneClass: Record<Tone, string> = {
   neutral: 'bg-card-2 text-fg border-line',
-  brand: 'bg-brand/10 text-brand border-brand/30',
+  brand: 'bg-brand/10 text-brand-ink border-brand/30',
   success: 'bg-success/10 text-success border-success/30',
   warning: 'bg-warning/15 text-amber-700 dark:text-amber-300 border-warning/40',
   danger: 'bg-danger/10 text-danger border-danger/30',
@@ -303,7 +303,7 @@ export function Tabs<T extends string>({ value, onChange, tabs, label }: { value
             type="button"
             aria-selected={active}
             onClick={() => onChange(tab.value)}
-            className={clsx('-mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 px-3 text-sm font-medium transition', active ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-fg')}
+            className={clsx('-mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 px-3 text-sm font-medium transition', active ? 'border-brand text-brand-ink' : 'border-transparent text-muted hover:text-fg')}
           >
             {tab.label}
             {tab.count !== undefined && <span className="rounded-full bg-card-2 px-1.5 text-xs text-muted">{tab.count}</span>}

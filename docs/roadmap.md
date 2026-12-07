@@ -19,7 +19,9 @@ readiness score, versioning and rollback · FastAPI + PostGIS backend · Docker 
 * Import of licensed floor plans, on-site survey of the routing graph, native-speaker review of names.
 * Publication through the existing validation and licensing workflow; status `fully_mapped_verified`.
 * Already prepared: registry records with verified basic data, research dashboard, import pipeline,
-  editor, licence gating, `partially_mapped` status for staged roll-out.
+  OpenStreetMap indoor converter (`backend/scripts/osm_indoor_import.py`, ODbL attribution and source
+  registration built in), editor, licence gating, `partially_mapped` status for staged roll-out,
+  staff accounts with invitation and password change, automated WCAG 2.1 A/AA checks in the e2e suite.
 
 ## Phase 3 – Regional airport expansion
 

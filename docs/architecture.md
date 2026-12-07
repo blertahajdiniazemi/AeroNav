@@ -130,6 +130,11 @@ See `backend/README.md` for the module layout. Key decisions:
 * **Routing on the server.** `app/routing` mirrors the TypeScript engine (graph loader, A*,
   instruction generator, validation). The `POST /navigation/route` endpoint serves clients that do
   not run the engine locally and is the reference for the parity fixtures.
+* **GIS imports.** `app/gis/geojson_import.py` takes any WGS84 GeoJSON with a floor and a kind
+  property, repairs geometry and creates missing floors. `app/gis/osm_indoor.py` (CLI
+  `scripts/osm_indoor_import.py`) converts OpenStreetMap Simple Indoor Tagging into that format,
+  separates point candidates (gates, entrances, facilities) for the editor and carries the ODbL
+  attribution; the OpenStreetMap source still has to be registered and approved before import.
 * **Security.** argon2 password hashes, HS256 JWTs, roles `super_admin`, `gis_admin`,
   `data_reviewer`, `airport_partner`, `commercial_partner`, `passenger`; every admin write is
   audit-logged; per-IP token-bucket rate limiting (in memory or Redis).

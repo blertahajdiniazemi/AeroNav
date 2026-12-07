@@ -87,6 +87,30 @@ await step('admin login against backend', async () => {
   await page.getByText('auth.login').first().waitFor({ timeout: 10000 });
   await page.screenshot({ path: `${out}/06-admin-overview.png` });
 });
+await step('admin changes the password in the header sheet and back', async () => {
+  const temp = `Smoke-${TS}-temporary-1`;
+  try {
+    await page.getByRole('button', { name: 'Change password' }).click();
+    const d = dialog();
+    await d.getByLabel('Current password').fill('definitely-wrong');
+    await d.getByLabel('New password', { exact: true }).fill(temp);
+    await d.getByLabel('Repeat new password').fill(temp);
+    await d.getByRole('button', { name: 'Save' }).click();
+    await d.getByText('The current password is incorrect.').waitFor({ timeout: 10000 });
+    await d.getByLabel('Current password').fill(ADMIN_PASSWORD);
+    await d.getByRole('button', { name: 'Save' }).click();
+    await page.getByText('Password changed.').waitFor({ timeout: 10000 });
+    const old = await page.request.post(`${API}/auth/login`, { data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD } });
+    if (old.status() !== 401) throw new Error(`old password still accepted → ${old.status()}`);
+    const fresh = await page.request.post(`${API}/auth/login`, { data: { email: ADMIN_EMAIL, password: temp } });
+    if (!fresh.ok()) throw new Error(`new password rejected → ${fresh.status()}`);
+  } finally {
+    // Always restore the seeded password so the smoke test stays repeatable (400 = it was never changed).
+    const t = await adminToken();
+    const r = await page.request.fetch(`${API}/auth/me/password`, { method: 'PUT', data: { currentPassword: temp, newPassword: ADMIN_PASSWORD }, headers: { Authorization: `Bearer ${t}` } });
+    if (r.status() !== 204 && r.status() !== 400) throw new Error(`restoring the password → ${r.status()}`);
+  }
+});
 const NAV_PATHS = { Airports: '/admin/airports', 'Map editor': '/admin/editor', 'Data imports': '/admin/imports', 'Sources & licences': '/admin/sources', Validation: '/admin/validation', 'Map versions': '/admin/versions', 'Mapping research': '/admin/research', 'Community reports': '/admin/community', 'Flight integrations': '/admin/flights', Analytics: '/admin/analytics', Partners: '/admin/partners', 'Users & roles': '/admin/users' };
 const nav = async (label) => {
   await page.waitForLoadState('networkidle').catch(() => {});

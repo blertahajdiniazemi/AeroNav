@@ -130,7 +130,7 @@ export function AdminAirportsScreen() {
               label: t('admin.airports.fields.name'),
               render: (a) => (
                 <div className="flex flex-col">
-                  <AppLink href={routes.admin.airport(a.id)} className="font-medium text-brand hover:underline">
+                  <AppLink href={routes.admin.airport(a.id)} className="font-medium text-brand-ink hover:underline">
                     {a.name}
                   </AppLink>
                   <span className="text-xs text-muted">
@@ -439,7 +439,7 @@ export function AdminAirportDetailScreen({ airportId }: { airportId: string }) {
                   )}
                 </Disclosure>
               </div>
-              <AppLink href={routes.admin.editor(a.id)} className="text-sm font-medium text-brand hover:underline">
+              <AppLink href={routes.admin.editor(a.id)} className="text-sm font-medium text-brand-ink hover:underline">
                 {t('admin.common.openEditor')} →
               </AppLink>
             </div>

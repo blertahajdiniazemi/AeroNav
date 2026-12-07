@@ -18,6 +18,11 @@ class RegisterRequest(CamelModel):
     preferred_locale: str = Field(default="en", pattern="^(en|sq|de)$")
 
 
+class PasswordChangeRequest(CamelModel):
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(min_length=10, max_length=200)
+
+
 class UserOut(CamelModel):
     id: str
     email: str

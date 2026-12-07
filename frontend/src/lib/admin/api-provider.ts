@@ -68,6 +68,7 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
         return null;
       }
     },
+    changePassword: (currentPassword, newPassword) => send<void>('/auth/me/password', 'PUT', { currentPassword, newPassword }),
     listAirports: () => call<AirportRecord[]>('/admin/airports'),
     getAirport: (id) => call<AirportRecord>(airportPath(id)).catch(() => null),
     saveAirport: (record) => (record.id ? send<AirportRecord>(airportPath(record.id), 'PUT', airportToApi(record)) : send<AirportRecord>('/admin/airports', 'POST', airportToApi(record))),

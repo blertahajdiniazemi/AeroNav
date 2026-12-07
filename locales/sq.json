@@ -976,7 +976,8 @@
     "loading": "Duke u ngarkuar",
     "closeDialog": "Mbyll dialogun",
     "menu": "Menyja",
-    "stepList": "Hapat e itinerarit"
+    "stepList": "Hapat e itinerarit",
+    "dataTable": "Tabela e të dhënave (lëviz horizontalisht)"
   },
   "admin": {
     "title": "Administrimi i AeroNav",
@@ -1529,6 +1530,17 @@
       "pending": "Në pritje",
       "blocked": "E bllokuar",
       "not_applicable": "Nuk aplikohet"
+    },
+    "account": {
+      "account": "Llogaria",
+      "changePassword": "Ndrysho fjalëkalimin",
+      "currentPassword": "Fjalëkalimi aktual",
+      "newPassword": "Fjalëkalimi i ri",
+      "confirmPassword": "Përsërit fjalëkalimin e ri",
+      "passwordRules": "Të paktën 10 karaktere.",
+      "passwordMismatch": "Fjalëkalimet nuk përputhen.",
+      "passwordChanged": "Fjalëkalimi u ndryshua.",
+      "currentPasswordIncorrect": "Fjalëkalimi aktual është i pasaktë."
     }
   }
 }

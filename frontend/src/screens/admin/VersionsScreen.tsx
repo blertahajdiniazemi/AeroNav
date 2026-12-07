@@ -133,7 +133,7 @@ export function VersionsScreen() {
               <Button type="submit" disabled={!canPublish} loading={busy} icon={<Rocket className="size-4" aria-hidden />}>
                 {t('common.actions.publish')}
               </Button>
-              <AppLink href={routes.admin.validation(airportId)} className="text-xs text-brand hover:underline">
+              <AppLink href={routes.admin.validation(airportId)} className="text-xs text-brand-ink hover:underline">
                 {t('admin.common.openValidation')} →
               </AppLink>
             </form>

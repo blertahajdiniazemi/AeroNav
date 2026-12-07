@@ -102,7 +102,7 @@ export function SourcesScreen() {
               label: t('admin.sources.fields.name'),
               render: (s) => (
                 <div className="flex flex-col">
-                  <button type="button" className="text-left font-medium text-brand hover:underline" onClick={() => setEditing(s)}>
+                  <button type="button" className="text-left font-medium text-brand-ink hover:underline" onClick={() => setEditing(s)}>
                     {s.name}
                   </button>
                   {s.url && (

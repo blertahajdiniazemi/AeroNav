@@ -783,13 +783,13 @@ function Editor({ airportId }: { airportId: string }) {
               <dd className="tabular-nums">{pkg.floors.length}</dd>
             </dl>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              <AppLink href={routes.admin.validation(airportId)} className="text-brand hover:underline">
+              <AppLink href={routes.admin.validation(airportId)} className="text-brand-ink hover:underline">
                 {t('admin.common.openValidation')} →
               </AppLink>
-              <AppLink href={routes.admin.versions(airportId)} className="text-brand hover:underline">
+              <AppLink href={routes.admin.versions(airportId)} className="text-brand-ink hover:underline">
                 {t('admin.common.openVersions')} →
               </AppLink>
-              <AppLink href={routes.admin.airport(airportId)} className="text-brand hover:underline">
+              <AppLink href={routes.admin.airport(airportId)} className="text-brand-ink hover:underline">
                 {t('admin.airports.edit')} →
               </AppLink>
             </div>
@@ -814,7 +814,7 @@ function Editor({ airportId }: { airportId: string }) {
                   </div>
                   <p className="mt-1">{i.message}</p>
                   {i.refs.length > 0 && (
-                    <button type="button" className="mt-1 break-all text-left font-mono text-[11px] text-brand hover:underline" onClick={() => {
+                    <button type="button" className="mt-1 break-all text-left font-mono text-[11px] text-brand-ink hover:underline" onClick={() => {
                       const node = pkg.nodes.find((n) => i.refs.includes(n.id));
                       if (node) {
                         setFloorId(node.floorId);
@@ -831,7 +831,7 @@ function Editor({ airportId }: { airportId: string }) {
               ))}
             </ul>
             <ReadinessBreakdown score={report.readinessScore} />
-            <AppLink href={routes.admin.validation(airportId)} className="text-sm text-brand hover:underline">
+            <AppLink href={routes.admin.validation(airportId)} className="text-sm text-brand-ink hover:underline">
               {t('admin.common.openValidation')} →
             </AppLink>
           </div>

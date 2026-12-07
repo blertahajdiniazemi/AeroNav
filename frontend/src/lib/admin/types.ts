@@ -148,6 +148,8 @@ export interface AdminProvider {
   login(email: string, password: string): Promise<AdminUser>;
   logout(): Promise<void>;
   me(): Promise<AdminUser | null>;
+  /** Replaces the signed-in user's password; rejects with code `invalidPassword` when the current password is wrong. */
+  changePassword(currentPassword: string, newPassword: string): Promise<void>;
 
   listAirports(): Promise<AirportRecord[]>;
   getAirport(id: string): Promise<AirportRecord | null>;

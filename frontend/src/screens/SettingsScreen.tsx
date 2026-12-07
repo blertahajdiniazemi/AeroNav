@@ -173,7 +173,7 @@ export function SettingsScreen() {
                 {t('settings.privacy.clearData')}
               </Button>
             )}
-            <AppLink href={routes.privacy()} className="text-sm font-semibold text-brand">
+            <AppLink href={routes.privacy()} className="text-sm font-semibold text-brand-ink">
               {t('settings.privacy.policy')}
             </AppLink>
           </div>
@@ -196,7 +196,7 @@ export function SettingsScreen() {
               { label: t('settings.about.dataSources'), value: t('settings.about.osm') },
             ]}
           />
-          <nav className="flex flex-wrap gap-4 py-3 text-sm font-medium text-brand" aria-label={t('settings.about.title')}>
+          <nav className="flex flex-wrap gap-4 py-3 text-sm font-medium text-brand-ink" aria-label={t('settings.about.title')}>
             <AppLink href={routes.help()}>{t('settings.about.help')}</AppLink>
             <AppLink href={routes.privacy()}>{t('settings.about.privacy')}</AppLink>
             <AppLink href={routes.terms()}>{t('settings.about.terms')}</AppLink>

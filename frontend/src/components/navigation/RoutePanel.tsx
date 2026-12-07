@@ -34,7 +34,7 @@ export interface RoutePanelProps {
 function EndpointButton({ label, value, placeholder, icon, onClick }: { label: string; value?: string; placeholder: string; icon: ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="flex h-12 w-full items-center gap-3 rounded-xl border border-line bg-card-2 px-3 text-left hover:bg-line/60 focus-visible:outline-2 focus-visible:outline-focus">
-      <span className="flex size-7 shrink-0 items-center justify-center text-brand">{icon}</span>
+      <span className="flex size-7 shrink-0 items-center justify-center text-brand-ink">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] uppercase tracking-wide text-muted">{label}</span>
         <span className={clsx('block truncate text-sm', value ? 'font-medium text-fg' : 'text-muted')}>{value ?? placeholder}</span>

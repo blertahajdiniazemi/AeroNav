@@ -168,7 +168,7 @@ export function LandingScreen() {
               {others.map((a) => (
                 <AirportRow key={a.id} a={a} />
               ))}
-              <AppLink href={routes.airports()} className="inline-flex items-center gap-1 text-sm font-semibold text-brand">
+              <AppLink href={routes.airports()} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-ink">
                 {t('common.actions.viewAll')} <ArrowRight className="size-4" aria-hidden />
               </AppLink>
             </div>
@@ -182,7 +182,7 @@ export function LandingScreen() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f) => (
                 <li key={f.key} className="rounded-2xl border border-line bg-bg p-5">
-                  <f.icon className="size-6 text-brand" aria-hidden />
+                  <f.icon className="size-6 text-brand-ink" aria-hidden />
                   <h3 className="mt-3 font-semibold">{t(`landing.features.items.${f.key}.title`)}</h3>
                   <p className="mt-1 text-sm text-muted">{t(`landing.features.items.${f.key}.text`)}</p>
                 </li>
@@ -194,7 +194,7 @@ export function LandingScreen() {
         {/* Multilingual + travellers + accessibility */}
         <section className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-14 md:grid-cols-3">
           <Card className="p-5">
-            <Languages className="size-6 text-brand" aria-hidden />
+            <Languages className="size-6 text-brand-ink" aria-hidden />
             <h2 className="mt-3 text-xl font-semibold">{t('landing.multilingual.title')}</h2>
             <p className="mt-1 text-sm text-muted">{t('landing.multilingual.text')}</p>
             <div className="mt-3 flex gap-2">
@@ -206,7 +206,7 @@ export function LandingScreen() {
             </div>
           </Card>
           <Card className="p-5">
-            <Globe2 className="size-6 text-brand" aria-hidden />
+            <Globe2 className="size-6 text-brand-ink" aria-hidden />
             <h2 className="mt-3 text-xl font-semibold">{t('landing.travelers.title')}</h2>
             <ul className="mt-2 flex flex-col gap-2 text-sm text-muted">
               {([1, 2, 3, 4] as const).map((n) => (
@@ -218,7 +218,7 @@ export function LandingScreen() {
             </ul>
           </Card>
           <Card className="p-5">
-            <Accessibility className="size-6 text-brand" aria-hidden />
+            <Accessibility className="size-6 text-brand-ink" aria-hidden />
             <h2 className="mt-3 text-xl font-semibold">{t('landing.accessibility.title')}</h2>
             <ul className="mt-2 flex flex-col gap-2 text-sm text-muted">
               {([1, 2, 3, 4] as const).map((n) => (

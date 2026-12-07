@@ -44,10 +44,37 @@ Convert to GeoJSON (WGS84). One `FeatureCollection` per import; features need a 
 Polygons for everything except walls (LineString). Optional properties: `terminalId`, `zone`,
 `name` / `name:en` / `name:sq` / `name:de`, `category`.
 
+### OpenStreetMap indoor data
+
+`backend/scripts/osm_indoor_import.py` converts an Overpass API answer (Simple Indoor Tagging) into
+this format, so OSM extracts do not have to be prepared by hand:
+
+```bash
+# offline: convert an Overpass JSON file you downloaded yourself
+python backend/scripts/osm_indoor_import.py --input overpass.json --out tia-indoor.geojson
+
+# or fetch the bounding box around a registry airport (900 m by default) from overpass-api.de
+python backend/scripts/osm_indoor_import.py --fetch --iata TIA --out tia-indoor.geojson
+```
+
+It maps `indoor=level` → `building`, `indoor=corridor|area` → `corridor`, `indoor=room` → `room`
+(`room=security_check`, passport or customs rooms → `checkpoint_area`), `indoor=wall` / `barrier=wall`
+→ `wall`, resolves `level=*` values such as `0;1` or `-1-2` to one feature per level (`floorId`
+`L<level>`; half levels are skipped with a warning), keeps multipolygon holes and the `name`,
+`name:en|sq|de`, `wheelchair` and facility `category` tags. Points are **not** placed automatically:
+gates (`aeroway=gate` with `ref`), entrances and facility candidates (amenity/shop/room tags mapped to
+the AeroNav facility categories) are written to a `*.candidates.geojson` sidecar for the GIS
+administrator to place in the map editor. The output carries the ODbL attribution, the summary
+suggests a value for the research field "OSM indoor coverage", and the script prints the source
+registration (`OpenStreetMap contributors`, `ODbL-1.0`, attribution required) that a data reviewer
+must approve before the import is allowed. Fetched raw answers are kept next to the output for
+provenance. Never mix OSM-derived geometry with proprietary floor plans without legal review:
+ODbL share-alike applies to the derived database (see `mapping-data-and-licensing.md`).
+
 ## 4. Import
 
-**Imports** → choose airport and approved source → upload the GeoJSON. The preview shows the
-detected properties; pick the floor and kind property and the mode (`merge` adds to the draft,
+**Imports** → choose airport and approved source → upload the GeoJSON (for converter output pick
+`floorId` and `kind`). The preview shows the detected properties; pick the floor and kind property and the mode (`merge` adds to the draft,
 `replace` removes all existing features first). The result lists imported/skipped features and
 warnings (invalid geometry is repaired with `make_valid` where possible; floors that do not exist
 yet are created from the level number). Each import is recorded with its source so the licence

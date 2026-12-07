@@ -106,6 +106,7 @@ Rate limited (10/hour/IP). Never changes published data.
 | POST | `/auth/register` | Optional passenger account `{ email, password, preferredLocale }` |
 | GET | `/auth/me` | Current user |
 | DELETE | `/auth/me` | Delete account and all associated data |
+| PUT | `/auth/me/password` | `{ currentPassword, newPassword }` → 204; the current password is always required (invited staff replace their one-time temporary password here); audit `auth.password_change` |
 | GET/PUT | `/auth/me/preferences` | `{ preferredLocale, walkingSpeedMps, accessibility: {...}, notifications: {...}, favoriteAirports: [] }` |
 
 Roles: `super_admin, gis_admin, data_reviewer, airport_partner, commercial_partner, passenger`.

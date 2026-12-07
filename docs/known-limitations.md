@@ -41,14 +41,17 @@ Honest list of what the current system does not do, or does only partially.
 
 * **Demo mode** (no backend) keeps everything in memory: changes are lost on reload.
 * The map editor is single-user; concurrent edits of the same draft are last-write-wins.
-* GeoJSON import handles polygons and walls; points (e.g. OSM POI nodes) must currently be added as
-  facilities in the editor. IMDF/CityGML/CAD imports are not supported.
+* GeoJSON import handles polygons and walls; points (gates, entrances, OSM POI nodes) are not placed
+  automatically. The OpenStreetMap converter writes them to a candidates file for the editor, but the
+  editor does not load that file yet, so candidates are placed by hand. IMDF/CityGML/CAD imports are
+  not supported, and the converter skips half levels (`level=0.5`).
 * Analytics: in demo mode the counters are session-local and labelled as demonstration data. Against the
   backend only anonymous route computations are counted; searches, offline downloads and category
   popularity are shown as "not tracked by the server" rather than as zero.
 * Users can be invited and roles changed. The platform sends no e-mail: the inviting super administrator
-  receives a one-time temporary password to pass on through a secure channel. There is no password
-  reset or 2FA.
+  receives a one-time temporary password to pass on through a secure channel, and the invited person
+  replaces it with "Change password" in the dashboard header. There is no forgotten-password reset
+  (a super administrator re-invites instead), no forced change at first login and no 2FA.
 * Mapping research: the backend stores finer licensing (`cleared`, `pending`, `blocked`, `not_applicable`)
   and readiness (`preliminary`, `validated`) states than the three-value selectors in the dashboard; the
   API client maps them (`pending` is shown as unknown) and sends the coarser value back on save.
@@ -74,7 +77,10 @@ Honest list of what the current system does not do, or does only partially.
 
 ## Testing
 
-* 29 unit tests, 80 backend tests, 8 end-to-end tests and a scripted production smoke test of the
+* 29 unit tests, 86 backend tests, 14 end-to-end tests and a scripted production smoke test of the
   Next.js app against the FastAPI backend cover the core flows, but not every admin screen interaction
   or every locale.
-* No visual regression tests, no load tests, no accessibility audit with assistive technology yet.
+* Accessibility: axe-core (WCAG 2.1 A/AA rules) runs in the e2e suite on the landing page, the demo map
+  with a route, home, settings, admin login and overview, in light and dark theme; the MapLibre canvas is
+  excluded. This is an automated check only: no audit with screen readers or switch access yet, and no
+  visual regression or load tests.

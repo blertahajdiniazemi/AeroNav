@@ -1,8 +1,8 @@
 'use client';
 
 import clsx from 'clsx';
-import { ArrowLeft, BarChart3, Building2, Handshake, History, LayoutDashboard, LogOut, MessageSquare, PenTool, Plane, Scale, Search, ShieldCheck, Upload, Users } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ArrowLeft, BarChart3, Building2, Handshake, History, KeyRound, LayoutDashboard, LogOut, MessageSquare, PenTool, Plane, Scale, Search, ShieldCheck, Upload, Users } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { Logo } from '@/components/layout/Logo';
@@ -11,6 +11,7 @@ import { useAdmin } from '@/lib/admin/context';
 import type { Role } from '@/lib/admin/types';
 import { AppLink, useAppRouter } from '@/lib/navigation/router';
 import { routes } from '@/lib/navigation/routes';
+import { ChangePasswordSheet } from './ChangePasswordSheet';
 
 type NavKey = 'overview' | 'airports' | 'editor' | 'imports' | 'sources' | 'validation' | 'versions' | 'research' | 'community' | 'flights' | 'analytics' | 'partners' | 'users';
 
@@ -44,6 +45,7 @@ export function AdminShell({ title, subtitle, actions, children, fullBleed, clas
   const router = useAppRouter();
   const { provider, user, setUser } = useAdmin();
   const items = NAV.filter((n) => !n.roles || (user && n.roles.includes(user.role)));
+  const [changingPassword, setChangingPassword] = useState(false);
   const logout = async () => {
     await provider.logout();
     setUser(null);
@@ -65,7 +67,7 @@ export function AdminShell({ title, subtitle, actions, children, fullBleed, clas
             const active = item.match(router.pathname);
             return (
               <li key={item.key}>
-                <AppLink href={item.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition', active ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-card-2 hover:text-fg')}>
+                <AppLink href={item.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition', active ? 'bg-brand/10 text-brand-ink' : 'text-muted hover:bg-card-2 hover:text-fg')}>
                   <item.icon className="size-4.5" aria-hidden />
                   {t(`admin.nav.${item.key}`)}
                 </AppLink>
@@ -101,6 +103,9 @@ export function AdminShell({ title, subtitle, actions, children, fullBleed, clas
                     <span className="max-w-40 truncate">{user.email}</span>
                     <Badge tone="brand">{t(`admin.roles.${user.role}`)}</Badge>
                   </span>
+                  <Button variant="ghost" size="sm" icon={<KeyRound className="size-4" aria-hidden />} onClick={() => setChangingPassword(true)} aria-label={t('admin.account.changePassword')}>
+                    <span className="hidden xl:inline">{t('admin.account.changePassword')}</span>
+                  </Button>
                   <Button variant="ghost" size="sm" icon={<LogOut className="size-4" aria-hidden />} onClick={logout} aria-label={t('common.actions.logout')}>
                     <span className="hidden sm:inline">{t('common.actions.logout')}</span>
                   </Button>
@@ -108,6 +113,7 @@ export function AdminShell({ title, subtitle, actions, children, fullBleed, clas
               )}
             </div>
           </div>
+          {user && <ChangePasswordSheet open={changingPassword} onClose={() => setChangingPassword(false)} />}
           {provider.mode === 'demo' && (
             <div className="border-t border-warning/40 bg-warning/15 px-3 py-1.5 text-center text-xs text-amber-800 dark:text-amber-200 md:px-6">{t('admin.demoModeBanner')}</div>
           )}
@@ -116,7 +122,7 @@ export function AdminShell({ title, subtitle, actions, children, fullBleed, clas
             {items.map((item) => {
               const active = item.match(router.pathname);
               return (
-                <AppLink key={item.key} href={item.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium', active ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-card-2 hover:text-fg')}>
+                <AppLink key={item.key} href={item.href} aria-current={active ? 'page' : undefined} className={clsx('flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium', active ? 'bg-brand/10 text-brand-ink' : 'text-muted hover:bg-card-2 hover:text-fg')}>
                   <item.icon className="size-3.5" aria-hidden />
                   {t(`admin.nav.${item.key}`)}
                 </AppLink>

@@ -116,10 +116,12 @@ export interface Column<T> {
   className?: string;
 }
 
-export function DataTable<T>({ columns, rows, rowKey, empty, dense }: { columns: Column<T>[]; rows: T[]; rowKey: (row: T) => string; empty?: ReactNode; dense?: boolean }) {
+export function DataTable<T>({ columns, rows, rowKey, empty, dense, label }: { columns: Column<T>[]; rows: T[]; rowKey: (row: T) => string; empty?: ReactNode; dense?: boolean; label?: string }) {
+  const t = useTranslations();
   if (rows.length === 0 && empty) return <div className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">{empty}</div>;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-card">
+    // The wrapper scrolls horizontally on narrow screens, so keyboard users must be able to focus it (WCAG 2.1.1).
+    <div role="region" aria-label={label ?? t('a11y.dataTable')} tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead className="bg-card-2 text-xs uppercase tracking-wide text-muted">
           <tr>

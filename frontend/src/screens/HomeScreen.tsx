@@ -123,7 +123,7 @@ export function HomeScreen() {
                 </div>
                 <Badge tone="warning">{t('common.labels.simulated')}</Badge>
               </div>
-              <AppLink href={routes.flights()} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand">
+              <AppLink href={routes.flights()} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-ink">
                 {t('nav.tabs.flights')} <ArrowRight className="size-4" aria-hidden />
               </AppLink>
             </Card>
@@ -156,7 +156,7 @@ export function HomeScreen() {
           )}
         </Section>
 
-        <Section title={t('home.sections.saved')} action={<AppLink href={routes.favorites()} className="text-sm font-semibold text-brand">{t('common.actions.viewAll')}</AppLink>}>
+        <Section title={t('home.sections.saved')} action={<AppLink href={routes.favorites()} className="text-sm font-semibold text-brand-ink">{t('common.actions.viewAll')}</AppLink>}>
           {saved.length ? (
             <Card className="p-1">
               <ul>
