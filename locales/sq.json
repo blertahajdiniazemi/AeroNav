@@ -536,7 +536,9 @@
       "qrText": "Skanoni një kod të autorizuar AeroNav për vendndodhjen në aeroport (aty ku ofrohet).",
       "accuracy": "Saktësia: {value}",
       "accuracyUnknown": "Saktësi e panjohur"
-    }
+    },
+    "webglUnavailableTitle": "Harta nuk mund të shfaqet",
+    "webglUnavailable": "Ky shfletues nuk mund të shfaqë hartën interaktive sepse WebGL nuk është i disponueshëm. Aktivizoni përshpejtimin harduerik ose përdorni një shfletues tjetër; informacioni i aeroportit, kërkimi dhe udhëzimet vazhdojnë të funksionojnë."
   },
   "route": {
     "instructions": {
@@ -1451,7 +1453,8 @@
       "categories": "Kategoritë më të kërkuara",
       "noData": "Ende pa të dhëna reale të përdorimit.",
       "localOnly": "Numëruesit ruhen vetëm në këtë sesion të shfletuesit dhe rivendosen me ringarkim. Asgjë nuk dërgohet askund.",
-      "privacyNote": "Analitika është e agreguar dhe anonime. Nuk ruhen pozicione, rrugë apo të dhëna personale."
+      "privacyNote": "Analitika është e agreguar dhe anonime. Nuk ruhen pozicione, rrugë apo të dhëna personale.",
+      "notTracked": "Nuk gjurmohet nga serveri"
     },
     "partners": {
       "title": "Menaxhimi i partneriteteve",
@@ -1472,7 +1475,8 @@
         "prospect": "Potencial",
         "active": "Aktiv",
         "inactive": "Joaktiv"
-      }
+      },
+      "airportRequired": "Zgjidhni aeroportin të cilit i përket ky partner."
     },
     "users": {
       "title": "Përdoruesit dhe rolet",
@@ -1485,7 +1489,9 @@
       "invited": "Përdoruesi u ftua.",
       "roleUpdated": "Roli u përditësua.",
       "you": "Ju",
-      "cannotChangeOwnRole": "Nuk mund të ndryshoni rolin tuaj."
+      "cannotChangeOwnRole": "Nuk mund të ndryshoni rolin tuaj.",
+      "temporaryPassword": "Fjalëkalim i përkohshëm për {email} (shfaqet vetëm një herë):",
+      "temporaryPasswordHint": "Ndajeni me personin e ftuar përmes një kanali të sigurt. AeroNav nuk dërgon e-maile."
     },
     "auth": {
       "title": "Hyrja e administratorit",

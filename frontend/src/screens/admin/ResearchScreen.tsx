@@ -158,7 +158,7 @@ export function ResearchScreen() {
               <EnumSelect t={t} label={t('admin.research.columns.priority')} value={editing.priority} onChange={(v) => set('priority', v)} values={PRIORITY} labelFor={(v) => t(`admin.research.priority.${v}`)} />
               <Input label={t('admin.research.columns.gates')} type="number" min={0} value={editing.mappedGates ?? ''} onChange={(e) => set('mappedGates', e.target.value === '' ? null : Number.parseInt(e.target.value, 10))} />
               <Input label={t('admin.research.columns.facilities')} type="number" min={0} value={editing.mappedFacilities ?? ''} onChange={(e) => set('mappedFacilities', e.target.value === '' ? null : Number.parseInt(e.target.value, 10))} />
-              <Input label={t('admin.research.columns.freshness')} value={editing.freshness ?? ''} onChange={(e) => set('freshness', e.target.value || null)} className="sm:col-span-2" />
+              <Input label={t('admin.research.columns.freshness')} type="date" value={editing.freshness ?? ''} onChange={(e) => set('freshness', e.target.value || null)} className="sm:col-span-2" />
             </div>
             <Field label={t('admin.common.notes')}>
               <textarea className={textareaClass} value={editing.notes ?? ''} onChange={(e) => set('notes', e.target.value || null)} />

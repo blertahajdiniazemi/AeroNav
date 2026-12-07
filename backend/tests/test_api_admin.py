@@ -40,12 +40,15 @@ def test_admin_listings(client, admin_headers):
     assert other["osmIndoorCoverage"] is None and other["mappedGates"] is None and other["readinessScore"] is None
     versions = client.get(f"{API}/admin/maps/versions", headers=admin_headers, params={"airportId": "DMO"}).json()
     assert len(versions) == 1 and versions[0]["status"] == "published" and versions[0]["isPublished"] is True and versions[0]["readinessScore"] == 100
+    # Provenance is part of every version row (the admin UI lists sources and attribution per version).
+    assert [s["id"] for s in versions[0]["sources"]] == ["src_demo"] and versions[0]["attribution"]
     detail = client.get(f"{API}/admin/maps/versions/{versions[0]['id']}", headers=admin_headers).json()
     assert detail["validationReport"]["passed"] is True and detail["package"]["schema"] == "aeronav.map-package/1"
     summary = client.get(f"{API}/admin/analytics/summary", headers=admin_headers).json()
     assert summary["dataMode"] in ("demo", "live") and summary["airports"]["published"] >= 1
     audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "map.publish"}).json()
     assert audit and audit[0]["targetType"] == "map_version"
+    assert audit[0]["userEmail"] == "admin@aeronav.local"
     users = client.get(f"{API}/admin/users", headers=admin_headers).json()
     assert any(u["email"] == "admin@aeronav.local" and u["role"] == "super_admin" for u in users)
     assert client.get(f"{API}/admin/partners/airport", headers=admin_headers).status_code == 200
@@ -134,6 +137,10 @@ def test_geojson_import_into_draft(client, admin_headers, test_airport):
     assert broken.status_code == 422 and broken.json()["error"]["code"] == "invalidGeometry"
     imports_audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "map.import"}).json()
     assert imports_audit and imports_audit[0]["details"]["imported"] == 3
+    history = client.get(f"{API}/admin/maps/imports", headers=admin_headers, params={"airportId": "TST"}).json()
+    assert history and history[0]["importId"] == body["importId"] and history[0]["featuresImported"] == 3 and history[0]["featuresSkipped"] == 1
+    assert history[0]["sourceRef"] == "src_test" and history[0]["status"] == "completed" and history[0]["fileName"] == "test.geojson" and history[0]["draftVersionId"] == body["draftVersionId"]
+    assert client.get(f"{API}/admin/maps/imports", headers=admin_headers, params={"airportId": "NOPE"}).status_code == 404
 
 
 def test_publish_second_version_then_rollback_restores_first(client, admin_headers, passenger_headers, test_airport):
@@ -209,6 +216,7 @@ def test_user_role_management(client, admin_headers):
 def test_moderation_queue(client, admin_headers):
     report = client.post(f"{API}/community/report", json={"iata": "DMO", "type": "wrong_directions", "description": "Arrow points the wrong way near gate A3.", "targetType": "gate", "targetId": "gate_A3", "locale": "sq"}).json()
     queue = client.get(f"{API}/admin/community/reports", headers=admin_headers, params={"status": "queued"}).json()
+    assert any(r["id"] == report["id"] and r["iata"] == "DMO" for r in queue)
     assert any(r["id"] == report["id"] for r in queue)
     decision = client.put(f"{API}/admin/community/reports/{report['id']}", headers=admin_headers, json={"status": "approved", "notes": "Verified on site plan."})
     assert decision.status_code == 200 and decision.json()["status"] == "approved" and decision.json()["reviews"][0]["decision"] == "approved"
@@ -243,3 +251,19 @@ def test_airport_crud(client, admin_headers):
     assert client.delete(f"{API}/admin/airports/ZZT", headers=admin_headers).status_code == 204
     assert client.get(f"{API}/airports/ZZT").status_code == 404
     assert client.get(f"{API}/admin/airports/ZZT", headers=admin_headers).status_code == 404
+
+
+def test_user_invitation_returns_a_one_time_temporary_password(client, admin_headers):
+    invited = client.post(f"{API}/admin/users", headers=admin_headers, json={"email": "Reviewer@Example.org", "role": "data_reviewer"})
+    assert invited.status_code == 201, invited.text
+    body = invited.json()
+    assert body["email"] == "reviewer@example.org" and body["role"] == "data_reviewer" and len(body["temporaryPassword"]) >= 12
+    login = client.post(f"{API}/auth/login", json={"email": "reviewer@example.org", "password": body["temporaryPassword"]})
+    assert login.status_code == 200 and login.json()["user"]["role"] == "data_reviewer"
+    assert all("temporaryPassword" not in u for u in client.get(f"{API}/admin/users", headers=admin_headers).json())
+    duplicate = client.post(f"{API}/admin/users", headers=admin_headers, json={"email": "reviewer@example.org", "role": "gis_admin"})
+    assert duplicate.status_code == 409 and duplicate.json()["error"]["code"] == "conflict"
+    assert client.post(f"{API}/admin/users", headers=admin_headers, json={"email": "not-an-email", "role": "gis_admin"}).status_code == 422
+    assert client.post(f"{API}/admin/users", headers=admin_headers, json={"email": "x@example.org", "role": "king"}).status_code == 422
+    audit = client.get(f"{API}/admin/audit", headers=admin_headers, params={"action": "user.invite"}).json()
+    assert audit and audit[0]["userEmail"] == "admin@aeronav.local" and audit[0]["targetId"] == body["id"]

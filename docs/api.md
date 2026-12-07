@@ -123,17 +123,19 @@ Roles: `super_admin, gis_admin, data_reviewer, airport_partner, commercial_partn
 | GET/POST | `/admin/sources` | data_reviewer+ | Data sources & licences registry (`SourceRef` + `approvalStatus: pending/approved/rejected`, `completeness`, `accuracy`) |
 | PUT | `/admin/sources/{id}` | data_reviewer+ | `{id}` is the uuid or the `ref`; `approvalStatus: "approved"` records `approvedBy/approvedAt`. `GET /admin/sources/licenses` lists the licence catalogue (`CC0-1.0`, `ODbL-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `first-party`, `proprietary-restricted`). |
 | POST | `/admin/maps/import` | gis_admin+ | multipart: `file` (GeoJSON), `airportId`, `sourceId` (uuid or ref), `floorProperty` (default `floorId`), `kindProperty` (default `kind`), `mode: "merge"\|"replace"`, optional `terminalId`. Requires an **approved** source (else `409 licenceBlocked`). Returns `{ importId, featuresImported, featuresSkipped, warnings[], floorsCreated[], draftVersionId }`, adds the source to the draft's `version.sources` and records a `data_imports` row. `replace` removes all existing features first. |
+| GET | `/admin/maps/imports?airportId=&limit=` | gis_admin+ | Import history, newest first: `{ importId, airportId, sourceId, sourceRef, fileName, format, mode, status, featuresImported, featuresSkipped, floorsCreated[], warnings[], draftVersionId, createdAt }` |
 | POST | `/admin/maps/validate` | gis_admin+ | `{ airportId }` → `{ passed, errors: [{rule, message, refs[]}], warnings: [...], readinessScore: { total, breakdown }, licenceBlocked, unapprovedSources[], versionId }` (404 when the airport has no draft) |
 | POST | `/admin/maps/publish` | gis_admin+ | `{ airportId, version, changelog }` → publishes the draft as a new immutable `map_versions` row (the previously published version becomes `archived`; a new draft is created lazily from the published package on the next edit). Refuses with `409 licenceBlocked` if any source is unapproved, `409 validationFailed` if a rule fails, `409 conflict` if the version string exists. |
 | POST | `/admin/maps/rollback` | super_admin | `{ airportId, versionId }` → that version becomes published again; the replaced one is marked `rolled_back` |
 | GET | `/admin/maps/versions?airportId=` | gis_admin+ | version history (`GET /admin/maps/versions/{id}` adds `validationReport` and the full `package`) |
 | GET | `/admin/research` | data_reviewer+ | Mapping research rows (one per registry airport) with unknowns as `null` |
 | PUT | `/admin/research/{airportId}` | data_reviewer+ | Update research assessment fields |
-| GET | `/admin/community/reports?status=&airportId=` | data_reviewer+ | Moderation queue |
+| GET | `/admin/community/reports?status=&airportId=` | data_reviewer+ | Moderation queue; each report carries `airportId`, `iata` and its `reviews[]` (`decision`, `notes`, `createdAt`) |
 | PUT | `/admin/community/reports/{id}` | data_reviewer+ | `{ status: approved\|rejected\|needs_info\|in_review, notes? }` |
 | GET | `/admin/analytics/summary` | super_admin | aggregate counters; `dataMode: "demo"` until real events exist |
-| GET | `/admin/audit` | super_admin | audit log |
-| GET | `/admin/users`, `PUT /admin/users/{id}/role` | super_admin | a super_admin cannot change their own role (`409 conflict`) |
+| GET | `/admin/audit?action=&targetType=&limit=` | super_admin | audit log: `{ id, userId, userEmail, action, targetType, targetId, details{}, requestId, createdAt }` |
+| GET/POST | `/admin/users` | super_admin | `POST { email, role, preferredLocale? }` creates the account and returns it with a one-time `temporaryPassword` (the platform sends no e-mail; `409 conflict` if the e-mail exists) |
+| PUT | `/admin/users/{id}/role` | super_admin | a super_admin cannot change their own role (`409 conflict`) |
 | GET/POST | `/admin/partners/airport`, `/admin/partners/commercial` | super_admin | partner registry; sponsorship never influences routing |
 | GET | `/health` | public | `{ status, version, database, flightProvider, locales, time }` |
 

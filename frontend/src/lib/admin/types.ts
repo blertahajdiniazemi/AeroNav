@@ -8,6 +8,8 @@ export interface AdminUser {
   email: string;
   role: Role;
   createdAt: string;
+  /** Only present in the response to an invitation; shown once and never stored client-side. */
+  temporaryPassword?: string | null;
 }
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
@@ -101,13 +103,14 @@ export interface ImportRecord extends ImportResult {
   status: 'completed' | 'failed';
 }
 
+/** Counters a backend does not record are `null` ("not tracked"), never 0. */
 export interface AnalyticsSummary {
   dataMode: 'demo' | 'live';
-  searches: number;
+  searches: number | null;
   routes: number;
-  downloads: number;
+  downloads: number | null;
   languages: Record<string, number>;
-  categories: Record<string, number>;
+  categories: Record<string, number> | null;
 }
 
 export interface Partner {
@@ -117,6 +120,8 @@ export interface Partner {
   contact: string | null;
   status: 'prospect' | 'active' | 'inactive';
   sponsoredListings: number;
+  /** Airport partners belong to one registry airport (the backend requires it). */
+  airportId?: string | null;
 }
 
 export interface AuditEntry {

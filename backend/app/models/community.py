@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import uuid
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import REPORT_STATUSES, REPORT_TYPES, Base, TimestampMixin, UuidPkMixin, check_in
+
+if TYPE_CHECKING:
+    from app.models.airports import Airport
 
 
 class CommunityReport(Base, UuidPkMixin, TimestampMixin):
@@ -27,6 +31,7 @@ class CommunityReport(Base, UuidPkMixin, TimestampMixin):
     evidence: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
 
     reviews: Mapped[list[ModerationReview]] = relationship(back_populates="report", cascade="all, delete-orphan")
+    airport: Mapped[Airport] = relationship(lazy="joined")
 
 
 class ModerationReview(Base, UuidPkMixin, TimestampMixin):

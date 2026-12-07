@@ -65,6 +65,12 @@ service worker and for installability. Set `CORS_ORIGINS` to the public frontend
 * **Rotating secrets**: changing `JWT_SECRET` invalidates all sessions (expected).
 * **Logs**: JSON-ish uvicorn logs with `X-Request-ID` on every response for correlation.
 * **Monitoring**: poll `/api/v1/health`; the frontend health check uses `GET /en`.
+* **Smoke test after a deployment** (staging only, it writes data): with the stack running,
+  `cd frontend && BASE_URL=https://staging.example API_URL=https://api.staging.example ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run smoke:api`.
+  The script logs in, searches, computes a demo route, switches language, and walks every admin
+  screen (research edit, source registration, partner, user invitation, community moderation,
+  validation, publish). It exits non-zero on the first failing step and stores screenshots in
+  `frontend/test-results/smoke-api`.
 
 ## 4. Continuous integration
 

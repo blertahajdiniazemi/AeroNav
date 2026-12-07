@@ -24,7 +24,7 @@ structures (a versioned map package, a routing graph, a licensing registry).
 | Backend (FastAPI, PostgreSQL 16 + PostGIS 3.4, SQLAlchemy 2, Alembic, Shapely, optional Redis) | 34-table schema with migrations, airport registry API, published map packages, Python routing engine (parity-tested against the TypeScript engine), validation + readiness score, publish/rollback with licence enforcement, auth (argon2 + JWT), RBAC, audit log, rate limiting, GeoJSON import, research/community/analytics/partner endpoints, simulated flight provider + AeroDataBox skeleton, IATA boarding-pass parser that never returns passenger names |
 | Shared data | `aeronav.map-package/1` format (TypeScript + Pydantic + JSON Schema), fictional demo airport generator (2 terminals, 3 floors, 32 gates, 77 facilities, 7 checkpoints, 256 nodes, 273 edges), 33-airport registry with documented sources, cross-engine routing fixtures |
 | i18n | `locales/en.json`, `locales/sq.json`, `locales/de.json` (1 184 keys each, parity enforced by tests and CI); no user-facing string is hard-coded |
-| Quality | 21 vitest tests (routing, instructions, i18n parity), 68 pytest tests (API, routing, validation, BCBP, rate limiting, i18n), 8 Playwright end-to-end tests (passenger flows incl. language switch during navigation, admin flows), TypeScript strict type-check, ruff |
+| Quality | 29 vitest tests (routing, instructions, i18n parity, admin API mapping), 80 pytest tests (API, routing, validation, BCBP, rate limiting, i18n), 8 Playwright end-to-end tests (passenger flows incl. language switch during navigation, admin flows), a scripted smoke test of the production app against the backend (`npm run smoke:api`), TypeScript strict type-check, ruff |
 | Operations | Dockerfiles for frontend and backend, `docker-compose.yml` (db, redis, backend, frontend), `.env.example`, GitHub Actions CI, standalone static preview build (`frontend/embed`) |
 
 ## Quick start
@@ -118,6 +118,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | vitest (routing engine parity, instructions, locale parity) |
 | `npm run test:e2e` | Playwright against the embed preview build |
+| `npm run smoke:api` | Playwright smoke test of a running production Next.js build against a running backend (`BASE_URL`, `API_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`); it writes test data, so never point it at production |
 | `npm run embed:dev` / `npm run embed:build` | Standalone preview build (Vite, port 5174) |
 | `cd backend && pytest` | Backend tests (uses the `aeronav_test` database) |
 | `ruff check .` | Backend lint |

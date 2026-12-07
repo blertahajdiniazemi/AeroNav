@@ -43,8 +43,17 @@ Honest list of what the current system does not do, or does only partially.
 * The map editor is single-user; concurrent edits of the same draft are last-write-wins.
 * GeoJSON import handles polygons and walls; points (e.g. OSM POI nodes) must currently be added as
   facilities in the editor. IMDF/CityGML/CAD imports are not supported.
-* Analytics are demo-labelled aggregate counters; there is no real event pipeline yet.
-* Users can be invited and roles changed, but there is no e-mail delivery, password reset or 2FA.
+* Analytics: in demo mode the counters are session-local and labelled as demonstration data. Against the
+  backend only anonymous route computations are counted; searches, offline downloads and category
+  popularity are shown as "not tracked by the server" rather than as zero.
+* Users can be invited and roles changed. The platform sends no e-mail: the inviting super administrator
+  receives a one-time temporary password to pass on through a secure channel. There is no password
+  reset or 2FA.
+* Mapping research: the backend stores finer licensing (`cleared`, `pending`, `blocked`, `not_applicable`)
+  and readiness (`preliminary`, `validated`) states than the three-value selectors in the dashboard; the
+  API client maps them (`pending` is shown as unknown) and sends the coarser value back on save.
+* Partner records store an e-mail contact; any other contact text is kept in the partner's notes. Sponsored
+  listing counts are not stored by the backend yet.
 
 ## Backend and security
 
@@ -61,10 +70,11 @@ Honest list of what the current system does not do, or does only partially.
   acceptable for a PWA but not yet optimised for 2G networks.
 * No external basemap is rendered around the terminal (by design, to avoid tile licensing); outdoor
   context is limited to the terminal footprint.
-* Browser support: evergreen browsers; MapLibre requires WebGL.
+* Browser support: evergreen browsers. MapLibre requires WebGL; without it the map screen shows a translated notice and the rest of the app (search, airport information) keeps working.
 
 ## Testing
 
-* 21 unit tests, 68 backend tests, 8 end-to-end tests cover the core flows but not every admin
-  screen interaction or every locale.
+* 29 unit tests, 80 backend tests, 8 end-to-end tests and a scripted production smoke test of the
+  Next.js app against the FastAPI backend cover the core flows, but not every admin screen interaction
+  or every locale.
 * No visual regression tests, no load tests, no accessibility audit with assistive technology yet.

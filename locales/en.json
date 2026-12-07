@@ -536,7 +536,9 @@
       "qrText": "Scan an authorised AeroNav location code at the airport (where provided).",
       "accuracy": "Accuracy: {value}",
       "accuracyUnknown": "Accuracy unknown"
-    }
+    },
+    "webglUnavailableTitle": "Map cannot be displayed",
+    "webglUnavailable": "This browser cannot display the interactive map because WebGL is unavailable. Enable hardware acceleration or use another browser; airport information, search and directions still work."
   },
   "route": {
     "instructions": {
@@ -1451,7 +1453,8 @@
       "categories": "Most searched categories",
       "noData": "No real usage data yet.",
       "localOnly": "Counters are kept in this browser session only and reset on reload. Nothing is sent anywhere.",
-      "privacyNote": "Analytics are aggregated and anonymous. No positions, routes or personal data are stored."
+      "privacyNote": "Analytics are aggregated and anonymous. No positions, routes or personal data are stored.",
+      "notTracked": "Not tracked by the server"
     },
     "partners": {
       "title": "Partnership management",
@@ -1472,7 +1475,8 @@
         "prospect": "Prospect",
         "active": "Active",
         "inactive": "Inactive"
-      }
+      },
+      "airportRequired": "Select the airport this partner belongs to."
     },
     "users": {
       "title": "Users & roles",
@@ -1485,7 +1489,9 @@
       "invited": "User invited.",
       "roleUpdated": "Role updated.",
       "you": "You",
-      "cannotChangeOwnRole": "You cannot change your own role."
+      "cannotChangeOwnRole": "You cannot change your own role.",
+      "temporaryPassword": "Temporary password for {email} (shown only once):",
+      "temporaryPasswordHint": "Share it with the invited person through a secure channel. AeroNav does not send e-mails."
     },
     "auth": {
       "title": "Administrator login",

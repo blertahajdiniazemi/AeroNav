@@ -196,6 +196,7 @@ def list_versions(db: Session, airport: Airport) -> list[MapVersion]:
 
 
 def version_to_dict(version: MapVersion, airport: Airport) -> dict[str, Any]:
+    package_version = (version.package or {}).get("version") or {}
     return {
         "id": str(version.id),
         "airportId": version.airport_id,
@@ -207,5 +208,8 @@ def version_to_dict(version: MapVersion, airport: Airport) -> dict[str, Any]:
         "publishedAt": version.published_at.isoformat().replace("+00:00", "Z") if version.published_at else None,
         "createdAt": version.created_at.isoformat().replace("+00:00", "Z") if version.created_at else None,
         "isPublished": airport.published_version_id == version.id,
+        # The admin UI renders the same MapVersionInfo shape as the package: provenance travels with the version.
+        "sources": package_version.get("sources") or [],
+        "attribution": package_version.get("attribution") or [],
         "counts": {k: len(version.package.get(k) or []) for k in ("terminals", "floors", "gates", "facilities", "nodes", "edges")},
     }

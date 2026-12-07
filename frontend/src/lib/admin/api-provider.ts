@@ -1,6 +1,25 @@
 import type { AirportRecord, MapPackage } from '@/lib/map-package/types';
 import { safeStorage } from '@/lib/state/storage';
-import { AdminError, type AdminProvider, type AdminUser, type ImportRecord } from './types';
+import {
+  airportToApi,
+  analyticsFromApi,
+  auditFromApi,
+  partnerFromApi,
+  partnerToApi,
+  reportFromApi,
+  researchFromApi,
+  researchToApi,
+  sourceFromApi,
+  sourceToApi,
+  type ApiAirportPartner,
+  type ApiAnalyticsSummary,
+  type ApiAuditRow,
+  type ApiCommercialPartner,
+  type ApiReport,
+  type ApiResearchRow,
+  type ApiSource,
+} from './api-mapping';
+import { AdminError, type AdminProvider, type AdminUser, type CommunityReport, type ImportRecord } from './types';
 
 const TOKEN_KEY = 'aeronav.admin.token';
 
@@ -26,11 +45,13 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
     if (!res.ok) throw new AdminError(json?.error?.code ?? 'generic', json?.error?.message ?? res.statusText, res.status);
     return json as T;
   }
+  const send = <T>(path: string, method: 'POST' | 'PUT' | 'DELETE', body?: unknown) => call<T>(path, { method, body: body as BodyInit | undefined });
+  const airportPath = (id: string) => `/admin/airports/${encodeURIComponent(id)}`;
 
   return {
     mode: 'api',
     async login(email, password) {
-      const r = await call<{ accessToken: string; user: AdminUser }>('/auth/login', { method: 'POST', body: { email, password } as unknown as BodyInit });
+      const r = await send<{ accessToken: string; user: AdminUser }>('/auth/login', 'POST', { email, password });
       token = r.accessToken;
       storage.setItem(TOKEN_KEY, token);
       return r.user;
@@ -48,13 +69,20 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
       }
     },
     listAirports: () => call<AirportRecord[]>('/admin/airports'),
-    getAirport: (id) => call<AirportRecord>(`/admin/airports/${encodeURIComponent(id)}`).catch(() => null),
-    saveAirport: (record) => (record.id ? call<AirportRecord>(`/admin/airports/${encodeURIComponent(record.id)}`, { method: 'PUT', body: record as unknown as BodyInit }) : call<AirportRecord>('/admin/airports', { method: 'POST', body: record as unknown as BodyInit })),
-    getDraft: (id) => call<MapPackage>(`/admin/airports/${encodeURIComponent(id)}/draft`).catch((e: AdminError) => (e.status === 404 ? null : Promise.reject(e))),
-    createDraft: (id) => call<MapPackage>(`/admin/airports/${encodeURIComponent(id)}/draft`),
-    saveDraft: (id, pkg) => call<MapPackage>(`/admin/airports/${encodeURIComponent(id)}/draft`, { method: 'PUT', body: pkg as unknown as BodyInit }),
-    listSources: () => call('/admin/sources'),
-    saveSource: (source) => (source.id && !source.id.startsWith('new_') ? call(`/admin/sources/${encodeURIComponent(source.id)}`, { method: 'PUT', body: source as unknown as BodyInit }) : call('/admin/sources', { method: 'POST', body: { ...source, id: undefined } as unknown as BodyInit })),
+    getAirport: (id) => call<AirportRecord>(airportPath(id)).catch(() => null),
+    saveAirport: (record) => (record.id ? send<AirportRecord>(airportPath(record.id), 'PUT', airportToApi(record)) : send<AirportRecord>('/admin/airports', 'POST', airportToApi(record))),
+    getDraft: (id) => call<MapPackage>(`${airportPath(id)}/draft`).catch((e: AdminError) => (e.status === 404 ? null : Promise.reject(e))),
+    createDraft: (id) => call<MapPackage>(`${airportPath(id)}/draft`),
+    saveDraft: (id, pkg) => send<MapPackage>(`${airportPath(id)}/draft`, 'PUT', pkg),
+    listSources: async () => (await call<ApiSource[]>('/admin/sources')).map(sourceFromApi),
+    async saveSource(source) {
+      const body = sourceToApi(source);
+      if (source.id) return sourceFromApi(await send<ApiSource>(`/admin/sources/${encodeURIComponent(source.id)}`, 'PUT', body));
+      // Creation never sets the approval state; a non-pending state is applied in a second, audited step.
+      const created = await send<ApiSource>('/admin/sources', 'POST', body);
+      if (source.approvalStatus && source.approvalStatus !== 'pending') return sourceFromApi(await send<ApiSource>(`/admin/sources/${encodeURIComponent(created.id)}`, 'PUT', body));
+      return sourceFromApi(created);
+    },
     async importGeoJSON(req) {
       const form = new FormData();
       form.append('file', new Blob([JSON.stringify(req.geojson)], { type: 'application/geo+json' }), req.fileName || 'import.geojson');
@@ -66,22 +94,35 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
       if (req.terminalId) form.append('terminalId', req.terminalId);
       return call('/admin/maps/import', { method: 'POST', form });
     },
-    listImports: () => call<ImportRecord[]>('/admin/maps/imports').catch(() => [] as ImportRecord[]),
-    validate: (airportId) => call('/admin/maps/validate', { method: 'POST', body: { airportId } as unknown as BodyInit }),
+    listImports: () => call<ImportRecord[]>('/admin/maps/imports'),
+    validate: (airportId) => send('/admin/maps/validate', 'POST', { airportId }),
     listVersions: (airportId) => call(`/admin/maps/versions?airportId=${encodeURIComponent(airportId)}`),
-    publish: (airportId, version, changelog) => call('/admin/maps/publish', { method: 'POST', body: { airportId, version, changelog } as unknown as BodyInit }),
-    rollback: (airportId, versionId) => call('/admin/maps/rollback', { method: 'POST', body: { airportId, versionId } as unknown as BodyInit }),
-    listResearch: () => call('/admin/research'),
-    saveResearch: (row) => call(`/admin/research/${encodeURIComponent(row.airportId)}`, { method: 'PUT', body: row as unknown as BodyInit }),
-    listReports: () => call('/admin/community/reports'),
-    moderateReport: (id, status, notes) => call(`/admin/community/reports/${encodeURIComponent(id)}`, { method: 'PUT', body: { status, notes } as unknown as BodyInit }),
-    submitReport: (report) => call('/community/report', { method: 'POST', body: report as unknown as BodyInit }),
-    analytics: () => call('/admin/analytics/summary'),
-    listUsers: () => call('/admin/users'),
-    setRole: (id, role) => call(`/admin/users/${encodeURIComponent(id)}/role`, { method: 'PUT', body: { role } as unknown as BodyInit }),
-    inviteUser: (email, role) => call('/admin/users', { method: 'POST', body: { email, role } as unknown as BodyInit }),
-    listPartners: async () => [...(await call<[]>('/admin/partners/airport')), ...(await call<[]>('/admin/partners/commercial'))],
-    addPartner: (p) => call(`/admin/partners/${p.type}`, { method: 'POST', body: p as unknown as BodyInit }),
-    listAudit: () => call('/admin/audit'),
+    publish: (airportId, version, changelog) => send('/admin/maps/publish', 'POST', { airportId, version, changelog }),
+    rollback: (airportId, versionId) => send('/admin/maps/rollback', 'POST', { airportId, versionId }),
+    async listResearch() {
+      const [rows, airports] = await Promise.all([call<ApiResearchRow[]>('/admin/research'), call<AirportRecord[]>('/admin/airports').catch(() => [] as AirportRecord[])]);
+      const byId = new Map(airports.map((a) => [a.id, a]));
+      return rows.map((row) => researchFromApi(row, byId.get(row.airportId)));
+    },
+    saveResearch: async (row) => researchFromApi(await send<ApiResearchRow>(`/admin/research/${encodeURIComponent(row.airportId)}`, 'PUT', researchToApi(row)), { size: row.size }),
+    listReports: async () => (await call<ApiReport[]>('/admin/community/reports')).map(reportFromApi),
+    moderateReport: async (id, status, notes) => reportFromApi(await send<ApiReport>(`/admin/community/reports/${encodeURIComponent(id)}`, 'PUT', { status, notes: notes ?? null })),
+    async submitReport(report) {
+      const r = await send<{ id: string; status: string }>('/community/report', 'POST', report);
+      return { ...report, id: r.id, status: r.status as CommunityReport['status'], createdAt: new Date().toISOString() };
+    },
+    analytics: async () => analyticsFromApi(await call<ApiAnalyticsSummary>('/admin/analytics/summary')),
+    listUsers: () => call<AdminUser[]>('/admin/users'),
+    setRole: (id, role) => send(`/admin/users/${encodeURIComponent(id)}/role`, 'PUT', { role }),
+    inviteUser: (email, role) => send<AdminUser>('/admin/users', 'POST', { email, role }),
+    async listPartners() {
+      const [airport, commercial] = await Promise.all([call<ApiAirportPartner[]>('/admin/partners/airport'), call<ApiCommercialPartner[]>('/admin/partners/commercial')]);
+      return [...airport.map((p) => partnerFromApi(p, 'airport')), ...commercial.map((p) => partnerFromApi(p, 'commercial'))];
+    },
+    async addPartner(partner) {
+      const r = await send<{ id: string }>(`/admin/partners/${partner.type}`, 'POST', partnerToApi(partner));
+      return { ...partner, id: r.id };
+    },
+    listAudit: async () => (await call<ApiAuditRow[]>('/admin/audit?limit=200')).map(auditFromApi),
   };
 }

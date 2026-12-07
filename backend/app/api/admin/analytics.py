@@ -39,12 +39,15 @@ def analytics_summary(db: DbSession) -> dict:
 
 @router.get("/audit")
 def audit_log(db: DbSession, limit: int = Query(100, ge=1, le=1000), action: str | None = Query(None), targetType: str | None = Query(None, alias="targetType")) -> list[dict]:
-    stmt = select(AuditLog).order_by(AuditLog.created_at.desc()).limit(limit)
+    stmt = select(AuditLog, User.email).outerjoin(User, User.id == AuditLog.user_id).order_by(AuditLog.created_at.desc()).limit(limit)
     if action:
         stmt = stmt.where(AuditLog.action == action)
     if targetType:
         stmt = stmt.where(AuditLog.target_type == targetType)
     return [
-        {"id": str(a.id), "userId": str(a.user_id) if a.user_id else None, "action": a.action, "targetType": a.target_type, "targetId": a.target_id, "details": a.details, "requestId": a.request_id, "createdAt": iso(a.created_at)}
-        for a in db.scalars(stmt).all()
+        {
+            "id": str(a.id), "userId": str(a.user_id) if a.user_id else None, "userEmail": email, "action": a.action, "targetType": a.target_type,
+            "targetId": a.target_id, "details": a.details, "requestId": a.request_id, "createdAt": iso(a.created_at),
+        }
+        for a, email in db.execute(stmt).all()
     ]

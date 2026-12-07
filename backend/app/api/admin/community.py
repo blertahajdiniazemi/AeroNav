@@ -20,7 +20,7 @@ Reviewer = Depends(require_role("data_reviewer"))
 
 def report_to_dict(report: CommunityReport) -> dict:
     return {
-        "id": str(report.id), "airportId": report.airport_id, "type": report.type, "description": report.description, "targetType": report.target_type,
+        "id": str(report.id), "airportId": report.airport_id, "iata": report.airport.iata if report.airport is not None else None, "type": report.type, "description": report.description, "targetType": report.target_type,
         "targetId": report.target_id, "locale": report.locale, "status": report.status, "createdAt": iso(report.created_at), "updatedAt": iso(report.updated_at),
         "reviews": [{"id": str(r.id), "decision": r.decision, "notes": r.notes, "createdAt": iso(r.created_at)} for r in report.reviews],
     }

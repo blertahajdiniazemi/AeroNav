@@ -16,7 +16,6 @@ function blankSource(): AdminSource {
   return { id: '', name: '', url: null, license: '', commercialUse: false, redistribution: false, modification: false, attributionRequired: true, attributionText: null, acquiredAt: null, verifiedAt: null, coverage: null, notes: null, approvalStatus: 'pending', completeness: null, accuracy: null, approvedBy: null, approvedAt: null };
 }
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function SourceForm({ value, onChange }: { value: AdminSource; onChange: (s: AdminSource) => void }) {
   const t = useTranslations();
@@ -66,7 +65,7 @@ export function SourcesScreen() {
 
   const persist = async (s: AdminSource) => {
     const approvedNow = s.approvalStatus === 'approved' && !s.approvedBy;
-    const next: AdminSource = { ...s, id: s.id || `${slug(s.name)}-${Date.now().toString(36)}`, approvedBy: s.approvalStatus === 'approved' ? (approvedNow ? user?.email ?? null : s.approvedBy) : null, approvedAt: s.approvalStatus === 'approved' ? (approvedNow ? new Date().toISOString() : s.approvedAt) : null };
+    const next: AdminSource = { ...s, id: s.id, approvedBy: s.approvalStatus === 'approved' ? (approvedNow ? user?.email ?? null : s.approvedBy) : null, approvedAt: s.approvalStatus === 'approved' ? (approvedNow ? new Date().toISOString() : s.approvedAt) : null };
     const saved = await run(() => provider.saveSource(next), t('admin.sources.saved'));
     if (saved) {
       setEditing(null);

@@ -536,7 +536,9 @@
       "qrText": "Scannen Sie einen autorisierten AeroNav-Standortcode am Flughafen (wo vorhanden).",
       "accuracy": "Genauigkeit: {value}",
       "accuracyUnknown": "Genauigkeit unbekannt"
-    }
+    },
+    "webglUnavailableTitle": "Karte kann nicht angezeigt werden",
+    "webglUnavailable": "Dieser Browser kann die interaktive Karte nicht anzeigen, weil WebGL nicht verfügbar ist. Aktivieren Sie die Hardwarebeschleunigung oder verwenden Sie einen anderen Browser; Flughafeninformationen, Suche und Wegbeschreibungen funktionieren weiterhin."
   },
   "route": {
     "instructions": {
@@ -1451,7 +1453,8 @@
       "categories": "Meistgesuchte Kategorien",
       "noData": "Noch keine realen Nutzungsdaten.",
       "localOnly": "Zähler werden nur in dieser Browsersitzung geführt und beim Neuladen zurückgesetzt. Nichts wird irgendwohin gesendet.",
-      "privacyNote": "Analysen sind aggregiert und anonym. Es werden keine Positionen, Routen oder personenbezogenen Daten gespeichert."
+      "privacyNote": "Analysen sind aggregiert und anonym. Es werden keine Positionen, Routen oder personenbezogenen Daten gespeichert.",
+      "notTracked": "Wird vom Server nicht erfasst"
     },
     "partners": {
       "title": "Partnerverwaltung",
@@ -1472,7 +1475,8 @@
         "prospect": "Interessent",
         "active": "Aktiv",
         "inactive": "Inaktiv"
-      }
+      },
+      "airportRequired": "Wählen Sie den Flughafen, zu dem dieser Partner gehört."
     },
     "users": {
       "title": "Benutzer & Rollen",
@@ -1485,7 +1489,9 @@
       "invited": "Benutzer eingeladen.",
       "roleUpdated": "Rolle aktualisiert.",
       "you": "Sie",
-      "cannotChangeOwnRole": "Sie können Ihre eigene Rolle nicht ändern."
+      "cannotChangeOwnRole": "Sie können Ihre eigene Rolle nicht ändern.",
+      "temporaryPassword": "Temporäres Passwort für {email} (wird nur einmal angezeigt):",
+      "temporaryPasswordHint": "Geben Sie es der eingeladenen Person über einen sicheren Kanal weiter. AeroNav versendet keine E-Mails."
     },
     "auth": {
       "title": "Administrator-Anmeldung",

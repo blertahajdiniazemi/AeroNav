@@ -5,9 +5,10 @@ from typing import Annotated
 
 import orjson
 from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
+from sqlalchemy import select
 
 from app.api.admin.common import get_source as _get_source
-from app.api.admin.common import source_to_ref
+from app.api.admin.common import iso, source_to_ref
 from app.api.deps import DbSession, airport_or_404, request_id_of, require_role
 from app.core.audit import record_audit
 from app.core.errors import InvalidGeometryError, InvalidRequestError, LicenceBlockedError, NotFoundError
@@ -73,6 +74,25 @@ async def import_endpoint(
     record_audit(db, user_id=user.id, action="map.import", target_type="data_import", target_id=str(data_import.id), details={"airportId": airport.id, "sourceRef": source.ref, "imported": result.imported, "skipped": result.skipped, "mode": mode}, request_id=request_id_of(request))
     db.commit()
     return {"importId": str(data_import.id), "featuresImported": result.imported, "featuresSkipped": result.skipped, "warnings": result.warnings, "floorsCreated": result.floors_created, "draftVersionId": str(draft.id)}
+
+
+def import_to_dict(data_import: DataImport) -> dict:
+    details = data_import.details or {}
+    return {
+        "importId": str(data_import.id), "airportId": data_import.airport_id, "sourceId": str(data_import.source_id), "sourceRef": data_import.source.ref if data_import.source is not None else None,
+        "fileName": data_import.filename, "format": data_import.format, "mode": data_import.mode, "status": data_import.status,
+        "featuresImported": data_import.feature_count, "featuresSkipped": int(details.get("skipped") or 0), "floorsCreated": list(details.get("floorsCreated") or []),
+        "warnings": list(data_import.warnings or []), "draftVersionId": str(data_import.map_version_id) if data_import.map_version_id else None, "createdAt": iso(data_import.created_at),
+    }
+
+
+@router.get("/imports", dependencies=[GisAdmin], summary="Import history (newest first)")
+def list_imports(db: DbSession, airportId: str | None = Query(None, alias="airportId"), limit: int = Query(100, ge=1, le=500)) -> list[dict]:
+    stmt = select(DataImport).order_by(DataImport.created_at.desc()).limit(limit)
+    if airportId:
+        airport = airport_or_404(db, airportId)
+        stmt = stmt.where(DataImport.airport_id == airport.id)
+    return [import_to_dict(i) for i in db.scalars(stmt).all()]
 
 
 @router.post("/validate", dependencies=[GisAdmin], summary="Validate the draft and compute the readiness score")

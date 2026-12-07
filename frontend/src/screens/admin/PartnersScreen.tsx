@@ -7,7 +7,7 @@ import { Badge, Button, Card, CardHeader, Input, Select, Sheet } from '@/compone
 import { useAdmin, useAdminQuery } from '@/lib/admin/context';
 import type { Partner } from '@/lib/admin/types';
 import { AdminShell } from './AdminShell';
-import { DataTable, ErrorNotice, Loading, PageHeader, STATUS_TONE, useAction } from './shared';
+import { AirportSelect, DataTable, ErrorNotice, Loading, PageHeader, STATUS_TONE, useAction, useAdminAirports } from './shared';
 
 type NewPartner = Omit<Partner, 'id'>;
 const STATUSES: Partner['status'][] = ['prospect', 'active', 'inactive'];
@@ -17,10 +17,16 @@ export function PartnersScreen() {
   const { provider } = useAdmin();
   const { run, busy } = useAction();
   const partners = useAdminQuery('partners', (p) => p.listPartners());
+  const airports = useAdminAirports();
   const [adding, setAdding] = useState<NewPartner | null>(null);
+  const airportMissing = !!adding && adding.type === 'airport' && !adding.airportId;
+  const airportLabel = (id: string | null | undefined) => {
+    const a = id ? airports.data?.find((x) => x.id === id) : undefined;
+    return a ? `${a.iata} · ${a.name}` : (id ?? '—');
+  };
 
   const save = async () => {
-    if (!adding) return;
+    if (!adding || airportMissing) return;
     const saved = await run(() => provider.addPartner(adding), t('admin.partners.saved'));
     if (saved) {
       setAdding(null);
@@ -34,6 +40,7 @@ export function PartnersScreen() {
       empty={t('admin.partners.empty')}
       columns={[
         { key: 'name', label: t('admin.partners.fields.name'), render: (p) => <span className="font-medium">{p.name}</span> },
+        ...(type === 'airport' ? [{ key: 'airport', label: t('admin.common.airport'), render: (p: Partner) => <span className="whitespace-nowrap">{airportLabel(p.airportId)}</span> }] : []),
         { key: 'contact', label: t('admin.partners.fields.contact'), render: (p) => p.contact ?? '—' },
         { key: 'status', label: t('common.labels.status'), render: (p) => <Badge tone={STATUS_TONE[p.status]}>{t(`admin.partners.status.${p.status}`)}</Badge> },
         { key: 'sponsored', label: t('admin.partners.sponsoredListings'), render: (p) => <span className="tabular-nums">{p.sponsoredListings}</span> },
@@ -47,7 +54,7 @@ export function PartnersScreen() {
         title={t('admin.partners.title')}
         subtitle={t('admin.partners.sponsoredRule')}
         actions={
-          <Button icon={<Plus className="size-4" aria-hidden />} onClick={() => setAdding({ type: 'airport', name: '', contact: null, status: 'prospect', sponsoredListings: 0 })}>
+          <Button icon={<Plus className="size-4" aria-hidden />} onClick={() => setAdding({ type: 'airport', name: '', contact: null, status: 'prospect', sponsoredListings: 0, airportId: null })}>
             {t('admin.partners.add')}
           </Button>
         }
@@ -81,6 +88,12 @@ export function PartnersScreen() {
             }}
           >
             <Select label={t('admin.partners.fields.type')} value={adding.type} onChange={(e) => setAdding({ ...adding, type: e.target.value as Partner['type'] })} options={[{ value: 'airport', label: t('admin.partners.airportPartners') }, { value: 'commercial', label: t('admin.partners.commercialPartners') }]} />
+            {adding.type === 'airport' && (
+              <div className="flex flex-col gap-1">
+                <AirportSelect value={adding.airportId ?? ''} onChange={(id) => setAdding({ ...adding, airportId: id || null })} airports={airports.data} allowEmpty />
+                {airportMissing && <p className="text-xs text-muted">{t('admin.partners.airportRequired')}</p>}
+              </div>
+            )}
             <Input label={t('admin.partners.fields.name')} value={adding.name} onChange={(e) => setAdding({ ...adding, name: e.target.value })} required />
             <Input label={t('admin.partners.fields.contact')} value={adding.contact ?? ''} onChange={(e) => setAdding({ ...adding, contact: e.target.value || null })} />
             <Select label={t('common.labels.status')} value={adding.status} onChange={(e) => setAdding({ ...adding, status: e.target.value as Partner['status'] })} options={STATUSES.map((s) => ({ value: s, label: t(`admin.partners.status.${s}`) }))} />
@@ -89,7 +102,7 @@ export function PartnersScreen() {
               <Button type="button" variant="ghost" onClick={() => setAdding(null)}>
                 {t('common.actions.cancel')}
               </Button>
-              <Button type="submit" loading={busy}>
+              <Button type="submit" loading={busy} disabled={airportMissing}>
                 {t('common.actions.save')}
               </Button>
             </div>

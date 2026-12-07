@@ -74,7 +74,7 @@ export function OverviewScreen() {
               empty={audit.error ? t('errors.unauthorized') : t('admin.overview.noActivity')}
               columns={[
                 { key: 'at', label: t('admin.common.date'), render: (r) => <span className="whitespace-nowrap text-muted">{fmt(r.at)}</span> },
-                { key: 'actor', label: t('admin.users.email'), render: (r) => r.actor },
+                { key: 'actor', label: t('admin.users.email'), render: (r) => r.actor || '—' },
                 { key: 'action', label: t('admin.common.action'), render: (r) => <Badge>{r.action}</Badge> },
                 { key: 'target', label: t('admin.common.target'), render: (r) => <span className="break-all">{r.target}{r.details ? <span className="text-muted"> · {r.details}</span> : null}</span> },
               ]}

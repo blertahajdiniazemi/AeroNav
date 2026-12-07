@@ -98,7 +98,7 @@ export function VersionsScreen() {
               { key: 'published', label: t('admin.versions.publishedAt'), render: (v) => <span className="whitespace-nowrap">{fmt(v.publishedAt)}</span> },
               { key: 'readiness', label: t('admin.versions.readiness'), render: (v) => <span className="tabular-nums">{v.readinessScore ?? '—'}</span> },
               { key: 'changelog', label: t('admin.versions.changelog'), render: (v) => <span className="text-muted">{v.changelog || '—'}</span> },
-              { key: 'sources', label: t('common.labels.source'), render: (v) => v.sources.map((s) => s.name).join(', ') || '—' },
+              { key: 'sources', label: t('common.labels.source'), render: (v) => (v.sources ?? []).map((s) => s.name).join(', ') || '—' },
               {
                 key: 'actions',
                 label: t('admin.common.actions'),

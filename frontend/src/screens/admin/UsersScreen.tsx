@@ -19,11 +19,13 @@ export function UsersScreen() {
   const users = useAdminQuery('users', (p) => p.listUsers());
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<Role>('data_reviewer');
+  const [temporary, setTemporary] = useState<{ email: string; password: string } | null>(null);
 
   const invite = async () => {
     const u = await run(() => provider.inviteUser(email.trim(), role), t('admin.users.invited'));
     if (u) {
       setEmail('');
+      setTemporary(u.temporaryPassword ? { email: u.email, password: u.temporaryPassword } : null);
       users.refresh();
     }
   };
@@ -85,8 +87,18 @@ export function UsersScreen() {
             <Button type="submit" loading={busy} icon={<UserPlus className="size-4" aria-hidden />}>
               {t('admin.users.invite')}
             </Button>
-            <p className="text-xs text-muted">{t('admin.users.inviteHint')}</p>
+            <p className="text-xs text-muted">{provider.mode === 'demo' ? t('admin.users.inviteHint') : t('admin.users.temporaryPasswordHint')}</p>
           </form>
+          {temporary && (
+            <div role="status" className="mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+              <p>{t('admin.users.temporaryPassword', { email: temporary.email })}</p>
+              <code className="mt-1 block select-all break-all font-mono text-base font-semibold">{temporary.password}</code>
+              <p className="mt-1 text-xs text-muted">{t('admin.users.temporaryPasswordHint')}</p>
+              <Button type="button" size="sm" variant="ghost" className="mt-2" onClick={() => setTemporary(null)}>
+                {t('common.actions.close')}
+              </Button>
+            </div>
+          )}
         </Card>
       </div>
     </AdminShell>

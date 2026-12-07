@@ -110,7 +110,9 @@ features on `floorId`; terminals are shown through their bounds.
   research, community, users, partners, analytics, audit.
 * `demo-provider.ts` – in-memory implementation seeded with the demo airport, three users and two
   sources (demo CC0 approved, OpenStreetMap ODbL pending). Used when no backend is configured.
-* `api-provider.ts` – calls `/api/v1/admin/*` with the JWT from login.
+* `api-provider.ts` – calls `/api/v1/admin/*` with the JWT from login; `api-mapping.ts` holds the pure,
+  unit-tested conversions between the wire shapes (`docs/api.md`) and the dashboard types (research
+  enums, partner statuses, source accuracy, audit rows, analytics counters).
 * `draft.ts` – pure helpers for editing a map package (add nodes/edges/zones, split edges, make gates
   and facilities, recompute distances).
 * `EditorScreen.tsx` – map editor on top of the same MapLibre component with an editing overlay,

@@ -108,3 +108,21 @@ jobs:
           assert len(pkg['gates']) >= 30 and len(pkg['facilities']) >= 20 and len(pkg['floors']) >= 3
           print('demo package ok:', len(pkg['nodes']), 'nodes', len(pkg['edges']), 'edges')
           PY
+
+  docker:
+    name: Docker images (backend, frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t aeronav-backend:ci .
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile --build-arg NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 -t aeronav-frontend:ci .
+      - name: Backend image starts and answers health check with a database
+        run: |
+          docker network create aeronav-ci
+          docker run -d --name db --network aeronav-ci -e POSTGRES_DB=aeronav -e POSTGRES_USER=aeronav -e POSTGRES_PASSWORD=aeronav postgis/postgis:16-3.4
+          docker run -d --name backend --network aeronav-ci -p 8000:8000 -e DATABASE_URL=postgresql://aeronav:aeronav@db:5432/aeronav -e RATE_LIMIT_ENABLED=false aeronav-backend:ci
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8000/api/v1/health && exit 0; sleep 2; done
+          docker logs backend; exit 1

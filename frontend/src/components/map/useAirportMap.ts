@@ -118,6 +118,8 @@ export function useAirportMap(o: AirportMapOptions) {
   const markersRef = useRef<{ start: Marker | null; destination: Marker | null }>({ start: null, destination: null });
   const [ready, setReady] = useState(false);
   const [styleLoaded, setStyleLoaded] = useState(false);
+  /** Set when the map cannot be created at all (typically: no WebGL in this browser). */
+  const [initError, setInitError] = useState<'webgl' | 'generic' | null>(null);
   const fittedRef = useRef<string | null>(null);
   const callbacks = useRef(o);
   callbacks.current = o;
@@ -156,21 +158,28 @@ export function useAirportMap(o: AirportMapOptions) {
       if (maplibregl.getWorkerUrl() !== workerUrl) maplibregl.setWorkerUrl(workerUrl);
       if (inlineGlyphs) registerInlineGlyphs(maplibregl, inlineGlyphs);
       const bounds = terminalBounds(pkg.terminals);
-      const map = new maplibregl.Map({
-        container: containerRef.current,
-        style,
-        attributionControl: false,
-        maxZoom: 23,
-        minZoom: 14,
-        pitchWithRotate: false,
-        dragRotate: true,
-        touchPitch: false,
-        interactive: o.interactive !== false,
-        bounds: bounds ?? undefined,
-        fitBoundsOptions: { padding: FIT_PADDING },
-        fadeDuration: 0,
-        maxPitch: 0,
-      });
+      let map: MapLibreMap;
+      try {
+        map = new maplibregl.Map({
+          container: containerRef.current,
+          style,
+          attributionControl: false,
+          maxZoom: 23,
+          minZoom: 14,
+          pitchWithRotate: false,
+          dragRotate: true,
+          touchPitch: false,
+          interactive: o.interactive !== false,
+          bounds: bounds ?? undefined,
+          fitBoundsOptions: { padding: FIT_PADDING },
+          fadeDuration: 0,
+          maxPitch: 0,
+        });
+      } catch (err) {
+        // MapLibre throws synchronously when WebGL is missing; show a translated notice instead of a spinner.
+        setInitError(/webgl/i.test(String(err)) ? 'webgl' : 'generic');
+        return;
+      }
       map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: `© ${pkg.airport.name}` }), 'bottom-right');
       // Category icons are rasterised on demand (MapLibre ≥ 6 resolves missing images through this hook).
       map.setMissingStyleImageResolver((id: string) => {
@@ -343,5 +352,5 @@ export function useAirportMap(o: AirportMapOptions) {
     return () => ro.disconnect();
   }, [resize]);
 
-  return { containerRef, api, ready, styleLoaded };
+  return { containerRef, api, ready, styleLoaded, initError };
 }

@@ -217,7 +217,7 @@ export function ImportsScreen() {
             { key: 'at', label: t('admin.common.date'), render: (r) => <span className="whitespace-nowrap text-muted">{fmt(r.createdAt)}</span> },
             { key: 'airport', label: t('admin.common.airport'), render: (r) => <span className="font-mono">{r.airportId}</span> },
             { key: 'file', label: t('admin.common.file'), render: (r) => r.fileName },
-            { key: 'source', label: t('admin.imports.source'), render: (r) => r.sourceId },
+            { key: 'source', label: t('admin.imports.source'), render: (r) => sources.data?.find((s) => s.id === r.sourceId)?.name ?? r.sourceId },
             { key: 'count', label: t('admin.imports.preview'), render: (r) => `${r.featuresImported} / ${t('admin.imports.skipped', { count: r.featuresSkipped })}` },
             { key: 'status', label: t('common.labels.status'), render: (r) => <Badge tone={STATUS_TONE[r.status]}>{t(`admin.imports.status.${r.status}`)}</Badge> },
           ]}
