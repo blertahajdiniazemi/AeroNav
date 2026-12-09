@@ -25,7 +25,8 @@ export const routes = {
     login: () => '/admin/login',
     airports: () => '/admin/airports',
     airport: (id: string) => `/admin/airports/${encodeURIComponent(id)}`,
-    editor: (id?: string) => (id ? `/admin/editor/${encodeURIComponent(id)}` : '/admin/editor'),
+    /** `candidates`: an import id whose converter candidates the editor loads (IMDF imports). */
+    editor: (id?: string, params?: { candidates?: string }) => (id ? `/admin/editor/${encodeURIComponent(id)}${q(params)}` : '/admin/editor'),
     imports: () => '/admin/imports',
     sources: () => '/admin/sources',
     validation: (id?: string) => `/admin/validation${q({ airport: id })}`,

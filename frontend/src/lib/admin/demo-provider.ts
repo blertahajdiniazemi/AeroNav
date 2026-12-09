@@ -230,10 +230,24 @@ export function createDemoAdminProvider(): AdminProvider {
       const result = importFeatures(draft, req.geojson, { floorProperty: req.floorProperty, kindProperty: req.kindProperty, mode: req.mode, terminalId: req.terminalId, sourceId: source.id });
       const sources = draft.version.sources.some((x) => x.id === source.id) ? draft.version.sources : [...draft.version.sources, source];
       s.drafts.set(req.airportId, { ...result.pkg, version: { ...draft.version, sources } });
-      const record: ImportRecord = { importId: newId('imp'), airportId: req.airportId, sourceId: source.id, fileName: req.fileName, createdAt: new Date().toISOString(), status: 'completed', featuresImported: result.imported, featuresSkipped: result.skipped, warnings: result.warnings, floorsCreated: result.floorsCreated, draftVersionId: draft.version.id };
+      const record: ImportRecord = { importId: newId('imp'), airportId: req.airportId, sourceId: source.id, sourceRef: source.id, fileName: req.fileName, createdAt: new Date().toISOString(), status: 'completed', format: 'geojson', featuresImported: result.imported, featuresSkipped: result.skipped, zonesImported: result.zonesImported, warnings: result.warnings, floorsCreated: result.floorsCreated, draftVersionId: draft.version.id };
       s.imports.unshift(record);
       log('import.geojson', req.airportId, `${result.imported} imported, ${result.skipped} skipped`);
       return record;
+    },
+    async previewArchive() {
+      requireAuth(['super_admin', 'gis_admin']);
+      throw new AdminError('notAvailable', 'IMDF archives are converted on the backend and cannot be imported in demo mode', 501);
+    },
+    async importArchive() {
+      requireAuth(['super_admin', 'gis_admin']);
+      throw new AdminError('notAvailable', 'IMDF archives are converted on the backend and cannot be imported in demo mode', 501);
+    },
+    async importCandidates(importId) {
+      requireAuth(['super_admin', 'gis_admin']);
+      const record = s.imports.find((i) => i.importId === importId);
+      if (!record) throw new AdminError('notFound', 'Import not found', 404);
+      return record.candidates ?? { type: 'FeatureCollection', features: [] };
     },
     async listImports() {
       return s.imports;

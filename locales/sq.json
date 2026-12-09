@@ -1180,11 +1180,11 @@
       },
       "automation": {
         "title": "Kandidatët dhe gjenerimi i grafit",
-        "intro": "Ngarko skedarin *.candidates.geojson që shkruan konvertuesi i OpenStreetMap për të vendosur portat, shërbimet, hyrjet dhe ashensorët, shkallët lëvizëse e shkallët si nyje. Gjeneruesi nxjerr më pas vijat qendrore nga poligonet e korridoreve dhe lidh gjithçka.",
+        "intro": "Ngarko skedarin *.candidates.geojson që shkruan konvertuesi i OpenStreetMap ose i IMDF (ose hap redaktuesin nga një import IMDF) për të vendosur portat, shërbimet, hyrjet dhe ashensorët, shkallët lëvizëse e shkallët si nyje. Gjeneruesi nxjerr më pas vijat qendrore nga poligonet e korridoreve dhe lidh gjithçka.",
         "candidatesFile": "Skedari i kandidatëve",
         "candidatesLoaded": "{count} kandidatë",
-        "candidatesInvalid": "Ky nuk është skedar kandidatësh nga konvertuesi i OpenStreetMap (asnjë element me veti candidate).",
-        "kinds": "{gates} porta · {facilities} shërbime · {entrances} hyrje · {connectors} lidhje vertikale",
+        "candidatesInvalid": "Ky nuk është skedar kandidatësh nga konvertuesi i OpenStreetMap ose i IMDF (asnjë element me veti candidate).",
+        "kinds": "{gates, plural, one {# portë} other {# porta}} · {facilities, plural, one {# shërbim} other {# shërbime}} · {entrances, plural, one {# hyrje} other {# hyrje}} · {connectors, plural, one {# lidhje vertikale} other {# lidhje vertikale}}",
         "placeCandidates": "Vendos si nyje",
         "placed": "U vendosën {gates} porta, {facilities} shërbime, {entrances} hyrje dhe {connectors} lidhje vertikale. Ende nuk janë të lidhura: gjenero grafin ose lidhi me dorë.",
         "skipped": "{count} kandidatë u kapërcyen (pa kat, pa kod porte, kategori e panjohur ose tashmë ekzistojnë).",
@@ -1203,7 +1203,8 @@
         "review": "Ndryshime zonash për shqyrtim",
         "reviewHint": "Skaje që ndryshojnë zonën e sigurisë jashtë një zone kontrolli. Vizato zonën e kontrollit, korrigjo zonat ose fshi skajin.",
         "unattached": "Të palidhura",
-        "unattachedHint": "Elemente që s'mund të lidheshin pa kaluar një mur ose që janë shumë larg një korridori. Vendosi dhe lidhi me dorë."
+        "unattachedHint": "Elemente që s'mund të lidheshin pa kaluar një mur ose që janë shumë larg një korridori. Vendosi dhe lidhi me dorë.",
+        "fromImport": "Kandidatët e importit IMDF"
       },
       "reference": {
         "title": "Imazh referimi",
@@ -1232,7 +1233,7 @@
     "imports": {
       "title": "Importet e të dhënave",
       "upload": "Ngarko skedar",
-      "formats": "Mbështeten: GeoJSON (tani); OSM XML/PBF, IMDF, IndoorGML, SVG, CAD/PDF (planifikuar).",
+      "formats": "Mbështeten: GeoJSON dhe arkiva IMDF (ZIP, konvertohen në server). Të planifikuara: OSM XML/PBF, IndoorGML, CityGML, SVG, CAD/PDF.",
       "source": "Burimi",
       "selectSource": "Zgjidhni burimin e regjistruar nga vjen ky skedar",
       "licenceRequired": "Para importimit kërkohet një burim me licencë të zgjidhur.",
@@ -1245,7 +1246,7 @@
       "mapping": "Përshtatja e vetive",
       "floorField": "Vetia e katit",
       "kindField": "Vetia e llojit të elementit",
-      "chooseFile": "Zgjidh një skedar GeoJSON",
+      "chooseFile": "Zgjidh një skedar GeoJSON ose një arkiv IMDF (.zip)",
       "floorsCreated": "Katet e krijuara",
       "imported": "Të importuara",
       "invalidFile": "Skedari nuk është një GeoJSON FeatureCollection i vlefshëm.",
@@ -1266,6 +1267,42 @@
       "status": {
         "completed": "Përfunduar",
         "failed": "Dështoi"
+      },
+      "zonesImported": "Zonat e sigurisë",
+      "formatLabel": "Formati",
+      "format": {
+        "geojson": "GeoJSON",
+        "imdf": "IMDF"
+      },
+      "imdf": {
+        "title": "Arkiv IMDF",
+        "intro": "Indoor Mapping Data Format 1.0 (standard komunitar i OGC), siç e eksportojnë operatorët e aeroporteve dhe ofruesit e hartave të brendshme. Serveri e konverton: njësitë dhe seksionet bëhen forma në hartë, nivelet bëhen kate, zonat para dhe pas kontrollit të sigurisë bëhen zona. Portat, shërbimet, dyert, ashensorët, shkallët lëvizëse dhe shkallët bëhen kandidatë për redaktuesin e hartës.",
+        "backendOnly": "Arkivat IMDF konvertohen në backend-in e AeroNav. Në këtë demo, konvertoje arkivin me backend/scripts/imdf_import.py dhe importo skedarin GeoJSON që ai shkruan.",
+        "previewRun": "Shiko konvertimin",
+        "previewTitle": "Çfarë do të bënte importi",
+        "previewHint": "Një provë mbi draftin aktual. Asgjë nuk është ruajtur.",
+        "venue": "Objekti",
+        "exportedBy": "Eksportuar nga",
+        "floors": "Katet",
+        "shapes": "Forma në hartë",
+        "zones": "Zonat e sigurisë",
+        "floorsToCreate": "Kate që do të krijohen",
+        "candidates": "Kandidatët",
+        "candidateKinds": "{gates, plural, one {# portë} other {# porta}} · {facilities, plural, one {# shërbim} other {# shërbime}} · {entrances, plural, one {# hyrje} other {# hyrje}} · {doors, plural, one {# derë} other {# dyer}} · {connectors, plural, one {# lidhje vertikale} other {# lidhje vertikale}}",
+        "notConverted": "Të pakonvertuara",
+        "reviewTitle": "Për t’u vendosur para publikimit",
+        "review": {
+          "no_security_zones": "Arkivi nuk ka zona para ose pas kontrollit të sigurisë. Vizato zonën publike dhe zonën e nisjeve; pa to në rrugëtime nuk mund të vendoset asnjë pikë kontrolli sigurie.",
+          "international_zones": "U gjet kontrolli i pasaportave, por IMDF nuk tregon cilat zona pas kontrollit janë ndërkombëtare (jashtë Shengenit). Shënoji si zonë ndërkombëtare që rrugëtimet të kalojnë kontrollin e pasaportave.",
+          "customs_not_in_imdf": "IMDF nuk ka kategori për doganën. Vizato me dorë zonat e doganës dhe rrjedhat e mbërritjeve.",
+          "gate_status_unknown": "Portat krijohen me status të panjohur. Konfirmo cilat porta janë në përdorim.",
+          "escalator_direction_unknown": "Drejtimi i disa shkallëve lëvizëse është i panjohur. Kontrolloji në vend dhe vendos lidhje njëdrejtimëshe.",
+          "one_way_passages": "Kalimet njëdrejtimëshe (traversals të IMDF) nuk u konvertuan. Vendos lidhjet njëdrejtimëshe në redaktues.",
+          "connectors_inferred": "Disa ashensorë, shkallë lëvizëse ose shkallë u nxorën nga boshtet e mbivendosura në disa kate. Kontrollo cilat kate lidhin."
+        },
+        "downloadCandidates": "Shkarko kandidatët",
+        "openWithCandidates": "Hap redaktuesin me këta kandidatë",
+        "nextSteps": "Më pas: hap redaktuesin, gjenero grafin e rrugëtimit me këta kandidatë, trajto pikat për rishikim dhe valido. Asgjë nuk publikohet automatikisht."
       }
     },
     "sources": {

@@ -88,8 +88,8 @@ export interface Terminal {
   name: LocalizedText;
   description?: LocalizedText | null;
   floorIds: string[];
-  /** [southWest, northEast] */
-  bounds: [LonLat, LonLat];
+  /** [southWest, northEast]; null until the outline is known (e.g. a terminal the graph generator created). */
+  bounds: [LonLat, LonLat] | null;
 }
 
 export interface Floor {
@@ -135,7 +135,8 @@ export interface MapFeatureProperties {
   terminalId?: string;
   zone?: ZoneKind | 'restricted';
   name?: LocalizedText;
-  category?: FacilityCategory;
+  /** A facility category for rooms and shops; `security` / `passport` / `customs` on checkpoint areas. */
+  category?: FacilityCategory | CheckpointType;
   facilityId?: string;
   [key: string]: unknown;
 }

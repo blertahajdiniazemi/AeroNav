@@ -78,7 +78,7 @@ test('map editor places converter candidates as unconnected nodes and explains t
   const nodesBefore = Number((await summary.locator('dd').first().textContent()) ?? '0');
   await page.getByLabel('Candidates file').setInputFiles('e2e/fixtures/demo.candidates.geojson');
   await expect(page.getByText('5 candidates')).toBeVisible();
-  await expect(page.getByText('2 gates · 1 facilities · 1 entrances · 1 connectors')).toBeVisible();
+  await expect(page.getByText('2 gates · 1 facility · 1 entrance · 1 connector')).toBeVisible();
   const generate = page.getByRole('button', { name: 'Generate routing graph' });
   await expect(generate).toBeDisabled();
   await expect(page.getByText('Available when the dashboard is connected to the AeroNav backend.')).toBeVisible();
@@ -91,6 +91,29 @@ test('map editor places converter candidates as unconnected nodes and explains t
   await expect(page.getByText('Node properties')).toBeVisible();
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
+});
+
+test('IMDF archives need the backend; the converted GeoJSON brings named floors and security zones', async ({ page }) => {
+  await login(page);
+  await nav(page, 'Data imports');
+  const file = page.getByLabel('Choose a GeoJSON file or an IMDF archive (.zip)');
+  // the fictional sample archive (backend/app/gis/imdf_sample.py): conversion runs on the server only
+  await file.setInputFiles('e2e/fixtures/aeronav-imdf-sample-fictional.zip');
+  await expect(page.getByTestId('imdf-upload')).toBeVisible();
+  await expect(page.getByText('IMDF archives are converted on the AeroNav backend.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Preview conversion' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Run import' })).toBeDisabled();
+  // the same archive converted by backend/scripts/imdf_import.py imports in the browser
+  await file.setInputFiles('e2e/fixtures/aeronav-imdf-sample-fictional.geojson');
+  await expect(page.getByRole('button', { name: 'Preview conversion' })).toHaveCount(0);
+  await expect(page.getByLabel('Floor property')).toHaveValue('floorId');
+  await page.getByRole('button', { name: 'Run import' }).click();
+  const result = page.locator('div').filter({ has: page.getByText('Import completed.', { exact: true }) }).last();
+  await expect(result.locator('dl')).toContainText('Security zones');
+  await expect(result.locator('dl')).toContainText('L-1');
+  await result.getByRole('link', { name: 'Open map editor' }).click();
+  await expect(page.locator('.maplibregl-canvas').first()).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Level -1 – Rail station' })).toBeVisible();
 });
 
 test('map editor shows a reference image only after its source and permission are recorded', async ({ page }) => {

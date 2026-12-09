@@ -41,8 +41,28 @@ Convert to GeoJSON (WGS84). One `FeatureCollection` per import; features need a 
 (`floorId`, `floor`, `level`, `level_ref`, `floor_id` or `storey`) and a kind property (`kind`,
 `type`, `category`, `indoor` or `feature_type`) whose value maps to a map-package feature kind:
 `building`, `exterior`, `restricted`, `corridor`, `checkpoint_area`, `room`, `wall`, `void`.
-Polygons for everything except walls (LineString). Optional properties: `terminalId`, `zone`,
-`name` / `name:en` / `name:sq` / `name:de`, `category`.
+Polygons for everything except walls (LineString; wall polygons are imported as lines along their
+outlines). Optional properties: `terminalId`, `zone`, `name` / `name:en` / `name:sq` / `name:de`,
+`category`.
+
+The collection may also carry two top-level members (the IMDF converter writes them):
+
+* `floors`: `[{ id, level, ordinal?, code?, shortLabel?, name? }]`. Each declared floor is matched to
+  the draft's floor on the same level. A missing floor is created with the declared id, code, label
+  and name, and joins the import's terminal.
+* `zones`: `[{ floorId, zone, geometry, name?, terminalId? }]`. Security zone polygons (`landside`,
+  `airside`, `airside_international`, `arrivals`, `arrivals_international`, `restricted`). They are
+  added to the draft's zones; `replace` mode replaces the existing zones when the file carries any.
+
+### IMDF archives
+
+Operators and indoor-map providers can export IMDF (Indoor Mapping Data Format 1.0.0, a ZIP of GeoJSON
+files). The admin dashboard and `POST /admin/maps/import` accept the archive directly and convert it on
+the server; `backend/scripts/imdf_import.py` converts it on the command line. The conversion brings
+floors, map shapes, landside/airside zones and candidates (gates, facilities, entrances, doors, lifts,
+escalators, stairs), and lists what a reviewer must decide (international zones, customs, gate status).
+See [imdf-import.md](imdf-import.md). IMDF carries no licence: register the supplier with the terms it
+granted in writing before importing.
 
 ### OpenStreetMap indoor data
 
@@ -92,6 +112,11 @@ warnings (invalid geometry is repaired with `make_valid` where possible; floors 
 yet are created from the level number). Each import is recorded with its source so the licence
 check can follow it.
 
+An IMDF archive (`.zip`, backend mode only) has no property mapping. **Preview conversion** shows what the
+import would do without saving anything; it is the one step allowed before the source is approved.
+**Run import** stores the candidates with the import record, and **Open the editor with these
+candidates** hands them to section 5a.
+
 ## 5. Build the routing graph in the map editor
 
 ### 5a. Semi-automatic: candidates and the graph generator
@@ -99,7 +124,8 @@ check can follow it.
 With corridor polygons (or at least building and room polygons) in the draft, most of the graph can
 be derived. In the editor's **Candidates & graph generation** panel:
 
-1. **Load the candidates file** (`*.candidates.geojson` from the converter). *Place as nodes* creates
+1. **Load the candidates file** (`*.candidates.geojson` from a converter, or the candidates an IMDF
+   import handed over). *Place as nodes* creates
    gates (status `unknown`, never `open`), facilities (source = the draft's first source), entrances
    and lift/escalator/stairs nodes on every level they serve, with the vertical edges between the
    levels (escalators with a `direction` tag become one-way). Nothing is connected to corridors yet;
@@ -181,4 +207,7 @@ identical in all three. UI strings are never part of the package; they live in `
 - [ ] Validation passes with no errors; warnings reviewed
 - [ ] Routes tested on site: entrance → gates in every pier, inter-terminal transfer, arrivals → exit, accessible route to every gate
 - [ ] Names and instructions reviewed by native speakers (sq, de)
-- [ ] Airport operator informed / agreement in place where required
+- [ ] Airport operator informed / agreement in place where required (request letters:
+      [data-request-kit](data-request-kit/README.md))
+- [ ] Converter review items worked through (IMDF: international zones, customs, gate status,
+      escalator directions, one-way passages)

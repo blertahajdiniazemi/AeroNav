@@ -1,4 +1,4 @@
-import type { AirportRecord, Locale, MapPackage, MapVersionInfo, MappingStatus, SourceRef } from '@/lib/map-package/types';
+import type { AirportRecord, Locale, LocalizedText, MapPackage, MapVersionInfo, MappingStatus, SourceRef } from '@/lib/map-package/types';
 import type { ReadinessScore, ValidationIssue } from '@/lib/routing/validation';
 
 export type Role = 'super_admin' | 'gis_admin' | 'data_reviewer' | 'airport_partner' | 'commercial_partner' | 'passenger';
@@ -90,18 +90,68 @@ export interface ImportRequest {
   fileName: string;
 }
 
+/** An IMDF archive (ZIP) for the server-side converter (backend `app.gis.imdf`). */
+export interface ArchiveImportRequest {
+  airportId: string;
+  sourceId: string;
+  mode: 'merge' | 'replace';
+  terminalId?: string;
+  file: Blob;
+  fileName: string;
+}
+
+/** What the reviewer must decide because IMDF cannot express it (see docs/imdf-import.md). */
+export type ImdfReviewCode = 'no_security_zones' | 'international_zones' | 'customs_not_in_imdf' | 'gate_status_unknown' | 'escalator_direction_unknown' | 'one_way_passages' | 'connectors_inferred';
+
+/** Summary of one converted IMDF archive. */
+export interface ImdfSummary {
+  manifest: { version: string | null; created: string | null; generatedBy: string | null; language: string | null };
+  venue: { name: LocalizedText | null; category: string | null; locality: string | null; country: string | null };
+  floors: { floorId: string; ordinal: number; shortLabel: string; name: LocalizedText | null; category: string | null; buildings: number }[];
+  buildings: string[];
+  terminals: string[];
+  featureCounts: Record<string, number>;
+  featuresByKind: Record<string, number>;
+  zones: Record<string, number>;
+  candidates: Record<string, number>;
+  skipped: Record<string, Record<string, number>>;
+  review: ImdfReviewCode[];
+}
+
 export interface ImportResult {
   importId: string;
+  format?: 'geojson' | 'imdf';
   featuresImported: number;
   featuresSkipped: number;
+  zonesImported?: number;
   warnings: string[];
   floorsCreated: string[];
   draftVersionId: string | null;
+  candidateCounts?: Record<string, number>;
+  imdf?: ImdfSummary | null;
+  /** Candidates of an IMDF import: in the import response only, later through `importCandidates`. */
+  candidates?: GeoJSON.FeatureCollection;
+}
+
+/** A dry run: what an import would do to the current draft. Nothing is stored. */
+export interface ImportPreview {
+  dryRun: true;
+  format: 'geojson' | 'imdf';
+  fileName: string | null;
+  featuresImported: number;
+  featuresSkipped: number;
+  zonesImported: number;
+  floorsCreated: string[];
+  warnings: string[];
+  candidateCounts: Record<string, number>;
+  imdf: ImdfSummary | null;
+  sourceApproved: boolean;
 }
 
 export interface ImportRecord extends ImportResult {
   airportId: string;
   sourceId: string;
+  sourceRef?: string | null;
   fileName: string;
   createdAt: string;
   status: 'completed' | 'failed';
@@ -235,6 +285,12 @@ export interface AdminProvider {
   saveSource(source: AdminSource): Promise<AdminSource>;
 
   importGeoJSON(req: ImportRequest): Promise<ImportResult>;
+  /** Converts an IMDF archive on the server and reports what an import would do; stores nothing. Rejects with `notAvailable` in demo mode. */
+  previewArchive(req: ArchiveImportRequest): Promise<ImportPreview>;
+  /** Imports an IMDF archive into the draft (server-side conversion). Rejects with `notAvailable` in demo mode. */
+  importArchive(req: ArchiveImportRequest): Promise<ImportResult>;
+  /** Gate / facility / door / connector candidates an IMDF import produced, for the map editor. */
+  importCandidates(importId: string): Promise<GeoJSON.FeatureCollection>;
   listImports(): Promise<ImportRecord[]>;
 
   validate(airportId: string): Promise<AdminValidationReport>;

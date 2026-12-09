@@ -54,10 +54,21 @@ Honest list of what the current system does not do, or does only partially.
 
 * **Demo mode** (no backend) keeps everything in memory: changes are lost on reload.
 * The map editor is single-user; concurrent edits of the same draft are last-write-wins.
-* GeoJSON import handles polygons and walls; points come from the converter's candidates file, which the
-  editor places as unconnected nodes (gates with status `unknown`). The graph generator connects them
-  only when the backend is available (demo mode cannot generate). IMDF/CityGML/CAD imports are not
-  supported, and the converter skips half levels (`level=0.5`).
+* GeoJSON import handles polygons and walls (wall polygons become lines); points come from a converter's
+  candidates file, which the editor places as unconnected nodes (gates with status `unknown`). The graph
+  generator connects them only when the backend is available (demo mode cannot generate). The OSM
+  converter skips half levels (`level=0.5`).
+* IMDF archives are converted only by the backend; in demo mode run `backend/scripts/imdf_import.py` and
+  import its GeoJSON. The converter has been tested against the fictional sample archive only: no real
+  airport's IMDF export was available, so real exports may use properties or categories it does not
+  map yet (they are listed under "not converted"). IMDF cannot say which airside areas are
+  international, where customs is, or whether a gate is in service; these are reported as review items
+  for a person to decide. One-way passages (traversals) are not converted, a lift or escalator becomes
+  one point on every level it serves, moving walkways become two-way corridors, and fixtures other than
+  walls, obstructions and baggage carousels are skipped.
+* CityGML, IndoorGML, IFC and CAD (DXF/DWG) imports are not supported. CAD plans have to be
+  georeferenced and converted to GeoJSON in a desktop GIS first (see the format evaluation in
+  `docs/imdf-import.md`).
 * The graph generator derives corridor centrelines, so wide halls get a single centreline and gates on
   both sides connect to it with straight spurs. It bridges gaps between corridor polygons across
   unmapped floor space (reported as "bridged gaps"), never across walls, rooms, the building outline or
@@ -88,17 +99,18 @@ Honest list of what the current system does not do, or does only partially.
 
 * The embed (static preview) uses an in-memory router mirrored into `#view` hashes; reloading the
   page returns to the landing screen rather than the deep screen.
-* Bundle size: about 1.0 MB application code + 1.1 MB MapLibre (before gzip, ≈ 570 kB gzipped);
-  acceptable for a PWA but not yet optimised for 2G networks.
+* Bundle size of the static preview build: about 1.8 MB application code (it bundles the demo map
+  package and all three locales) + 1.1 MB MapLibre before gzip, ≈ 810 kB gzipped; acceptable for a PWA
+  but not yet optimised for 2G networks. The Next.js app splits its code per route.
 * No external basemap is rendered around the terminal (by design, to avoid tile licensing); outdoor
   context is limited to the terminal footprint.
 * Browser support: evergreen browsers. MapLibre requires WebGL; without it the map screen shows a translated notice and the rest of the app (search, airport information) keeps working.
 
 ## Testing
 
-* 29 unit tests, 86 backend tests, 14 end-to-end tests and a scripted production smoke test of the
-  Next.js app against the FastAPI backend cover the core flows, but not every admin screen interaction
-  or every locale.
+* 42 unit tests, 114 backend tests, 18 end-to-end tests and a scripted production smoke test of the
+  Next.js app against the FastAPI backend (26 steps) cover the core flows, but not every admin screen
+  interaction or every locale.
 * Accessibility: axe-core (WCAG 2.1 A/AA rules) runs in the e2e suite on the landing page, the demo map
   with a route, home, settings, admin login and overview, in light and dark theme; the MapLibre canvas is
   excluded. This is an automated check only: no audit with screen readers or switch access yet, and no

@@ -10,6 +10,7 @@ lawyer review the licence of every real-world data set before publication.
 | Source | Typical licence | Conditions |
 |---|---|---|
 | Airport-authorised floor plans, CAD/BIM exports | contract / first-party | written permission covering redistribution in the app and derived routing data |
+| IMDF archives from the operator or its indoor-map provider | contract (the archive carries no licence) | as above; if a provider produced the data, confirm that the operator may pass it on. See [imdf-import.md](imdf-import.md) |
 | OpenStreetMap indoor data | ODbL 1.0 | attribution "© OpenStreetMap contributors"; share-alike for derived databases; see below |
 | Open government / aviation authority data | CC0, CC-BY, national open-data licences | attribution where required |
 | Own surveys and generated data (e.g. the fictional demo airport) | first-party / CC0 | document the method |
@@ -33,7 +34,8 @@ entered.
 
 Enforcement:
 
-1. `POST /admin/maps/import` refuses a GeoJSON import whose source is not approved (`409 licenceBlocked`).
+1. `POST /admin/maps/import` refuses a GeoJSON or IMDF import whose source is not approved (`409 licenceBlocked`).
+   Only a dry run (preview) is allowed before approval: it writes nothing and stores no import record.
 2. Validation reports `missing_source`, `missing_license` and `unverified_dataset`, and sets
    `licenceBlocked` when any source in `version.sources` or in the import history is unapproved.
 3. `POST /admin/maps/publish` refuses with `409 licenceBlocked` regardless of the readiness score.
@@ -42,6 +44,13 @@ Enforcement:
 
 The demo-mode admin ships with one approved source (the fictional demo data set, CC0) and one
 pending source (OpenStreetMap, ODbL) to show the gate.
+
+## Asking an operator for data
+
+The [operator data request kit](data-request-kit/README.md) has request letters in English, Albanian and
+German. They ask for passenger areas only (no back-of-house or security-sensitive detail), in IMDF or CAD,
+under a written licence that names the permissions the registry records: modification, redistribution
+in the app, commercial use and attribution. Register the answer as a source with exactly those terms.
 
 ## OpenStreetMap and ODbL
 

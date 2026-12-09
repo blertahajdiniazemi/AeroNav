@@ -1180,11 +1180,11 @@
       },
       "automation": {
         "title": "Kandidaten & Graph-Erzeugung",
-        "intro": "Laden Sie die vom OpenStreetMap-Konverter geschriebene Datei *.candidates.geojson, um Gates, Einrichtungen, Eingänge sowie Aufzüge, Rolltreppen und Treppen als Knoten zu setzen. Der Generator leitet dann Mittellinien aus den Gang-Polygonen ab und verbindet alles.",
+        "intro": "Laden Sie die vom OpenStreetMap- oder IMDF-Konverter geschriebene Datei *.candidates.geojson (oder öffnen Sie den Editor aus einem IMDF-Import), um Gates, Einrichtungen, Eingänge sowie Aufzüge, Rolltreppen und Treppen als Knoten zu setzen. Der Generator leitet dann Mittellinien aus den Gang-Polygonen ab und verbindet alles.",
         "candidatesFile": "Kandidatendatei",
         "candidatesLoaded": "{count} Kandidaten",
-        "candidatesInvalid": "Dies ist keine Kandidatendatei des OpenStreetMap-Konverters (keine Features mit der Eigenschaft candidate).",
-        "kinds": "{gates} Gates · {facilities} Einrichtungen · {entrances} Eingänge · {connectors} Verbindungen",
+        "candidatesInvalid": "Dies ist keine Kandidatendatei des OpenStreetMap- oder IMDF-Konverters (keine Features mit der Eigenschaft candidate).",
+        "kinds": "{gates, plural, one {# Gate} other {# Gates}} · {facilities, plural, one {# Einrichtung} other {# Einrichtungen}} · {entrances, plural, one {# Eingang} other {# Eingänge}} · {connectors, plural, one {# Verbindung} other {# Verbindungen}}",
         "placeCandidates": "Als Knoten setzen",
         "placed": "{gates} Gates, {facilities} Einrichtungen, {entrances} Eingänge und {connectors} vertikale Verbindungen gesetzt. Sie sind noch nicht verbunden: Graph erzeugen oder von Hand verbinden.",
         "skipped": "{count} Kandidaten übersprungen (keine Etage, kein Gate-Code, unbekannte Kategorie oder bereits vorhanden).",
@@ -1203,7 +1203,8 @@
         "review": "Zu prüfende Zonenwechsel",
         "reviewHint": "Kanten, die die Sicherheitszone außerhalb eines Kontrollbereichs wechseln. Kontrollbereich zeichnen, Zonen korrigieren oder Kante löschen.",
         "unattached": "Nicht angebunden",
-        "unattachedHint": "Elemente, die nicht ohne Wanddurchbruch verbunden werden konnten oder zu weit von einem Gang entfernt sind. Von Hand setzen und verbinden."
+        "unattachedHint": "Elemente, die nicht ohne Wanddurchbruch verbunden werden konnten oder zu weit von einem Gang entfernt sind. Von Hand setzen und verbinden.",
+        "fromImport": "Kandidaten des IMDF-Imports"
       },
       "reference": {
         "title": "Referenzbild",
@@ -1232,7 +1233,7 @@
     "imports": {
       "title": "Datenimporte",
       "upload": "Datei hochladen",
-      "formats": "Unterstützt: GeoJSON (jetzt); OSM XML/PBF, IMDF, IndoorGML, SVG, CAD/PDF (geplant).",
+      "formats": "Unterstützt: GeoJSON sowie IMDF-Archive (ZIP, auf dem Server konvertiert). Geplant: OSM XML/PBF, IndoorGML, CityGML, SVG, CAD/PDF.",
       "source": "Quelle",
       "selectSource": "Wählen Sie die registrierte Quelle, aus der diese Datei stammt",
       "licenceRequired": "Vor dem Import ist eine Quelle mit geklärter Lizenz erforderlich.",
@@ -1245,7 +1246,7 @@
       "mapping": "Eigenschaftszuordnung",
       "floorField": "Etagen-Eigenschaft",
       "kindField": "Objekttyp-Eigenschaft",
-      "chooseFile": "GeoJSON-Datei auswählen",
+      "chooseFile": "GeoJSON-Datei oder IMDF-Archiv (.zip) auswählen",
       "floorsCreated": "Erstellte Etagen",
       "imported": "Importiert",
       "invalidFile": "Die Datei ist keine gültige GeoJSON-FeatureCollection.",
@@ -1266,6 +1267,42 @@
       "status": {
         "completed": "Abgeschlossen",
         "failed": "Fehlgeschlagen"
+      },
+      "zonesImported": "Sicherheitszonen",
+      "formatLabel": "Format",
+      "format": {
+        "geojson": "GeoJSON",
+        "imdf": "IMDF"
+      },
+      "imdf": {
+        "title": "IMDF-Archiv",
+        "intro": "Indoor Mapping Data Format 1.0 (ein OGC Community Standard), wie es Flughafenbetreiber und Anbieter von Innenraumkarten exportieren. Der Server konvertiert es: Einheiten und Abschnitte werden zu Kartenformen, Ebenen zu Etagen, Bereiche vor und nach der Sicherheitskontrolle zu Zonen. Gates, Einrichtungen, Türen, Aufzüge, Rolltreppen und Treppen werden zu Kandidaten für den Karteneditor.",
+        "backendOnly": "IMDF-Archive werden im AeroNav-Backend konvertiert. Konvertieren Sie das Archiv in dieser Demo mit backend/scripts/imdf_import.py und importieren Sie die erzeugte GeoJSON-Datei.",
+        "previewRun": "Konvertierung prüfen",
+        "previewTitle": "Was der Import tun würde",
+        "previewHint": "Ein Probelauf mit dem aktuellen Entwurf. Es wurde nichts gespeichert.",
+        "venue": "Anlage",
+        "exportedBy": "Exportiert von",
+        "floors": "Etagen",
+        "shapes": "Kartenformen",
+        "zones": "Sicherheitszonen",
+        "floorsToCreate": "Neue Etagen",
+        "candidates": "Kandidaten",
+        "candidateKinds": "{gates, plural, one {# Gate} other {# Gates}} · {facilities, plural, one {# Einrichtung} other {# Einrichtungen}} · {entrances, plural, one {# Eingang} other {# Eingänge}} · {doors, plural, one {# Tür} other {# Türen}} · {connectors, plural, one {# Verbindung} other {# Verbindungen}}",
+        "notConverted": "Nicht konvertiert",
+        "reviewTitle": "Vor der Veröffentlichung zu entscheiden",
+        "review": {
+          "no_security_zones": "Das Archiv enthält keine Bereiche vor oder nach der Sicherheitskontrolle. Zeichnen Sie den öffentlichen und den Abflugbereich; ohne sie kann auf Routen keine Sicherheitskontrolle gesetzt werden.",
+          "international_zones": "Eine Passkontrolle wurde gefunden, aber IMDF gibt nicht an, welche Bereiche nach der Kontrolle international (Nicht-Schengen) sind. Markieren Sie sie als internationalen Bereich, damit Routen die Passkontrolle passieren.",
+          "customs_not_in_imdf": "IMDF hat keine Kategorie für den Zoll. Zeichnen Sie Zollbereiche und Ankunftswege von Hand.",
+          "gate_status_unknown": "Gates werden mit unbekanntem Status angelegt. Bestätigen Sie, welche Gates in Betrieb sind.",
+          "escalator_direction_unknown": "Die Fahrtrichtung einiger Rolltreppen ist unbekannt. Prüfen Sie sie vor Ort und setzen Sie Einbahn-Kanten.",
+          "one_way_passages": "Einbahn-Durchgänge (IMDF-Traversals) wurden nicht konvertiert. Setzen Sie die Einbahn-Kanten im Editor.",
+          "connectors_inferred": "Einige Aufzüge, Rolltreppen oder Treppen wurden aus übereinanderliegenden Schächten abgeleitet. Prüfen Sie, welche Etagen sie verbinden."
+        },
+        "downloadCandidates": "Kandidaten herunterladen",
+        "openWithCandidates": "Editor mit diesen Kandidaten öffnen",
+        "nextSteps": "Als Nächstes: Editor öffnen, den Routing-Graphen mit diesen Kandidaten erzeugen, die Prüfpunkte abarbeiten und validieren. Es wird nichts automatisch veröffentlicht."
       }
     },
     "sources": {

@@ -1180,11 +1180,11 @@
       },
       "automation": {
         "title": "Candidates & graph generation",
-        "intro": "Load the *.candidates.geojson file written by the OpenStreetMap converter to place gates, facilities, entrances and lifts, escalators and stairs as nodes. The generator then derives corridor centrelines from the corridor polygons and connects everything.",
+        "intro": "Load the *.candidates.geojson file written by the OpenStreetMap or IMDF converter (or open the editor from an IMDF import) to place gates, facilities, entrances and lifts, escalators and stairs as nodes. The generator then derives corridor centrelines from the corridor polygons and connects everything.",
         "candidatesFile": "Candidates file",
         "candidatesLoaded": "{count} candidates",
-        "candidatesInvalid": "This is not a candidates file from the OpenStreetMap converter (no features with a candidate property).",
-        "kinds": "{gates} gates · {facilities} facilities · {entrances} entrances · {connectors} connectors",
+        "candidatesInvalid": "This is not a candidates file from the OpenStreetMap or IMDF converter (no features with a candidate property).",
+        "kinds": "{gates, plural, one {# gate} other {# gates}} · {facilities, plural, one {# facility} other {# facilities}} · {entrances, plural, one {# entrance} other {# entrances}} · {connectors, plural, one {# connector} other {# connectors}}",
         "placeCandidates": "Place as nodes",
         "placed": "Placed {gates} gates, {facilities} facilities, {entrances} entrances and {connectors} connectors. They are not connected yet: generate the graph or connect them by hand.",
         "skipped": "{count} candidates skipped (no floor, no gate code, unknown category or already present).",
@@ -1203,7 +1203,8 @@
         "review": "Zone changes to review",
         "reviewHint": "Edges that change the security zone outside a checkpoint area. Draw the checkpoint area, correct the zones, or delete the edge.",
         "unattached": "Not attached",
-        "unattachedHint": "Elements that could not be connected without crossing a wall, or that are too far from a corridor. Place and connect them by hand."
+        "unattachedHint": "Elements that could not be connected without crossing a wall, or that are too far from a corridor. Place and connect them by hand.",
+        "fromImport": "Candidates of the IMDF import"
       },
       "reference": {
         "title": "Reference image",
@@ -1232,7 +1233,7 @@
     "imports": {
       "title": "Data imports",
       "upload": "Upload file",
-      "formats": "Supported: GeoJSON (now); OSM XML/PBF, IMDF, IndoorGML, SVG, CAD/PDF (planned).",
+      "formats": "Supported: GeoJSON, and IMDF archives (ZIP, converted on the server). Planned: OSM XML/PBF, IndoorGML, CityGML, SVG, CAD/PDF.",
       "source": "Source",
       "selectSource": "Select the registered source this file comes from",
       "licenceRequired": "A source with a resolved licence is required before importing.",
@@ -1245,7 +1246,7 @@
       "mapping": "Property mapping",
       "floorField": "Floor property",
       "kindField": "Feature kind property",
-      "chooseFile": "Choose a GeoJSON file",
+      "chooseFile": "Choose a GeoJSON file or an IMDF archive (.zip)",
       "floorsCreated": "Floors created",
       "imported": "Imported",
       "invalidFile": "The file is not a valid GeoJSON FeatureCollection.",
@@ -1266,6 +1267,42 @@
       "status": {
         "completed": "Completed",
         "failed": "Failed"
+      },
+      "zonesImported": "Security zones",
+      "formatLabel": "Format",
+      "format": {
+        "geojson": "GeoJSON",
+        "imdf": "IMDF"
+      },
+      "imdf": {
+        "title": "IMDF archive",
+        "intro": "Indoor Mapping Data Format 1.0 (an OGC Community Standard), as exported by airport operators and indoor-map providers. The server converts it: units and sections become map shapes, levels become floors, pre- and post-security areas become zones. Gates, facilities, doors, lifts, escalators and stairs become candidates for the map editor.",
+        "backendOnly": "IMDF archives are converted on the AeroNav backend. In this demo, convert the archive with backend/scripts/imdf_import.py and import the GeoJSON file it writes.",
+        "previewRun": "Preview conversion",
+        "previewTitle": "What the import would do",
+        "previewHint": "A dry run against the current draft. Nothing has been saved.",
+        "venue": "Venue",
+        "exportedBy": "Exported by",
+        "floors": "Floors",
+        "shapes": "Map shapes",
+        "zones": "Security zones",
+        "floorsToCreate": "Floors to create",
+        "candidates": "Candidates",
+        "candidateKinds": "{gates, plural, one {# gate} other {# gates}} · {facilities, plural, one {# facility} other {# facilities}} · {entrances, plural, one {# entrance} other {# entrances}} · {doors, plural, one {# door} other {# doors}} · {connectors, plural, one {# connector} other {# connectors}}",
+        "notConverted": "Not converted",
+        "reviewTitle": "To decide before publishing",
+        "review": {
+          "no_security_zones": "The archive has no pre- or post-security areas. Draw the landside and airside zones; without them no security checkpoint can be placed on routes.",
+          "international_zones": "Passport control was found, but IMDF does not say which airside areas are international (non-Schengen). Mark them as international airside so that routes pass passport control.",
+          "customs_not_in_imdf": "IMDF has no category for customs. Draw customs areas and arrival flows by hand.",
+          "gate_status_unknown": "Gates are created with an unknown status. Confirm which gates are in service.",
+          "escalator_direction_unknown": "The direction of some escalators is unknown. Check them on site and set one-way edges.",
+          "one_way_passages": "One-way passages (IMDF traversals) were not converted. Set the one-way edges in the editor.",
+          "connectors_inferred": "Some lifts, escalators or stairs were inferred from shafts stacked on several floors. Check which floors they connect."
+        },
+        "downloadCandidates": "Download candidates",
+        "openWithCandidates": "Open the editor with these candidates",
+        "nextSteps": "Next: open the editor, generate the routing graph with these candidates, work through the review items and validate. Nothing is published automatically."
       }
     },
     "sources": {

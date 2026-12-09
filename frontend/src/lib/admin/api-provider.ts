@@ -19,7 +19,7 @@ import {
   type ApiResearchRow,
   type ApiSource,
 } from './api-mapping';
-import { AdminError, type AdminProvider, type AdminUser, type CommunityReport, type GenerateGraphResult, type ImportRecord } from './types';
+import { AdminError, type AdminProvider, type AdminUser, type ArchiveImportRequest, type CommunityReport, type GenerateGraphResult, type ImportPreview, type ImportRecord, type ImportResult } from './types';
 
 const TOKEN_KEY = 'aeronav.admin.token';
 
@@ -47,6 +47,17 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
   }
   const send = <T>(path: string, method: 'POST' | 'PUT' | 'DELETE', body?: unknown) => call<T>(path, { method, body: body as BodyInit | undefined });
   const airportPath = (id: string) => `/admin/airports/${encodeURIComponent(id)}`;
+  const archiveForm = (req: ArchiveImportRequest, dryRun: boolean) => {
+    const form = new FormData();
+    form.append('file', req.file, req.fileName || 'import.zip');
+    form.append('airportId', req.airportId);
+    form.append('sourceId', req.sourceId);
+    form.append('mode', req.mode);
+    form.append('format', 'imdf');
+    form.append('dryRun', dryRun ? 'true' : 'false');
+    if (req.terminalId) form.append('terminalId', req.terminalId);
+    return form;
+  };
 
   return {
     mode: 'api',
@@ -96,6 +107,9 @@ export function createApiAdminProvider(baseUrl: string): AdminProvider {
       if (req.terminalId) form.append('terminalId', req.terminalId);
       return call('/admin/maps/import', { method: 'POST', form });
     },
+    previewArchive: (req) => call<ImportPreview>('/admin/maps/import', { method: 'POST', form: archiveForm(req, true) }),
+    importArchive: (req) => call<ImportResult>('/admin/maps/import', { method: 'POST', form: archiveForm(req, false) }),
+    importCandidates: (importId) => call<GeoJSON.FeatureCollection>(`/admin/maps/imports/${encodeURIComponent(importId)}/candidates`),
     listImports: () => call<ImportRecord[]>('/admin/maps/imports'),
     validate: (airportId) => send('/admin/maps/validate', 'POST', { airportId }),
     listVersions: (airportId) => call(`/admin/maps/versions?airportId=${encodeURIComponent(airportId)}`),

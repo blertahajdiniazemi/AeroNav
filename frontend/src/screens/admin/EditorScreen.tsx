@@ -23,7 +23,7 @@ import { routes } from '@/lib/navigation/routes';
 import { computeRoute } from '@/lib/routing';
 import type { RouteResult } from '@/lib/routing/types';
 import { AdminShell } from './AdminShell';
-import { AirportSelect, ErrorNotice, Field, Loading, PageHeader, useAction, useAdminAirports } from './shared';
+import { AirportSelect, ErrorNotice, errorMessage, Field, Loading, PageHeader, useAction, useAdminAirports } from './shared';
 import { ReadinessBreakdown } from './ValidationScreen';
 
 type Tool = 'select' | 'move' | 'addNode' | 'connect' | 'split' | 'polygon' | 'line' | 'measure' | 'delete';
@@ -61,7 +61,7 @@ function useHistory() {
 /* ---------------------------------------------------------------- helpers */
 
 const zoneAt = (pkg: MapPackage, floorId: string, pt: LonLat): ZoneKind => pkg.zones.find((z) => z.floorId === floorId && pointInPolygon(pt, z.geometry))?.zone ?? 'unknown';
-const terminalAt = (pkg: MapPackage, pt: LonLat): string | null => pkg.terminals.find((tm) => pt[0] >= tm.bounds[0][0] && pt[0] <= tm.bounds[1][0] && pt[1] >= tm.bounds[0][1] && pt[1] <= tm.bounds[1][1])?.id ?? null;
+const terminalAt = (pkg: MapPackage, pt: LonLat): string | null => pkg.terminals.find((tm) => tm.bounds && pt[0] >= tm.bounds[0][0] && pt[0] <= tm.bounds[1][0] && pt[1] >= tm.bounds[0][1] && pt[1] <= tm.bounds[1][1])?.id ?? null;
 const pathLength = (pts: LonLat[]) => pts.reduce((s, p, i) => (i ? s + haversine(pts[i - 1], p) : 0), 0);
 
 function addZone(pkg: MapPackage, z: Omit<SecurityZone, 'id'>): MapPackage {
@@ -159,6 +159,28 @@ function Editor({ airportId }: { airportId: string }) {
   const [candidatesError, setCandidatesError] = useState<string | null>(null);
   const [genReport, setGenReport] = useState<GenerateGraphReport | null>(null);
   const [genReportOpen, setGenReportOpen] = useState(false);
+
+  /* candidates handed over from an IMDF import (/admin/editor/:id?candidates=<importId>) */
+  const router = useAppRouter();
+  const handoverId = router.search.get('candidates');
+  useEffect(() => {
+    if (!handoverId) return;
+    let cancelled = false;
+    provider
+      .importCandidates(handoverId)
+      .then((collection) => {
+        if (cancelled) return;
+        const summary = summarizeCandidates(collection);
+        if (summary) setCandidates({ name: t('admin.editor.automation.fromImport'), collection, summary });
+        else setCandidatesError(t('admin.editor.automation.candidatesInvalid'));
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) setCandidatesError(errorMessage(t, e));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [handoverId, provider]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* load draft */
   useEffect(() => {
@@ -922,7 +944,7 @@ function Editor({ airportId }: { airportId: string }) {
                 e.preventDefault();
                 const level = Number.parseInt(newFloorLevel, 10);
                 if (Number.isNaN(level) || pkg.floors.some((f) => f.level === level)) return;
-                commit(addFloor(pkg, level, { en: newFloorName.trim() || `Level ${level}` }));
+                commit(addFloor(pkg, level, newFloorName.trim() ? { en: newFloorName.trim() } : undefined));
                 setNewFloorName('');
                 toast(t('admin.editor.newFloorAdded'), 'success');
               }}

@@ -57,7 +57,9 @@ licences registry before the version can be published.**
 
 ### `terminals[]`
 
-`id`, `code`, `name` (LocalizedText), `description`, `floorIds[]`, `bounds` = `[[west, south], [east, north]]`.
+`id`, `code`, `name` (LocalizedText), `description`, `floorIds[]`, `bounds` = `[[west, south], [east, north]]`
+(`null` while unknown, for example for a terminal created before any geometry exists; the app then
+fits the map to the package's features and nodes).
 
 ### `floors[]`
 

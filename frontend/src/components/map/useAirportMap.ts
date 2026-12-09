@@ -78,19 +78,41 @@ export interface AirportMapApi {
 const FIT_PADDING = { top: 90, bottom: 260, left: 24, right: 90 };
 const ROUTE_PADDING = { top: 100, bottom: 340, left: 40, right: 100 };
 
-const terminalBounds = (terminals: Terminal[]) => {
-  if (!terminals.length) return null;
-  let [[w, s], [e, n]] = terminals[0].bounds;
+type Bounds = [[number, number], [number, number]];
+
+const extend = (b: Bounds | null, [x, y]: readonly number[]): Bounds =>
+  b
+    ? [
+        [Math.min(b[0][0], x), Math.min(b[0][1], y)],
+        [Math.max(b[1][0], x), Math.max(b[1][1], y)],
+      ]
+    : [
+        [x, y],
+        [x, y],
+      ];
+
+const terminalBounds = (terminals: Terminal[]): Bounds | null => {
+  let b: Bounds | null = null;
   for (const t of terminals) {
-    w = Math.min(w, t.bounds[0][0]);
-    s = Math.min(s, t.bounds[0][1]);
-    e = Math.max(e, t.bounds[1][0]);
-    n = Math.max(n, t.bounds[1][1]);
+    if (!t.bounds) continue;
+    b = extend(extend(b, t.bounds[0]), t.bounds[1]);
   }
-  return [
-    [w, s],
-    [e, n],
-  ] as [[number, number], [number, number]];
+  return b;
+};
+
+/** Terminal outlines; for a draft whose terminals have no outline yet (a fresh import), the extent of its shapes and nodes. */
+const packageBounds = (pkg: MapPackage): Bounds | null => {
+  const fromTerminals = terminalBounds(pkg.terminals);
+  if (fromTerminals) return fromTerminals;
+  let b: Bounds | null = null;
+  const visit = (c: unknown): void => {
+    if (!Array.isArray(c)) return;
+    if (typeof c[0] === 'number' && typeof c[1] === 'number') b = extend(b, c as number[]);
+    else for (const inner of c) visit(inner);
+  };
+  for (const f of pkg.features.features) if (f.geometry && 'coordinates' in f.geometry) visit(f.geometry.coordinates);
+  for (const n of pkg.nodes) visit(n.coordinates);
+  return b;
 };
 
 function markerElement(kind: 'start' | 'destination'): HTMLDivElement {
@@ -157,7 +179,7 @@ export function useAirportMap(o: AirportMapOptions) {
       // The worker is served as a static file; bundlers cannot resolve MapLibre's dynamic import.meta.url lookup.
       if (maplibregl.getWorkerUrl() !== workerUrl) maplibregl.setWorkerUrl(workerUrl);
       if (inlineGlyphs) registerInlineGlyphs(maplibregl, inlineGlyphs);
-      const bounds = terminalBounds(pkg.terminals);
+      const bounds = packageBounds(pkg);
       let map: MapLibreMap;
       try {
         map = new maplibregl.Map({
@@ -293,13 +315,13 @@ export function useAirportMap(o: AirportMapOptions) {
       resetBearing: () => mapRef.current?.resetNorth(animate()),
       fitAll: () => {
         const pkg = callbacks.current.pkg;
-        const b = pkg ? terminalBounds(pkg.terminals) : null;
+        const b = pkg ? packageBounds(pkg) : null;
         if (b) mapRef.current?.fitBounds(b, { padding: pad(FIT_PADDING), ...animate() });
       },
       fitTerminal: (terminalId) => {
         const pkg = callbacks.current.pkg;
         const t = pkg?.terminals.find((x) => x.id === terminalId);
-        if (t) mapRef.current?.fitBounds(t.bounds, { padding: pad(FIT_PADDING), ...animate() });
+        if (t?.bounds) mapRef.current?.fitBounds(t.bounds, { padding: pad(FIT_PADDING), ...animate() });
         else api.fitAll();
       },
       flyToNode: (nodeId, zoom = 19.5) => {

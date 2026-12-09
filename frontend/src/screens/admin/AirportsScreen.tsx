@@ -394,7 +394,7 @@ export function AdminAirportDetailScreen({ airportId }: { airportId: string }) {
                       e.preventDefault();
                       const level = Number.parseInt(floorLevel, 10);
                       if (Number.isNaN(level) || pkg.floors.some((f) => f.level === level)) return;
-                      void saveDraft(addFloor(pkg, level, { en: floorName.trim() || `Level ${level}` }), t('admin.editor.newFloorAdded'));
+                      void saveDraft(addFloor(pkg, level, floorName.trim() ? { en: floorName.trim() } : undefined), t('admin.editor.newFloorAdded'));
                       setFloorName('');
                     }}
                   >

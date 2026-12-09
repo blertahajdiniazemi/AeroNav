@@ -2,7 +2,8 @@
 // FastAPI backend (API data mode) through the passenger flows and every admin screen, then checks the
 // backend state through the API. It needs the seeded development administrator (or the credentials
 // given below) and changes data: the research row of TIA, one source, one partner, one invited user,
-// one community report and one newly published map version of the demo airport.
+// one community report, one IMDF import record (the draft itself is restored) and one newly published map
+// version of the demo airport.
 //
 //   BASE_URL=http://127.0.0.1:3000 API_URL=http://127.0.0.1:8000 \
 //   ADMIN_EMAIL=admin@aeronav.local ADMIN_PASSWORD=... npm run smoke:api
@@ -181,6 +182,35 @@ await step('admin generates the routing graph from the demo corridors and the dr
     if (rules.includes('edge_crosses_wall') || rules.includes('zone_transition_without_checkpoint')) throw new Error(`validation errors: ${rules.join(', ')}`);
     const audit = await api('GET', '/admin/audit?action=map.generate_graph&limit=1');
     if (!audit.length || audit[0].details.nodesCreated !== generated) throw new Error('audit entry missing or inconsistent');
+  } finally {
+    await api('PUT', '/admin/airports/demo/draft', before);
+  }
+});
+await step('admin previews and imports the fictional IMDF sample, then hands its candidates to the editor; the draft is restored afterwards', async () => {
+  const before = await api('GET', '/admin/airports/demo/draft');
+  try {
+    await nav('Data imports');
+    await selectDemoAirport();
+    const importsBefore = (await api('GET', '/admin/maps/imports?airportId=demo')).length;
+    await page.getByLabel('Choose a GeoJSON file or an IMDF archive (.zip)').setInputFiles(new URL('../e2e/fixtures/aeronav-imdf-sample-fictional.zip', import.meta.url).pathname);
+    await page.getByRole('button', { name: 'Preview conversion' }).click();
+    const preview = page.getByTestId('imdf-preview');
+    await preview.getByText('A dry run against the current draft.', { exact: false }).waitFor({ timeout: 30000 });
+    const text = (await preview.textContent()) ?? '';
+    for (const expected of ['AeroNav IMDF sample terminal (fictional)', '4 gates', 'Rail station', 'Passport control was found', 'IMDF has no category for customs']) if (!text.includes(expected)) throw new Error(`preview lacks "${expected}": ${text.slice(0, 200)}`);
+    if ((await api('GET', '/admin/maps/imports?airportId=demo')).length !== importsBefore) throw new Error('the dry run stored an import');
+    await page.screenshot({ path: `${out}/12a-admin-imdf-preview.png`, fullPage: true });
+    await page.getByRole('button', { name: 'Run import' }).click();
+    await page.getByRole('button', { name: 'Download candidates' }).waitFor({ timeout: 30000 });
+    await page.screenshot({ path: `${out}/12b-admin-imdf-imported.png`, fullPage: true });
+    const history = await api('GET', '/admin/maps/imports?airportId=demo');
+    if (history.length !== importsBefore + 1 || history[0].format !== 'imdf' || history[0].zonesImported !== 4) throw new Error(`unexpected import record: ${JSON.stringify(history[0]).slice(0, 200)}`);
+    const draft = await api('GET', '/admin/airports/demo/draft');
+    if (!draft.floors.some((f) => f.level === -1 && f.name.en === 'Rail station')) throw new Error('the IMDF level -1 was not created with its name');
+    await page.getByRole('link', { name: 'Open the editor with these candidates' }).click();
+    await page.getByText('Candidates of the IMDF import', { exact: false }).waitFor({ timeout: 20000 });
+    await page.getByText('35 candidates', { exact: false }).waitFor({ timeout: 10000 });
+    await page.screenshot({ path: `${out}/12c-admin-imdf-editor-candidates.png` });
   } finally {
     await api('PUT', '/admin/airports/demo/draft', before);
   }

@@ -157,7 +157,9 @@ open datasets, Commons files, OSM notes and the contact page.
    German regional airports that publish static plans (NUE, HAJ, SZG, VIE) are the candidates for a
    written request: the contact pages are in the catalogue, and the request should ask for floor
    plans under a licence that permits modification and redistribution (see
-   `docs/mapping-data-and-licensing.md`).
+   `docs/mapping-data-and-licensing.md`). Letters in English, Albanian and German, with a permission
+   form, are in [`docs/data-request-kit/`](data-request-kit/README.md); they ask for IMDF first
+   ([imdf-import.md](imdf-import.md)), then CAD.
 4. **Finish the low-confidence entries by hand.** PRN, KFZ, BEG, SAW, STR, CDG, AMS, LHR, CGN, DTM
    and ZAG need a person with a browser: open the map page, note the format and the terms, and
    update `data/airports/map-sources.json` (keep `checkedAt` current; the CI data job validates the

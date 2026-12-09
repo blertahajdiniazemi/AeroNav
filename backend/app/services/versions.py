@@ -38,6 +38,25 @@ def get_draft(db: Session, airport: Airport) -> MapVersion | None:
     return db.scalars(select(MapVersion).where(MapVersion.airport_id == airport.id, MapVersion.status == "draft")).first()
 
 
+def preview_package(db: Session, airport: Airport) -> dict[str, Any]:
+    """A copy of the package an edit would start from (the draft, else the published map, else an empty one), without creating a draft."""
+    draft = get_draft(db, airport)
+    if draft is not None:
+        return copy.deepcopy(draft.package)
+    published = get_published_package(db, airport)
+    if published is not None:
+        return copy.deepcopy(published[0])
+    return empty_package(airport, "0.1.0")
+
+
+def check_package(package: dict[str, Any]) -> None:
+    """Raises the error ``mutate_draft`` would raise for a package that does not match the schema."""
+    try:
+        MapPackage.model_validate(package)
+    except ValidationError as exc:
+        raise _schema_error(exc) from exc
+
+
 def get_or_create_draft(db: Session, airport: Airport, user_id: uuid.UUID | None = None) -> MapVersion:
     draft = get_draft(db, airport)
     if draft is not None:

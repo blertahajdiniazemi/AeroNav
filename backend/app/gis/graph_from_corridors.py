@@ -1082,7 +1082,9 @@ def _terminal_for(terminals: list[dict[str, Any]], lonlat, package: dict[str, An
     if not terminals:
         if allow_none:
             return None
-        terminal = {"id": "T1", "code": "T1", "name": {loc: f"{txt} 1" for loc, txt in localized("common.labels.terminal").items()}, "description": None, "floorIds": [f["id"] for f in package.get("floors", [])], "bounds": None}
+        coords = [c for f in package.get("features", {}).get("features", []) for c in _coords(f.get("geometry"))]
+        bounds = [[min(c[0] for c in coords), min(c[1] for c in coords)], [max(c[0] for c in coords), max(c[1] for c in coords)]] if coords else None
+        terminal = {"id": "T1", "code": "T1", "name": {loc: f"{txt} 1" for loc, txt in localized("common.labels.terminal").items()}, "description": None, "floorIds": [f["id"] for f in package.get("floors", [])], "bounds": bounds}
         package.setdefault("terminals", []).append(terminal)
         terminals.append(terminal)
         return terminal["id"]

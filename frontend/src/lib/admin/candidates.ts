@@ -1,6 +1,7 @@
 /**
  * Places point candidates from the OpenStreetMap indoor converter (`*.candidates.geojson`, see
- * backend/app/gis/osm_indoor.py) into a draft package: gates, facilities, entrances and vertical connectors.
+ * backend/app/gis/osm_indoor.py) or the IMDF converter (backend/app/gis/imdf.py, also returned by an IMDF
+ * import) into a draft package: gates, facilities, entrances and vertical connectors.
  *
  * Nothing is connected to the corridor network here. The nodes are created as they are, so that the GIS
  * administrator can connect them in the editor or let the backend's graph generator attach them. Gates are
@@ -26,6 +27,7 @@ export interface CandidateProperties {
   'name:de'?: string;
   wheelchair?: string;
   osmId?: string;
+  imdfId?: string;
   opening_hours?: string;
   website?: string;
   phone?: string;

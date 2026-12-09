@@ -176,7 +176,7 @@ class GenerateGraphRequest(CamelModel):
 
     airport_id: str
     floor_ids: list[str] | None = None
-    candidates: dict[str, Any] | None = Field(default=None, description="Optional GeoJSON FeatureCollection of gate/facility/entrance/connector candidates (OSM converter output)")
+    candidates: dict[str, Any] | None = Field(default=None, description="Optional GeoJSON FeatureCollection of gate/facility/entrance/door/connector candidates (OSM or IMDF converter output)")
     replace_generated: bool = True
     source_ref: str | None = Field(default=None, max_length=80, description="Source reference recorded on facilities created from candidates")
     max_edge_m: float = Field(default=25.0, ge=5, le=100)

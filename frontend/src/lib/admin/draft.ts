@@ -1,5 +1,6 @@
 import { haversine } from '@/lib/geo';
-import type { AirportRecord, EdgeType, FeatureKind, LocalizedText, LonLat, MapFeature, MapPackage, NavEdge, NavNode, NodeType, ZoneKind } from '@/lib/map-package/types';
+import type { AirportRecord, EdgeType, FeatureKind, Floor, LocalizedText, LonLat, MapFeature, MapFeatureProperties, MapPackage, NavEdge, NavNode, NodeType, SecurityZone, Terminal, ZoneKind } from '@/lib/map-package/types';
+import { localizedMessage } from './localized';
 
 /** Pure editing operations on map packages (every call returns a new object: undo/redo friendly). */
 
@@ -153,10 +154,11 @@ export function deleteFeatureAt(pkg: MapPackage, index: number): MapPackage {
   return { ...pkg, features: { ...pkg.features, features: pkg.features.features.filter((_, i) => i !== index) } };
 }
 
-export function addFloor(pkg: MapPackage, level: number, name: LocalizedText): MapPackage {
+/** Adds a floor (named "Level n" in every language unless a name is given). */
+export function addFloor(pkg: MapPackage, level: number, name?: LocalizedText): MapPackage {
   const id = `L${level}`.replace('-', 'B');
   if (pkg.floors.some((f) => f.id === id)) return pkg;
-  const floors = [...pkg.floors, { id, level, code: id, shortLabel: String(level), name, ordinal: level }].sort((a, b) => a.level - b.level);
+  const floors = [...pkg.floors, { id, level, code: id, shortLabel: String(level), name: name ?? localizedMessage('common.labels.level', { level }), ordinal: level }].sort((a, b) => a.level - b.level);
   return { ...pkg, floors };
 }
 
@@ -165,46 +167,210 @@ export function duplicateFloorGeometry(pkg: MapPackage, fromFloorId: string, toF
   return { ...pkg, features: { ...pkg.features, features: [...pkg.features.features, ...copies] } };
 }
 
-/** Convert a raw GeoJSON import into package features (and nodes for point features of routing kinds). */
-export function importFeatures(pkg: MapPackage, geojson: GeoJSON.FeatureCollection, opts: { floorProperty: string; kindProperty: string; mode: 'merge' | 'replace'; terminalId?: string; sourceId: string }): { pkg: MapPackage; imported: number; skipped: number; warnings: string[]; floorsCreated: string[] } {
+const ZONE_KINDS: ZoneKind[] = ['landside', 'airside', 'airside_international', 'arrivals', 'arrivals_international', 'restricted', 'unknown'];
+
+/** Localized text from a converter property: a string, or an object with at least `en`. */
+function textOf(value: unknown): LocalizedText | undefined {
+  if (typeof value === 'string') return value.trim() ? { en: value.trim() } : undefined;
+  if (!value || typeof value !== 'object') return undefined;
+  const v = value as Record<string, unknown>;
+  if (typeof v.en !== 'string' || !v.en.trim()) return undefined;
+  const out: Record<string, string> = {};
+  for (const k of ['en', 'sq', 'de']) {
+    const s = v[k];
+    if (typeof s === 'string' && s.trim()) out[k] = s.trim();
+  }
+  return out as unknown as LocalizedText;
+}
+
+function featureName(props: Record<string, unknown>): LocalizedText | undefined {
+  const base = textOf(props.name);
+  if (!base || typeof props.name !== 'string') return base;
+  const out: Record<string, string> = { ...base };
+  for (const k of ['sq', 'de']) {
+    const s = props[`name:${k}`];
+    if (typeof s === 'string' && s.trim()) out[k] = s.trim();
+  }
+  return out as unknown as LocalizedText;
+}
+
+/** Level from a floor reference such as `1`, `-1`, `L-1`, `L2` or `LB1` (the editor's id for level -1). */
+export function levelFromFloorRef(raw: string): number | null {
+  const m = /^[Ll]?(-?\d+)$/.exec(raw);
+  if (m) return Number(m[1]);
+  const b = /^[Ll]?B(\d+)$/.exec(raw);
+  return b ? -Number(b[1]) : null;
+}
+
+function wallLines(geometry: GeoJSON.Geometry): GeoJSON.LineString[] {
+  if (geometry.type === 'LineString') return [geometry];
+  if (geometry.type === 'MultiLineString') return geometry.coordinates.map((coordinates) => ({ type: 'LineString', coordinates }));
+  if (geometry.type === 'Polygon') return geometry.coordinates.map((coordinates) => ({ type: 'LineString', coordinates }));
+  if (geometry.type === 'MultiPolygon') return geometry.coordinates.flatMap((rings) => rings.map((coordinates) => ({ type: 'LineString' as const, coordinates })));
+  return [];
+}
+
+export interface ImportOutcome {
+  pkg: MapPackage;
+  imported: number;
+  skipped: number;
+  warnings: string[];
+  floorsCreated: string[];
+  zonesImported: number;
+}
+
+/**
+ * Convert a raw GeoJSON import into package features (and nodes for point features of routing kinds).
+ *
+ * Like the backend importer it reads two foreign members written by the converters: `floors`
+ * (`[{id, level, code?, shortLabel?, name?}]`, matched to the draft's floors by level, missing ones created)
+ * and `zones` (`[{floorId, zone, geometry, name?}]`, appended; replace mode replaces the zones).
+ */
+export function importFeatures(pkg: MapPackage, geojson: GeoJSON.FeatureCollection, opts: { floorProperty: string; kindProperty: string; mode: 'merge' | 'replace'; terminalId?: string; sourceId: string }): ImportOutcome {
   const kinds: FeatureKind[] = ['building', 'exterior', 'restricted', 'corridor', 'checkpoint_area', 'room', 'wall', 'void'];
   const nodeTypes: NodeType[] = ['corridor', 'junction', 'gate', 'facility', 'elevator', 'escalator', 'stairs', 'checkpoint', 'entrance', 'landmark'];
-  let next = opts.mode === 'replace' ? { ...pkg, features: { ...pkg.features, features: [] } } : pkg;
+  const next = opts.mode === 'replace' ? { ...pkg, features: { ...pkg.features, features: [] } } : pkg;
   const warnings: string[] = [];
   const floorsCreated: string[] = [];
   let imported = 0;
   let skipped = 0;
+  let floors: Floor[] = [...next.floors];
+  let terminals: Terminal[] = next.terminals;
+  const floorMap = new Map<string, string>();
   const features: MapFeature[] = [...next.features.features];
   const nodes: NavNode[] = [...next.nodes];
+  const members = geojson as unknown as { floors?: unknown; zones?: unknown };
+
+  const attachToTerminal = (floorId: string) => {
+    const target = opts.terminalId ? terminals.find((t) => t.id === opts.terminalId) : terminals.length === 1 ? terminals[0] : undefined;
+    if (!target || target.floorIds.includes(floorId)) return;
+    const levelOf = (id: string) => floors.find((f) => f.id === id)?.level ?? 0;
+    terminals = terminals.map((t) => (t === target ? { ...t, floorIds: [...t.floorIds, floorId].sort((a, b) => levelOf(a) - levelOf(b)) } : t));
+  };
+  const createFloor = (level: number, wanted?: string, extra?: { code?: string; shortLabel?: string; name?: LocalizedText }): string => {
+    const taken = new Set(floors.map((f) => f.id));
+    const base = `L${level}`.replace('-', 'B');
+    let id = [wanted, base].find((c): c is string => !!c && !taken.has(c));
+    for (let n = 2; !id; n++) if (!taken.has(`${base}_${n}`)) id = `${base}_${n}`;
+    const floor: Floor = { id, level, code: (extra?.code || id).slice(0, 16), shortLabel: (extra?.shortLabel || String(level)).slice(0, 8), name: extra?.name ?? localizedMessage('common.labels.level', { level }), ordinal: level };
+    floors = [...floors, floor].sort((a, b) => a.level - b.level);
+    floorsCreated.push(id);
+    attachToTerminal(id);
+    return id;
+  };
+  const resolveFloor = (raw: unknown): string | null => {
+    if (raw === undefined || raw === null || raw === '') return null;
+    const text = String(raw).trim();
+    const mapped = floorMap.get(text);
+    if (mapped) return mapped;
+    const direct = floors.find((f) => f.id === text || f.code === text || String(f.level) === text);
+    if (direct) return direct.id;
+    const level = levelFromFloorRef(text);
+    if (level === null) return null;
+    return floors.find((f) => f.level === level)?.id ?? createFloor(level);
+  };
+
+  if (Array.isArray(members.floors)) {
+    members.floors.forEach((entry, idx) => {
+      if (!entry || typeof entry !== 'object') {
+        warnings.push(`floors[${idx}]: not an object, ignored`);
+        return;
+      }
+      const e = entry as Record<string, unknown>;
+      const level = Number(e.level ?? e.ordinal);
+      if (e.level === null || !Number.isInteger(level)) {
+        warnings.push(`floors[${idx}]: no integer level, ignored`);
+        return;
+      }
+      const declaredId = String(e.id ?? `L${level}`).trim().slice(0, 32);
+      const existing = floors.find((f) => f.level === level);
+      const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
+      floorMap.set(declaredId, existing ? existing.id : createFloor(level, declaredId, { code: str(e.code), shortLabel: str(e.shortLabel), name: textOf(e.name) }));
+    });
+  } else if (members.floors !== undefined) {
+    warnings.push("'floors' is not a list; it was ignored");
+  }
+
   for (const f of geojson.features ?? []) {
     const props = (f.properties ?? {}) as Record<string, unknown>;
+    if (!f.geometry) {
+      skipped++;
+      warnings.push('Feature without geometry skipped');
+      continue;
+    }
     const floorRaw = props[opts.floorProperty] ?? props.level ?? props.floor;
-    const floorId = floorRaw === undefined || floorRaw === null ? null : /^-?\d+$/.test(String(floorRaw)) ? `L${String(floorRaw).replace('-', 'B')}` : String(floorRaw);
+    const floorId = resolveFloor(floorRaw);
     if (!floorId) {
       skipped++;
       warnings.push(`Feature without floor property "${opts.floorProperty}" skipped`);
       continue;
     }
-    if (!next.floors.some((fl) => fl.id === floorId)) {
-      const level = Number(String(floorRaw).replace('L', '').replace('B', '-')) || 0;
-      next = addFloor(next, level, { en: `Level ${level}` });
-      floorsCreated.push(floorId);
-    }
     const kindRaw = String(props[opts.kindProperty] ?? props.indoor ?? props.kind ?? '');
+    const name = featureName(props);
     if (f.geometry.type === 'Point') {
       const type = nodeTypes.includes(kindRaw as NodeType) ? (kindRaw as NodeType) : kindRaw === 'door' ? 'entrance' : 'landmark';
-      nodes.push({ id: newId(`n_${floorId}_${type}`), floorId, terminalId: opts.terminalId ?? null, zone: (props.zone as ZoneKind) ?? 'unknown', coordinates: f.geometry.coordinates as LonLat, type, accessible: props.wheelchair !== 'no', name: typeof props.name === 'string' ? { en: props.name } : null, refId: null });
+      nodes.push({ id: newId(`n_${floorId}_${type}`), floorId, terminalId: opts.terminalId ?? null, zone: (props.zone as ZoneKind) ?? 'unknown', coordinates: f.geometry.coordinates as LonLat, type, accessible: props.wheelchair !== 'no', name: name ?? null, refId: null });
       imported++;
       continue;
     }
-    if (f.geometry.type !== 'Polygon' && f.geometry.type !== 'MultiPolygon' && f.geometry.type !== 'LineString') {
+    const lineal = f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString';
+    if (!lineal && f.geometry.type !== 'Polygon' && f.geometry.type !== 'MultiPolygon') {
       skipped++;
       warnings.push(`Unsupported geometry ${f.geometry.type} skipped`);
       continue;
     }
-    const kind: FeatureKind = kinds.includes(kindRaw as FeatureKind) ? (kindRaw as FeatureKind) : f.geometry.type === 'LineString' ? 'wall' : kindRaw === 'area' ? 'corridor' : 'room';
-    features.push({ type: 'Feature', id: newId('f'), geometry: f.geometry, properties: { kind, floorId, terminalId: opts.terminalId, zone: props.zone as ZoneKind | undefined, name: typeof props.name === 'string' ? { en: props.name } : undefined, source: opts.sourceId } });
-    imported++;
+    const kind: FeatureKind = kinds.includes(kindRaw as FeatureKind) ? (kindRaw as FeatureKind) : lineal ? 'wall' : kindRaw === 'area' ? 'corridor' : 'room';
+    if (kind !== 'wall' && lineal) {
+      skipped++;
+      warnings.push(`${kind} requires a polygon geometry`);
+      continue;
+    }
+    const properties: MapFeatureProperties = { kind, floorId, source: opts.sourceId };
+    const terminalId = (typeof props.terminalId === 'string' && props.terminalId) || opts.terminalId;
+    if (terminalId) properties.terminalId = terminalId;
+    if (props.zone) properties.zone = props.zone as ZoneKind;
+    if (name) properties.name = name;
+    if (typeof props.category === 'string' && props.category) properties.category = props.category as MapFeatureProperties['category'];
+    const geometries: GeoJSON.Geometry[] = kind === 'wall' ? wallLines(f.geometry) : [f.geometry];
+    for (const geometry of geometries) {
+      features.push({ type: 'Feature', id: newId('f'), geometry, properties: { ...properties } });
+      imported++;
+    }
   }
-  return { pkg: { ...next, features: { ...next.features, features }, nodes }, imported, skipped, warnings: [...new Set(warnings)], floorsCreated };
+
+  let zones: SecurityZone[] = next.zones;
+  let zonesImported = 0;
+  if (Array.isArray(members.zones)) {
+    if (opts.mode === 'replace' && members.zones.length > 0 && zones.length > 0) {
+      warnings.push('replace mode removed existing zones');
+      zones = [];
+    }
+    const added: SecurityZone[] = [];
+    members.zones.forEach((entry, idx) => {
+      const e = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>;
+      const zone = e.zone as ZoneKind;
+      if (!ZONE_KINDS.includes(zone)) {
+        warnings.push(`zones[${idx}]: unknown zone '${String(e.zone)}' (use one of ${ZONE_KINDS.join(', ')})`);
+        return;
+      }
+      const floorId = resolveFloor(e.floorId);
+      if (!floorId) {
+        warnings.push(`zones[${idx}]: unknown floor`);
+        return;
+      }
+      const geometry = e.geometry as GeoJSON.Geometry | undefined;
+      if (!geometry || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) {
+        warnings.push(`zones[${idx}]: a zone needs a polygon`);
+        return;
+      }
+      const terminalId = (typeof e.terminalId === 'string' && e.terminalId) || opts.terminalId || null;
+      added.push({ id: newId(`zone_${floorId}_${zone}`), floorId, terminalId, zone, name: textOf(e.name) ?? localizedMessage(`map.zones.${zone}`), geometry });
+    });
+    zones = [...zones, ...added];
+    zonesImported = added.length;
+  } else if (members.zones !== undefined) {
+    warnings.push("'zones' is not a list; it was ignored");
+  }
+
+  return { pkg: { ...next, floors, terminals, zones, features: { ...next.features, features }, nodes }, imported, skipped, warnings: [...new Set(warnings)], floorsCreated, zonesImported };
 }

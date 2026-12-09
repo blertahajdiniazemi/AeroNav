@@ -30,14 +30,21 @@ readiness score, versioning and rollback · FastAPI + PostGIS backend · Docker 
   the map editor for tracing operator plans with recorded permission.
 * Still open: running the coverage survey against Overpass and committing the result; the first import
   of a real airport's OpenStreetMap extract as an unpublished draft; finishing the low-confidence
-  catalogue entries by hand (sites that block automated readers); partnership requests to the
-  operators of the home market (TIA, PRN, SKP); on-site verification.
+  catalogue entries by hand (sites that block automated readers); sending partnership requests to the
+  operators of the home market (TIA, PRN, SKP; letters in `docs/data-request-kit/`); on-site
+  verification.
 
 ## Phase 3 – Regional airport expansion
 
 * Further airports in Albania, Kosovo, North Macedonia and the DACH region.
-* Tooling: bulk import formats (IMDF / CityGML evaluation), semi-automatic graph generation from
-  corridors, QA dashboards, community reporting with moderation (queue exists).
+* Tooling: QA dashboards, community reporting with moderation (queue exists).
+* Done: IMDF 1.0.0 import (archive upload with a dry run, server-side conversion to floors, map
+  shapes, landside/airside zones and editor candidates, review items for what IMDF cannot express;
+  `docs/imdf-import.md`), semi-automatic graph generation from corridors, an operator data request
+  kit in three languages (`docs/data-request-kit/`).
+* Format evaluation (`docs/imdf-import.md`): a DXF/DWG converter with a layer-mapping step is the
+  next candidate, to be built against a plan an operator shares under licence; IFC when a BIM model
+  is offered; CityGML and IndoorGML are not planned.
 * Positioning stays infrastructure-independent (manual start) unless an operator provides
   verified infrastructure.
 
